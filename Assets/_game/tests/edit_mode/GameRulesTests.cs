@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace AmanhaEuEstudo.Tests
 {
+    [Category("Legacy")]
     public class GameRulesTests
     {
         private readonly List<Object> created = new List<Object>();

@@ -34,6 +34,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void ChoiceForApp_CollegeFollowsExhaustion()
         {
             Assert.AreEqual("go_to_college",

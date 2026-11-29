@@ -177,6 +177,7 @@ namespace AmanhaEuEstudo.Tests
         }
     }
 
+    [Category("Legacy")]
     public class DebtFillTests
     {
         [Test]

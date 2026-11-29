@@ -6,30 +6,45 @@ namespace AmanhaEuEstudo.Core
 {
     // Orchestrator. Knows nothing about HUD, minigames or combat: they subscribe to the events.
     // Instance is set in Awake (execution order -100) so other scripts can use it in OnEnable/Start.
+    //
+    // Rules in use: with a GameConfig assigned, the legacy rules (legacy/GameManager.Legacy.cs);
+    // otherwise mechanics v0.1 (MatchRules, event order documented there) with the data of CoreData.
     [DefaultExecutionOrder(-100)]
-    public class GameManager : MonoBehaviour
+    public partial class GameManager : MonoBehaviour
     {
         public static GameManager Instance { get; private set; }
 
-        [SerializeField] private GameConfig config;
         [Tooltip("Off on the persistent GameRoot: the game flow decides when a game starts or is loaded.")]
         [SerializeField] private bool startOnStart = true;
+        [Tooltip("Data of the v0.1 rules. Empty = the core_data asset in Resources.")]
+        [SerializeField] private CoreData coreData;
 
-        private GameRules rules;
+        private MatchRules match;
         private bool gameStarted;
 
-        public event Action<StatType, int, int> OnStatChanged;
-        public event Action<int, int> OnStudyDebtChanged;
-        public event Action<TimeOfDay> OnPeriodChanged;
+        // Shared by both rule sets.
         public event Action<int> OnDayStarted;
-        public event Action<int> OnDayEnded;
-        public event Action<StatType> OnBurnout;
         public event Action OnFinalDayReached;
         public event Action OnGameRestarted;
 
-        public GameConfig Config => config;
+        // Mechanics v0.1.
+        public event Action<Meter, int, int> OnMeterChanged;
+        public event Action<DecisionRecord> OnDecisionResolved;
+        public event Action<Meter, MeterSide> OnImbalance;
+        public event Action<DayStage> OnStageChanged;
+
+        public BalanceRules Balance => match?.Balance;
+        public CatalogData Catalog => match?.Catalog;
         // Exposed for reading (HUD, save system). Mutate only through the methods below.
-        public GameState State => rules?.State;
+        public MatchState Match => match?.State;
+        public EventDefinition CurrentEvent => match?.CurrentEvent;
+
+        // Domain reload is disabled in this project: statics must be cleared on every Play.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Instance = null;
+        }
 
         private void Awake()
         {
@@ -39,26 +54,42 @@ namespace AmanhaEuEstudo.Core
                 Destroy(this);
                 return;
             }
-            if (config == null)
+            bool ready = UsesLegacyRules
+                ? SetupLegacy()
+                : Setup(coreData != null ? coreData : Resources.Load<CoreData>(CoreData.ResourceName));
+            if (ready) Instance = this;
+        }
+
+        // Builds the v0.1 rules once. Called by Awake; tests call it directly.
+        public bool Setup(CoreData data)
+        {
+            if (UsesLegacyRules || match != null) return false;
+            if (data == null || !data.IsComplete)
             {
-                Debug.LogError("GameManager has no GameConfig assigned.", this);
-                return;
+                Debug.LogError("GameManager has no core data: run 'Tools > Amanhã eu estudo > Fase 3 > " +
+                    "1 - Criar dados do Core v2'.", this);
+                return false;
+            }
+            var errors = CatalogValidator.Validate(data.catalog.data, data.balance.rules);
+            if (errors.Count > 0)
+            {
+                Debug.LogError($"Invalid event catalog:\n{string.Join("\n", errors)}", data.catalog);
+                return false;
             }
 
-            Instance = this;
-            rules = new GameRules(config);
-            rules.OnStatChanged += (s, o, n) => OnStatChanged?.Invoke(s, o, n);
-            rules.OnStudyDebtChanged += (o, n) => OnStudyDebtChanged?.Invoke(o, n);
-            rules.OnPeriodChanged += p => OnPeriodChanged?.Invoke(p);
-            rules.OnDayStarted += d => OnDayStarted?.Invoke(d);
-            rules.OnDayEnded += d => OnDayEnded?.Invoke(d);
-            rules.OnBurnout += s => OnBurnout?.Invoke(s);
-            rules.OnFinalDayReached += () => OnFinalDayReached?.Invoke();
-            rules.OnGameRestarted += () => OnGameRestarted?.Invoke();
+            match = new MatchRules(data.balance.rules, data.catalog.data);
+            match.OnMeterChanged += (m, o, n) => OnMeterChanged?.Invoke(m, o, n);
+            match.OnDecisionResolved += r => OnDecisionResolved?.Invoke(r);
+            match.OnImbalance += (m, s) => OnImbalance?.Invoke(m, s);
+            match.OnDayStarted += d => OnDayStarted?.Invoke(d);
+            match.OnStageChanged += s => OnStageChanged?.Invoke(s);
+            match.OnFinalDayReached += () => OnFinalDayReached?.Invoke();
+            match.OnGameRestarted += () => OnGameRestarted?.Invoke();
+            return true;
         }
 
         // Runs before other scripts' Start (execution order -100). Listeners must subscribe in OnEnable
-        // to receive the initial events; objects created later should read State when they spawn.
+        // to receive the initial events; objects created later should read the state when they spawn.
         private void Start()
         {
             if (startOnStart && !gameStarted) StartNewGame();
@@ -67,51 +98,53 @@ namespace AmanhaEuEstudo.Core
         // First call starts the game; later calls restart it (OnGameRestarted fires first).
         public void StartNewGame()
         {
-            if (rules == null) return;
-            if (gameStarted)
+            if (UsesLegacyRules)
             {
+                StartLegacyGame();
+                return;
+            }
+            if (match == null) return;
+            bool restart = gameStarted;
+            gameStarted = true;
+            if (restart) match.Restart();
+            else match.StartGame();
+        }
+
+        public void RestartGame()
+        {
+            if (UsesLegacyRules)
+            {
+                if (rules == null) return;
+                gameStarted = true;
                 rules.Restart();
                 return;
             }
+            if (match == null) return;
             gameStarted = true;
-            rules.StartGame();
+            match.Restart();
         }
 
-        // Resumes a saved game: same initial events as a new one, without OnGameRestarted.
-        public bool LoadGame(GameState saved)
+        // Resumes a saved match without reapplying anything.
+        public bool LoadGame(MatchState saved)
         {
-            if (rules == null || !rules.Load(saved)) return false;
+            if (match == null || !match.Load(saved)) return false;
             gameStarted = true;
             return true;
+        }
+
+        public List<AlternativeDefinition> GetAvailableAlternatives()
+        {
+            return match != null ? match.GetAvailableAlternatives() : new List<AlternativeDefinition>();
+        }
+
+        public bool ApplyDecision(string eventId, string alternativeId, MinigameOutcome outcome = default)
+        {
+            return match != null && match.ApplyDecision(eventId, alternativeId, outcome);
         }
 
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
-        }
-
-        public List<ChoiceData> GetAvailableChoices()
-        {
-            return rules != null ? rules.GetAvailableChoices() : new List<ChoiceData>();
-        }
-
-        // performanceMultiplier scales positive deltas only (see GameRules.ApplyChoice).
-        public bool ApplyChoice(ChoiceData choice, float performanceMultiplier = 1f)
-        {
-            return rules != null && rules.ApplyChoice(choice, performanceMultiplier);
-        }
-
-        // Hook for the minigames: true when this choice must be played at maximum difficulty.
-        public bool IsMaxDifficultyForced(ChoiceData choice)
-        {
-            return rules != null && rules.IsMaxDifficultyForced(choice);
-        }
-
-        public void RestartGame()
-        {
-            if (rules == null) return;
-            gameStarted = true;
-            rules.Restart();
         }
     }
 }

@@ -16,6 +16,7 @@ namespace AmanhaEuEstudo.Tests
         [TestCase("study", "MinigameQuiz")]
         [TestCase("gym", "MinigameAcademia")]
         [TestCase("memes", "MinigameDoomscroll")]
+        [Category("Legacy")]
         public void Route_MapsChoiceToScene(string choice, string expected)
         {
             Assert.IsTrue(MinigameRoutes.TryGetScene(Routes, choice, 3, out var scene));
@@ -26,6 +27,7 @@ namespace AmanhaEuEstudo.Tests
         [TestCase(2, "MinigameQuiz")]
         [TestCase(13, "MinigameAula")]
         [TestCase(14, "MinigameQuiz")]
+        [Category("Legacy")]
         public void Route_MorningAlternatesByDayParity(int day, string expected)
         {
             Assert.IsTrue(MinigameRoutes.TryGetScene(Routes, "go_to_college", day, out var scene));
@@ -33,6 +35,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Route_ChoiceWithoutMinigame_IsFalse()
         {
             Assert.IsFalse(MinigameRoutes.TryGetScene(Routes, "sleep_early", 1, out var scene));
@@ -91,6 +94,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_PressOnSymbol_IsHit_AndScores()
         {
             var rules = Doom();
@@ -101,6 +105,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_ThreeExpiredSymbolsInARow_Lose_WithScoreZero()
         {
             var rules = Doom();
@@ -118,6 +123,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_HitResetsTheMissStreak()
         {
             var rules = Doom();
@@ -129,6 +135,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_MashingWithoutSymbol_Loses()
         {
             var rules = Doom();
@@ -139,6 +146,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_Finishes_WithHitsOverSymbols()
         {
             // Room for exactly two symbols.
@@ -153,6 +161,7 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
+        [Category("Legacy")]
         public void Doom_DoesNotShowASymbolThatDoesNotFit()
         {
             var rules = Doom(1.2f);

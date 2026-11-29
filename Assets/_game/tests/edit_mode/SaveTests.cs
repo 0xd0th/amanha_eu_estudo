@@ -8,6 +8,7 @@ using UnityEngine;
 namespace AmanhaEuEstudo.Tests
 {
     // Save data, loading a game and period advance.
+    [Category("Legacy")]
     public class SaveTests
     {
         private readonly List<Object> created = new List<Object>();
