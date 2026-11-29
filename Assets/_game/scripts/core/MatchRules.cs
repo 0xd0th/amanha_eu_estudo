@@ -45,7 +45,7 @@ namespace AmanhaEuEstudo.Core
             var current = CurrentEvent;
             if (current?.alternatives == null) return result;
             foreach (var alternative in current.alternatives)
-                if (IsAllowed(alternative)) result.Add(alternative);
+                if (IsAllowed(Balance, State.day, State.stage, alternative)) result.Add(alternative);
             return result;
         }
 
@@ -71,7 +71,7 @@ namespace AmanhaEuEstudo.Core
             var current = CurrentEvent;
             if (current == null || current.id != eventId) return false;
             var alternative = current.Find(alternativeId);
-            if (alternative == null || !IsAllowed(alternative)) return false;
+            if (!IsAllowed(Balance, State.day, State.stage, alternative)) return false;
             if (outcome.performed && outcome.kind != alternative.minigame) return false;
 
             var before = State.Values;
@@ -144,11 +144,13 @@ namespace AmanhaEuEstudo.Core
             return true;
         }
 
-        // On a mandatory lesson day the morning only offers the lesson.
-        private bool IsAllowed(AlternativeDefinition alternative)
+        // Hidden alternatives are never offered; on a mandatory lesson day the morning only offers the
+        // lesson.
+        public static bool IsAllowed(BalanceRules balance, int day, DayStage stage,
+            AlternativeDefinition alternative)
         {
-            if (alternative == null) return false;
-            return State.stage != DayStage.Morning || !Balance.IsLessonMandatory(State.day)
+            if (alternative == null || alternative.hidden) return false;
+            return stage != DayStage.Morning || !balance.IsLessonMandatory(day)
                 || alternative.minigame == MinigameKind.Lesson;
         }
 

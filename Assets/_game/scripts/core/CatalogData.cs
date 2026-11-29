@@ -17,6 +17,8 @@ namespace AmanhaEuEstudo.Core
         [UnityEngine.TextArea] public string consequence;
         [UnityEngine.Tooltip("The effect values are not the author's final ones.")]
         public bool provisional;
+        [UnityEngine.Tooltip("Never offered to the player.")]
+        public bool hidden;
 
         public bool HasTag(string tag) => tags != null && Array.IndexOf(tags, tag) >= 0;
     }
@@ -50,6 +52,27 @@ namespace AmanhaEuEstudo.Core
         public string[] tags = new string[0];
         public ComboRule[] combos = new ComboRule[0];
         public EventDefinition[] events = new EventDefinition[0];
+        public CharacterDefinition[] characters = new CharacterDefinition[0];
+        public ConversationDefinition[] conversations = new ConversationDefinition[0];
+        public QuizQuestion[] questions = new QuizQuestion[0];
+
+        public ConversationDefinition ConversationOf(int day)
+        {
+            if (conversations == null) return null;
+            foreach (var conversation in conversations)
+                if (conversation != null && conversation.day == day) return conversation;
+            return null;
+        }
+
+        // Questions of the lesson of a day, in catalog order.
+        public System.Collections.Generic.List<QuizQuestion> QuestionsOf(int day)
+        {
+            var result = new System.Collections.Generic.List<QuizQuestion>();
+            if (questions == null) return result;
+            foreach (var question in questions)
+                if (question != null && question.day == day) result.Add(question);
+            return result;
+        }
 
         public EventDefinition EventAt(int day, DayStage stage)
         {

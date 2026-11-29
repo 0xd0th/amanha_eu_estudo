@@ -1,0 +1,2171 @@
+{
+  "formato": 1,
+  "id": "provisorio_v1",
+  "personagens": [
+    {
+      "codigo": "A",
+      "nome": "RONALDO"
+    },
+    {
+      "codigo": "B",
+      "nome": "FLÁVIO"
+    },
+    {
+      "codigo": "C",
+      "nome": "SKY"
+    }
+  ],
+  "tags": [
+    "aula",
+    "faltar",
+    "estudo",
+    "academia",
+    "encontro",
+    "sono",
+    "social",
+    "sair"
+  ],
+  "combos": [
+    {
+      "id": "revisao_interrompida",
+      "tagTarde": "estudo",
+      "tagNoite": "sair",
+      "efeito": [0, 3, 0, -3]
+    }
+  ],
+  "eventos": [
+    {
+      "id": "d01_manha",
+      "dia": 1,
+      "estagio": "manha",
+      "contexto": "PRIMEIRO DIA DEPOIS DO TÉRMINO. A PRIMEIRA AULA É OBRIGATÓRIA E A ROTINA COMEÇA AGORA.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-3, 3, -2, 3],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "VOCÊ ASSISTIU À AULA. A ROTINA COMEÇOU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d01_tarde",
+      "dia": 1,
+      "estagio": "tarde",
+      "contexto": "SOBROU A TARDE. DÁ PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA.",
+      "personagens": [],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-2, 5, -3, 8],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "A MATÉRIA ANDOU. A CABEÇA PESOU E O CELULAR FICOU MUDO.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-5, 0, 3, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "CONHECER A TURMA",
+          "efeito": [-2, -4, 8, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "VOCÊ DECOROU NOMES E DEU BOAS RISADAS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d01_noite",
+      "dia": 1,
+      "estagio": "noite",
+      "contexto": "A NOITE CHEGOU. {A} MANDOU MENSAGEM.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [8, -5, -3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "CONVERSAR COM {A}",
+          "efeito": [-4, 1, 7, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "A CONVERSA FOI CURTA, MAS FEZ BEM.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d02_manha",
+      "dia": 2,
+      "estagio": "manha",
+      "contexto": "O PROF. NAKARA JÁ COBROU A PRIMEIRA LISTA. A AULA PROMETE RESPOSTAS, MAS A CAMA CHAMA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-5, 2, -3, 2],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "A LISTA FEZ MAIS SENTIDO DEPOIS DA EXPLICAÇÃO.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "DORMIR ATÉ MAIS TARDE",
+          "efeito": [3, -1, -1, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "O CORPO AGRADECEU. A CONSCIÊNCIA NEM TANTO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d02_tarde",
+      "dia": 2,
+      "estagio": "tarde",
+      "contexto": "A COBRANÇA ESTÁ NA SUA CABEÇA. {B} OFERECE UM CAFÉ.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 3, -6, 6],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "LISTA ADIANTADA, MUNDO LÁ FORA IGNORADO.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-5, -2, 5, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "CAFÉ COM {B}",
+          "efeito": [-1, 1, 9, 1],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "O CAFÉ RENDEU DESABAFO E UMA DICA DA LISTA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d02_noite",
+      "dia": 2,
+      "estagio": "noite",
+      "contexto": "{B} ESTÁ ONLINE E CHAMANDO PARA UMA PARTIDA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [4, -4, -3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "JOGAR ONLINE COM {B}",
+          "efeito": [-5, -2, 7, -4],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "UMA PARTIDA VIROU CINCO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d03_manha",
+      "dia": 3,
+      "estagio": "manha",
+      "contexto": "A ENTREGA DO TRABALHO FOI ANUNCIADA. DÁ PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-3, 3, -3, 2],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "AS REGRAS FICARAM CLARAS E A PREOCUPAÇÃO TAMBÉM.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "ADIANTAR A ENTREGA",
+          "efeito": [-5, 5, -2, 1],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "VOCÊ ADIANTOU UM PEDAÇO, MAS PERDEU AS REGRAS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d03_tarde",
+      "dia": 3,
+      "estagio": "tarde",
+      "contexto": "{C} QUER ORGANIZAR AS ANOTAÇÕES ANTES QUE A ENTREGA APERTE.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 2, -3, 5],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "VOCÊ COMEÇOU O TRABALHO ANTES DE VIRAR URGÊNCIA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-6, -2, 3, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "ORGANIZAR COM {C}",
+          "efeito": [-2, 1, 7, 3],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "CADERNOS EM ORDEM E UMA PARCERIA NOVA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d03_extra",
+      "dia": 3,
+      "estagio": "extra",
+      "contexto": "O GRUPO DA ENTREGA NÃO PARA DE APITAR. ALGUÉM PRECISA ORGANIZAR, E ISSO DÁ TRABALHO.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "coordenar",
+          "rotulo": "ASSUMIR A COORDENAÇÃO",
+          "efeito": [-4, 3, 3, 3],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "AGORA TUDO PASSA POR VOCÊ.",
+          "provisorio": true
+        },
+        {
+          "id": "limitar",
+          "rotulo": "FAZER SÓ A MINHA PARTE",
+          "efeito": [1, -2, 0, 0],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "VOCÊ SE POUPOU E SUMIU UM POUCO DO GRUPO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d03_noite",
+      "dia": 3,
+      "estagio": "noite",
+      "contexto": "A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA.",
+      "personagens": [
+        "A",
+        "B",
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [5, -5, -3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "ENCONTRO DA TURMA",
+          "efeito": [-4, 2, 6, -3],
+          "minigame": "nenhum",
+          "tags": [
+            "social",
+            "sair"
+          ],
+          "consequencia": "VOCÊ VOLTOU TARDE E COM HISTÓRIAS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d04_manha",
+      "dia": 4,
+      "estagio": "manha",
+      "contexto": "O CONTEÚDO ESTÁ ACUMULANDO E O SEU QUARTO TAMBÉM.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-3, 3, -3, 3],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "VOCÊ TAPOU UM BURACO DA MATÉRIA E SAIU COM A CABEÇA CHEIA.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "ARRUMAR O QUARTO",
+          "efeito": [-3, -6, 0, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "QUARTO EM ORDEM, CABEÇA UM POUCO MAIS LEVE.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d04_tarde",
+      "dia": 4,
+      "estagio": "tarde",
+      "contexto": "{A} TRAVOU NA MATÉRIA E PEDIU SOCORRO. O SEU ACÚMULO CONTINUA ESPERANDO.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 5, -5, 5],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "O ACÚMULO DIMINUIU. A PRESSÃO NEM TANTO.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-5, -1, 4, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "AJUDAR {A}",
+          "efeito": [-1, 3, 7, 2],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "EXPLICAR PARA {A} CUSTOU ENERGIA E RENDEU GRATIDÃO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d04_noite",
+      "dia": 4,
+      "estagio": "noite",
+      "contexto": "{A} QUER CONTINUAR O PAPO DA TARDE.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [8, -5, -4, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "PAPO COM {A}",
+          "efeito": [-4, -3, 6, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "DESABAFAR DEIXOU O PEITO MAIS LEVE.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d05_manha",
+      "dia": 5,
+      "estagio": "manha",
+      "contexto": "DIA DE SIMULADO NA SALA. LÁ FORA, UM SOL DE RACHAR.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-4, 2, -3, 2],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "O SIMULADO MOSTROU ONDE APERTA.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "CORRER NA PRAIA",
+          "efeito": [-3, -3, -1, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "SUOR, VENTO E ZERO NOTIFICAÇÕES.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d05_tarde",
+      "dia": 5,
+      "estagio": "tarde",
+      "contexto": "DEPOIS DO SIMULADO, {B} PROPÕE UM LANCHE PARA ESQUECER AS QUESTÕES.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-3, 2, -5, 6],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "VOCÊ REFEZ O SIMULADO QUESTÃO POR QUESTÃO.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-5, -4, 0, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "LANCHE COM {B}",
+          "efeito": [-2, -5, 11, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "COXINHA, RISADA E NENHUMA CONFERÊNCIA DE GABARITO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d05_noite",
+      "dia": 5,
+      "estagio": "noite",
+      "contexto": "{B} QUER REVANCHE NOS JOGOS.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [7, -7, -4, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "JOGOS COM {B}",
+          "efeito": [-3, -2, 6, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "REVANCHE ACEITA, SONO ADIADO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d06_manha",
+      "dia": 6,
+      "estagio": "manha",
+      "contexto": "AULA DE ORGANIZAÇÃO DO TRABALHO EM GRUPO. EM CASA, PEDIRAM A SUA AJUDA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-2, 6, -1, 3],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "O GRUPO COMBINOU AS PARTES. FOI UMA MANHÃ LONGA.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "AJUDAR EM CASA",
+          "efeito": [0, -3, 6, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "A FAMÍLIA CONTOU COM VOCÊ.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d06_tarde",
+      "dia": 6,
+      "estagio": "tarde",
+      "contexto": "{C} MARCOU ESTUDO EM GRUPO. É PRODUTIVO, MAS TEM MUITA GENTE FALANDO.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-3, 5, -6, 5],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "HORAS DE FOCO E NENHUMA CONVERSA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-5, -3, 1, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "ESTUDO EM GRUPO COM {C}",
+          "efeito": [-6, 5, 7, 4],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "ENTRE UMA FOFOCA E OUTRA, A MATÉRIA ANDOU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d06_extra",
+      "dia": 6,
+      "estagio": "extra",
+      "contexto": "UM ARQUIVO DO GRUPO CHEGOU PELA METADE E O PRAZO CORRE.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "refazer",
+          "rotulo": "REFAZER O QUE FALTA",
+          "efeito": [-7, 2, 2, 5],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "VOCÊ SALVOU O ARQUIVO NO BRAÇO.",
+          "provisorio": true
+        },
+        {
+          "id": "negociar",
+          "rotulo": "NEGOCIAR A DIVISÃO",
+          "efeito": [2, 4, 4, 1],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "A CONVERSA DIVIDIU O PESO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d06_noite",
+      "dia": 6,
+      "estagio": "noite",
+      "contexto": "FESTA DE INTEGRAÇÃO: MÚSICA ALTA ATÉ TARDE E A TURMA INTEIRA.",
+      "personagens": [
+        "A",
+        "B",
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [6, -5, -4, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "IR À FESTA",
+          "efeito": [-9, -4, 13, -4],
+          "minigame": "nenhum",
+          "tags": [
+            "social",
+            "sair"
+          ],
+          "consequencia": "VOCÊ DANÇOU ATÉ AS PERNAS PEDIREM ARREGO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d07_manha",
+      "dia": 7,
+      "estagio": "manha",
+      "contexto": "METADE DO CAMINHO. O CANSAÇO APARECE E O CINEMA ESTÁ COM SESSÃO CEDO.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-2, 4, -5, 2],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "VOCÊ FICOU ATÉ O FIM, NO MODO ECONOMIA DE BATERIA.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "CINEMA SEM CULPA",
+          "efeito": [1, -4, 0, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "DUAS HORAS EM OUTRO MUNDO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d07_tarde",
+      "dia": 7,
+      "estagio": "tarde",
+      "contexto": "{A} CHAMA PARA UM PASSEIO LONGO. AS PERNAS JÁ RECLAMAM.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-2, 7, -2, 7],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "METADE DA MATÉRIA REVISADA, METADE DA PACIÊNCIA GASTA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-8, 0, 5, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "PASSEAR COM {A}",
+          "efeito": [-6, -5, 9, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "UMA TARDE LEVE QUE ACABOU COM OS PÉS DOENDO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d07_noite",
+      "dia": 7,
+      "estagio": "noite",
+      "contexto": "{A} LIGA PARA SABER COMO VOCÊ ESTÁ NA METADE DO CAMINHO.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [7, -8, -1, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "CHAMADA COM {A}",
+          "efeito": [-1, -3, 7, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "A CHAMADA TERMINOU MELHOR DO QUE COMEÇOU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d08_manha",
+      "dia": 8,
+      "estagio": "manha",
+      "contexto": "ASSUNTO NOVO E DIFÍCIL. A BIBLIOTECA É UMA ALTERNATIVA SILENCIOSA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-4, 4, -5, 5],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "O ASSUNTO NOVO ENTROU AOS SOLAVANCOS.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "BIBLIOTECA EM SILÊNCIO",
+          "efeito": [0, 1, -3, 2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "POUCA CONVERSA E ALGUMAS PÁGINAS VENCIDAS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d08_tarde",
+      "dia": 8,
+      "estagio": "tarde",
+      "contexto": "{B} MORA LONGE E CHAMOU PARA UMA VISITA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 2, -6, 9],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "O ASSUNTO NOVO COMEÇOU A CEDER.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-3, -3, 2, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "VISITAR {B}",
+          "efeito": [-4, -1, 11, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "A VIAGEM FOI LONGA E A CONVERSA MAIS AINDA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d08_noite",
+      "dia": 8,
+      "estagio": "noite",
+      "contexto": "PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [6, -5, -6, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "PARTIDA ONLINE",
+          "efeito": [-5, 4, 6, -3],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "VOCÊ JOGOU PENSANDO NA MATÉRIA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d09_manha",
+      "dia": 9,
+      "estagio": "manha",
+      "contexto": "PRAZO APERTADO PARA AMANHÃ. A AULA AJUDA, MAS A ENTREGA NÃO SE FAZ SOZINHA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-1, 3, -3, 4],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "VOCÊ ASSISTIU OLHANDO PARA O RELÓGIO.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "VIRAR NO TRABALHO",
+          "efeito": [-6, 5, -1, 1],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "O TRABALHO ANDOU. O PESCOÇO TRAVOU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d09_tarde",
+      "dia": 9,
+      "estagio": "tarde",
+      "contexto": "{C} PROPÕE RESOLVER A TAREFA EM DUPLA. O RELÓGIO NÃO PERDOA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 4, -2, 10],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "VOCÊ ESTUDOU COM O PRAZO NA NUCA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-8, -1, 1, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "TAREFA EM DUPLA",
+          "efeito": [-7, 0, 9, 5],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "A TAREFA SAIU NO SUFOCO, MAS SAIU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d09_extra",
+      "dia": 9,
+      "estagio": "extra",
+      "contexto": "CHEGOU UM CONVITE PARA HOJE, COM ENTREGA PARA AMANHÃ.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "confirmar",
+          "rotulo": "CONFIRMAR PRESENÇA",
+          "efeito": [-3, 2, 4, -2],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "VOCÊ CONFIRMOU. O PRAZO CONTINUA ALI.",
+          "provisorio": true
+        },
+        {
+          "id": "recusar",
+          "rotulo": "RECUSAR O CONVITE",
+          "efeito": [-2, 1, -7, 1],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "VOCÊ DISSE QUE NÃO CONFIRMA HOJE.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d09_noite",
+      "dia": 9,
+      "estagio": "noite",
+      "contexto": "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI ATÉ DE MADRUGADA.",
+      "personagens": [
+        "A",
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [4, -4, -3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "FESTA ATÉ TARDE",
+          "efeito": [-7, 7, 11, -5],
+          "minigame": "nenhum",
+          "tags": [
+            "social",
+            "sair"
+          ],
+          "consequencia": "A FESTA FOI ÓTIMA ATÉ VOCÊ LEMBRAR DA ENTREGA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d10_manha",
+      "dia": 10,
+      "estagio": "manha",
+      "contexto": "DEVOLUTIVA DO NAKARA. OUVIR AS CRÍTICAS PODE ENSINAR OU AZEDAR O DIA.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-3, 1, -1, 4],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "AS CRÍTICAS DOERAM, MAS APONTARAM O CAMINHO.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "CAFÉ DEMORADO",
+          "efeito": [-1, 0, 4, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "UM CAFÉ SEM PRESSA E UM PAPO À TOA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d10_tarde",
+      "dia": 10,
+      "estagio": "tarde",
+      "contexto": "DEPOIS DA DEVOLUTIVA, {A} QUER CONVERSAR COM CALMA.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 4, -8, 6],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "VOCÊ CORRIGIU O QUE O NAKARA APONTOU.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-7, -4, 6, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "CONVERSAR COM {A}",
+          "efeito": [-1, -6, 10, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "UM PAPO TRANQUILO COLOCOU AS CRÍTICAS NO LUGAR.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d10_noite",
+      "dia": 10,
+      "estagio": "noite",
+      "contexto": "O GRUPO DA TURMA ESTÁ COMENTANDO A DEVOLUTIVA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [7, -6, -1, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "CONVERSAR NO GRUPO",
+          "efeito": [-2, 0, 3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "MUITA OPINIÃO, ALGUM CONSOLO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d11_manha",
+      "dia": 11,
+      "estagio": "manha",
+      "contexto": "ÚLTIMO ASSUNTO DA PROVA. SUAS PÁLPEBRAS PESAM TONELADAS.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-5, 1, -1, 4],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "VOCÊ LUTOU CONTRA O SONO E ANOTOU O ESSENCIAL.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "TIRAR UM COCHILO",
+          "efeito": [5, -3, 1, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "VOCÊ ACORDOU SEM SABER O ANO, MAS DESCANSADO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d11_tarde",
+      "dia": 11,
+      "estagio": "tarde",
+      "contexto": "{B} PRECISA DE UMA MÃO A TARDE INTEIRA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-3, 5, -6, 7],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "O ÚLTIMO ASSUNTO ENTROU NA MARRA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-6, -4, 4, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "AJUDAR {B}",
+          "efeito": [-5, 0, 7, 1],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "VOCÊ AJUDOU E SAIU NO BAGAÇO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d11_noite",
+      "dia": 11,
+      "estagio": "noite",
+      "contexto": "CAMPEONATO ENTRE AMIGOS. NINGUÉM GOSTA DE PERDER.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [10, -8, -4, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "JOGOS COMPETITIVOS",
+          "efeito": [-4, 7, 6, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "A COMPETIÇÃO ESQUENTOU A CABEÇA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d12_manha",
+      "dia": 12,
+      "estagio": "manha",
+      "contexto": "REVISÃO COLETIVA EM SALA. TEM VIDEOAULA SALVA PARA ASSISTIR DE PIJAMA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-5, 5, -1, 2],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "A REVISÃO AMARROU PONTAS SOLTAS.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "VER VIDEOAULA",
+          "efeito": [-2, -4, -6, 1],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "NO SEU RITMO, COM PAUSAS ILIMITADAS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d12_tarde",
+      "dia": 12,
+      "estagio": "tarde",
+      "contexto": "A TURMA VAI REVISAR JUNTA. MUITA TROCA E MUITA ANSIEDADE NO AR.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-1, 6, -8, 5],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "REVISÃO SOLITÁRIA E EFICIENTE.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-6, -4, 6, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "REVISAR EM GRUPO",
+          "efeito": [0, 5, 6, 4],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "DÚVIDAS TIRADAS E NERVOS COMPARTILHADOS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d12_extra",
+      "dia": 12,
+      "estagio": "extra",
+      "contexto": "REVISÃO DE ÚLTIMA HORA: PEDIRAM ALGUÉM PARA APRESENTAR UM TEMA.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "apresentar",
+          "rotulo": "APRESENTAR PARA O GRUPO",
+          "efeito": [-2, 1, 4, 4],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "VOCÊ EXPLICOU, GAGUEJOU E APRENDEU.",
+          "provisorio": true
+        },
+        {
+          "id": "individual",
+          "rotulo": "REVISAR POR CONTA",
+          "efeito": [-2, 2, -6, 3],
+          "minigame": "nenhum",
+          "tags": [],
+          "consequencia": "SILÊNCIO, FOCO E NENHUMA PLATEIA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d12_noite",
+      "dia": 12,
+      "estagio": "noite",
+      "contexto": "ENCONTRO DE REVISÃO À NOITE, PARA QUEM AINDA TEM FÔLEGO.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [6, -6, -5, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "ENCONTRO DE REVISÃO",
+          "efeito": [-7, 5, 4, 2],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "REVISAR EM BANDO CANSOU, MAS AJUDOU.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d13_manha",
+      "dia": 13,
+      "estagio": "manha",
+      "contexto": "DESPEDIDA DA TURMA NO PÁTIO. A CIDADE TAMBÉM MERECE UM PASSEIO.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-5, 5, -4, 5],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "TEVE AULA E TEVE ABRAÇO NO FINAL.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "PASSEAR PELA CIDADE",
+          "efeito": [0, -5, 2, -2],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "A CABEÇA AREJOU ENTRE UMA PRAÇA E OUTRA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d13_tarde",
+      "dia": 13,
+      "estagio": "tarde",
+      "contexto": "{A} QUER SE ENCONTRAR ANTES QUE CADA UM SIGA SEU RUMO.",
+      "personagens": [
+        "A"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-5, 2, -8, 8],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "ENQUANTO SE DESPEDIAM, VOCÊ ESTUDAVA.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-2, -2, 2, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "ENCONTRAR {A}",
+          "efeito": [-5, -3, 11, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "UMA TARDE DE LEMBRANÇAS QUE AQUECEU O PEITO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d13_noite",
+      "dia": 13,
+      "estagio": "noite",
+      "contexto": "DESPEDIDA CURTA, SÓ PARA ABRAÇAR A TURMA E VOLTAR CEDO.",
+      "personagens": [
+        "A",
+        "B",
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [4, -4, -3, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "DESPEDIDA DA TURMA",
+          "efeito": [-6, -2, 10, -1],
+          "minigame": "nenhum",
+          "tags": [
+            "social",
+            "sair"
+          ],
+          "consequencia": "FOI RÁPIDO E DEU AQUELE APOIO QUE FALTAVA.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d14_manha",
+      "dia": 14,
+      "estagio": "manha",
+      "contexto": "VÉSPERA DA PROVA. ÚLTIMA AULA, OU UMA MANHÃ PARA RESPIRAR.",
+      "personagens": [
+        "B"
+      ],
+      "alternativas": [
+        {
+          "id": "aula",
+          "rotulo": "IR PARA FACULDADE",
+          "efeito": [-1, 5, -2, 5],
+          "minigame": "aula",
+          "tags": [
+            "aula"
+          ],
+          "consequencia": "A ÚLTIMA AULA ACABOU. AGORA É COM VOCÊ.",
+          "provisorio": true
+        },
+        {
+          "id": "faltar",
+          "rotulo": "RESPIRAR E ORGANIZAR",
+          "efeito": [1, -7, -4, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "faltar"
+          ],
+          "consequencia": "MOCHILA PRONTA, CANETA CONFERIDA, CORAÇÃO MENOS ACELERADO.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d14_tarde",
+      "dia": 14,
+      "estagio": "tarde",
+      "contexto": "{C} PROPÕE TROCAR RESUMOS NA VÉSPERA.",
+      "personagens": [
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "estudar",
+          "rotulo": "ESTUDAR",
+          "efeito": [-4, 4, -3, 10],
+          "minigame": "nenhum",
+          "tags": [
+            "estudo"
+          ],
+          "consequencia": "ÚLTIMA PASSADA NOS RESUMOS.",
+          "provisorio": true
+        },
+        {
+          "id": "academia",
+          "rotulo": "ACADEMIA",
+          "efeito": [-4, 0, 3, 0],
+          "minigame": "academia",
+          "tags": [
+            "academia"
+          ],
+          "consequencia": "O CORPO RECLAMOU, MAS A CABEÇA AGRADECEU.",
+          "provisorio": true
+        },
+        {
+          "id": "encontro",
+          "rotulo": "TROCAR RESUMOS COM {C}",
+          "efeito": [-5, 3, 7, 4],
+          "minigame": "nenhum",
+          "tags": [
+            "encontro"
+          ],
+          "consequencia": "OS RESUMOS DE {C} COBRIRAM OS SEUS BURACOS.",
+          "provisorio": true
+        }
+      ]
+    },
+    {
+      "id": "d14_noite",
+      "dia": 14,
+      "estagio": "noite",
+      "contexto": "A TURMA ABRIU UMA ÚLTIMA CHAMADA PARA DESEJAR BOA SORTE.",
+      "personagens": [
+        "A",
+        "B",
+        "C"
+      ],
+      "alternativas": [
+        {
+          "id": "dormir",
+          "rotulo": "DORMIR CEDO",
+          "efeito": [7, -6, -1, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "sono"
+          ],
+          "consequencia": "UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.",
+          "provisorio": true
+        },
+        {
+          "id": "social",
+          "rotulo": "ÚLTIMA CHAMADA",
+          "efeito": [-1, -3, 10, 0],
+          "minigame": "nenhum",
+          "tags": [
+            "social"
+          ],
+          "consequencia": "TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO.",
+          "provisorio": true
+        }
+      ]
+    }
+  ],
+  "conversas": [
+    {
+      "dia": 1,
+      "falas": [
+        {
+          "quem": "A",
+          "texto": "VISH, CARA, QUE PAIA QUE ELA TERMINOU COM VOCÊ"
+        },
+        {
+          "quem": "A",
+          "texto": "ELA FALOU O MOTIVO?"
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "NÃO QUERO FALAR SOBRE",
+          "falas": []
+        }
+      ],
+      "fechamento": []
+    },
+    {
+      "dia": 2,
+      "falas": [
+        {
+          "quem": "B",
+          "texto": "VIU A LISTA QUE O NAKARA POSTOU?"
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "VI E FINGI QUE NÃO.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ESTRATÉGIA OUSADA."
+            }
+          ]
+        },
+        {
+          "texto": "AINDA NEM ABRI O PORTAL.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ABRE SENTADO."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "B",
+          "texto": "A AULA JÁ VAI COMEÇAR."
+        }
+      ]
+    },
+    {
+      "dia": 3,
+      "falas": [
+        {
+          "quem": "C",
+          "texto": "SAIU A DATA DA ENTREGA DO TRABALHO."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "JÁ? NEM PISQUEI.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "PISCA DEPOIS."
+            }
+          ]
+        },
+        {
+          "texto": "TENHO UM PLANO.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "ANOTA ANTES DE ESQUECER."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "C",
+          "texto": "VÃO EXPLICAR AS REGRAS HOJE."
+        }
+      ]
+    },
+    {
+      "dia": 4,
+      "falas": [
+        {
+          "quem": "A",
+          "texto": "MINHA PILHA DE MATÉRIA GANHOU VIDA PRÓPRIA."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "A MINHA JÁ PAGA ALUGUEL.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "COBRA ADIANTADO."
+            }
+          ]
+        },
+        {
+          "texto": "UMA COISA DE CADA VEZ.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "FALOU UMA PESSOA SÁBIA."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "A",
+          "texto": "BORA VER O QUE VEM HOJE."
+        }
+      ]
+    },
+    {
+      "dia": 5,
+      "falas": [
+        {
+          "quem": "B",
+          "texto": "HOJE É O PRIMEIRO SIMULADO."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "ERA HOJE?",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ERA. É. SERÁ."
+            }
+          ]
+        },
+        {
+          "texto": "VIM PARA PERDER COM DIGNIDADE.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "RESPEITO."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "B",
+          "texto": "A SALA ESTÁ ENCHENDO."
+        }
+      ]
+    },
+    {
+      "dia": 6,
+      "falas": [
+        {
+          "quem": "C",
+          "texto": "O TRABALHO VAI SER EM GRUPO."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "FICO COM A PARTE DE DESENHAR.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "TODO MUNDO QUER ESSA."
+            }
+          ]
+        },
+        {
+          "texto": "POSSO ORGANIZAR A PLANILHA.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "VOCÊ É RARIDADE."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "C",
+          "texto": "VAMOS COMBINAR ISSO NA AULA."
+        }
+      ]
+    },
+    {
+      "dia": 7,
+      "falas": [
+        {
+          "quem": "A",
+          "texto": "METADE DO CAMINHO. COMO ESTÁ A CABEÇA?"
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "INTEIRA, EU ACHO.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "JÁ É LUCRO."
+            }
+          ]
+        },
+        {
+          "texto": "FUNCIONANDO NO CAFÉ.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "CUIDADO COM ISSO."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "A",
+          "texto": "SEJA COMO FOR, O DIA SEGUE."
+        }
+      ]
+    },
+    {
+      "dia": 8,
+      "falas": [
+        {
+          "quem": "B",
+          "texto": "HOJE COMEÇA ASSUNTO NOVO."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "O ANTIGO AINDA NEM DESCEU.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ENTRA NA FILA."
+            }
+          ]
+        },
+        {
+          "texto": "MANDA VIR.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ESSA CONFIANÇA ME ASSUSTA."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "B",
+          "texto": "O NAKARA ACABOU DE CHEGAR."
+        }
+      ]
+    },
+    {
+      "dia": 9,
+      "falas": [
+        {
+          "quem": "C",
+          "texto": "A ENTREGA É AMANHÃ."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "NÃO FALA ESSA PALAVRA.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "ENTREGA. ENTREGA."
+            }
+          ]
+        },
+        {
+          "texto": "TÁ QUASE PRONTA.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "DEFINA QUASE."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "C",
+          "texto": "O DIA VAI SER CURTO."
+        }
+      ]
+    },
+    {
+      "dia": 10,
+      "falas": [
+        {
+          "quem": "A",
+          "texto": "SAIU A DEVOLUTIVA DO TRABALHO."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "NÃO SEI SE QUERO VER.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "QUERENDO OU NÃO, ELA EXISTE."
+            }
+          ]
+        },
+        {
+          "texto": "VAMOS APRENDER COM ELA.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "QUE MATURIDADE."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "A",
+          "texto": "VÃO COMENTAR EM SALA."
+        }
+      ]
+    },
+    {
+      "dia": 11,
+      "falas": [
+        {
+          "quem": "B",
+          "texto": "ÚLTIMO ASSUNTO DA PROVA, ACREDITA?"
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "FINALMENTE UMA BOA NOTÍCIA.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "ELE É O MAIS DIFÍCIL."
+            }
+          ]
+        },
+        {
+          "texto": "MEU CÉREBRO PEDIU FÉRIAS.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "NEGADO."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "B",
+          "texto": "DÁ PARA CHEGAR A TEMPO."
+        }
+      ]
+    },
+    {
+      "dia": 12,
+      "falas": [
+        {
+          "quem": "C",
+          "texto": "HOJE TEM REVISÃO COLETIVA."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "LEVO AS DÚVIDAS.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "TRAZ UM CARRINHO."
+            }
+          ]
+        },
+        {
+          "texto": "LEVO AS RESPOSTAS.",
+          "falas": [
+            {
+              "quem": "C",
+              "texto": "AÍ SIM."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "C",
+          "texto": "A TURMA ESTÁ SE JUNTANDO."
+        }
+      ]
+    },
+    {
+      "dia": 13,
+      "falas": [
+        {
+          "quem": "A",
+          "texto": "É A DESPEDIDA DA TURMA NESTE SEMESTRE."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "NEM PARECE.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "PASSOU VOANDO."
+            }
+          ]
+        },
+        {
+          "texto": "NÃO VOU CHORAR.",
+          "falas": [
+            {
+              "quem": "A",
+              "texto": "NINGUÉM PERGUNTOU."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "A",
+          "texto": "VEM TODO MUNDO PARA O PÁTIO."
+        }
+      ]
+    },
+    {
+      "dia": 14,
+      "falas": [
+        {
+          "quem": "B",
+          "texto": "AMANHÃ É A PROVA."
+        }
+      ],
+      "respostas": [
+        {
+          "texto": "ESTOU EM NEGAÇÃO.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "FICA LÁ SÓ ATÉ MEIO-DIA."
+            }
+          ]
+        },
+        {
+          "texto": "SEJA O QUE FOR, FOI ATÉ AQUI.",
+          "falas": [
+            {
+              "quem": "B",
+              "texto": "FOI MUITA COISA."
+            }
+          ]
+        }
+      ],
+      "fechamento": [
+        {
+          "quem": "B",
+          "texto": "HOJE É O ÚLTIMO ENSAIO."
+        }
+      ]
+    }
+  ]
+}

@@ -60,11 +60,19 @@ Só E altera a dificuldade, por função linear em ScriptableObject. F, P e S n�
 
 Guarda a foto do início do estágio, e o arquivo só muda quando o jogador confirma "salvar?". Derrota e NOVO JOGO não apagam o save. O fim do dia 14 é salvável. Save do formato 1 conta como "sem save".
 
+## catálogo e conteúdo
+
+- O catálogo (`data/core/event_catalog.asset`, importado de JSON: ver `CATALOGO-FORMATO.md`) é a única fonte de verdade de eventos, valores, textos, conversas e perguntas. `ChoiceData` e `ChoiceDefinition` estão fora do fluxo.
+- O catálogo atual é **provisório**: valores calibrados para os critérios (a)–(e) do §12 (ver `SIMULACAO.md`), não aprovados como balanceamento.
+- Conversa do dia 1: só os textos dos quadros 32-34, com uma resposta (G03). Quadros 35 (Flávio) e 61 (Thais) não usados (G03).
+- Estados sem saída existem (cerca de 1,8% dos estados alcançáveis) e todos têm um medidor a no máximo 7 pontos de um extremo (G03: aceito como consequência de escolhas anteriores).
+
 ## decisões G03 abertas e perguntas ao Said
 
 1. Nomes definitivos de F e P e o significado dos extremos. O quadro 09 do storyboard usa "saúde física / psicológica / social"; chamar F de "saúde" exige explicar por que 100 é ruim.
 2. HUD: coração = F, cérebro = P, pessoas = S; E no lugar da pilha de livros.
 3. **Academia concluída = terminou sem cair no vermelho.** Está certo?
-4. Catálogo real (46 eventos, 105 alternativas, textos e perguntas). Hoje há só o exemplo do dia 1, marcado como provisório.
+4. Catálogo real (46 eventos, 105 alternativas, textos e perguntas) no formato de `CATALOGO-FORMATO.md`. Revisar também `QUIZ-REVISAO.md`.
 5. Quais noites contam como "sair" e se estudo em grupo conta como "estudar".
 6. Fórmula do boss.
+7. No catálogo provisório a derrota mais comum em escolhas aleatórias é por F baixo: é a intenção?
