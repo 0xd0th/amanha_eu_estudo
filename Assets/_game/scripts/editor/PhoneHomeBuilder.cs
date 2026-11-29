@@ -19,7 +19,14 @@ public static class PhoneHomeBuilder
     static Image Box(string name, Transform parent, Vector2 size, Vector2 position, Color color)
     {
         var image = Rect(name, parent, size, position).gameObject.AddComponent<Image>();
-        image.color = color; image.raycastTarget = false; return image;
+        image.color = color;
+        image.raycastTarget = false;
+        if (name == "StatusPanel" || name == "Dock" || name == "IconBackground")
+        {
+            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_game/art/ui/hud/phone/rounded_panel.png");
+            image.type = Image.Type.Sliced;
+        }
+        return image;
     }
     static Text Label(string name, Transform parent, string value, int size, Vector2 dimensions, Vector2 position)
     {
