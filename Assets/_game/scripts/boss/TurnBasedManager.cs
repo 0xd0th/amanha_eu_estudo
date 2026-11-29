@@ -37,6 +37,7 @@ public class TurnBasedManager : MonoBehaviour
     [Header("Turno do Boss")]
     private int bossTurnCounter = 0; 
     private bool isAwaitingBossTurn  = false; 
+    private readonly AmanhaEuEstudo.Flow.CombatRolls rolls = new AmanhaEuEstudo.Flow.CombatRolls(); // sem sorte
 
     [Header("Elementos de HUD (UI)")]
     public Slider healthSlider;
@@ -159,14 +160,14 @@ private void UpdateLog(string message)
             return;
         }
 
-        if (Random.Range(0f, 100f) < bossEvasionChance)
+        if (rolls.Chance(AmanhaEuEstudo.Flow.CombatRoll.BossEvasion, bossEvasionChance))
         {
             UpdateLog("O Boss se esquivou do seu ataque!");
         }
         else
         {
             float damage = baseAttack;
-            if (Random.Range(0f, 100f) < playerCritChance)
+            if (rolls.Chance(AmanhaEuEstudo.Flow.CombatRoll.PlayerCritical, playerCritChance))
             {
                 damage *= 2f;
                 UpdateLog("ACERTO CRÍTICO!");
@@ -264,9 +265,9 @@ private void UpdateLog(string message)
         isAwaitingBossTurn = false;
         bossTurnCounter++;
 
-        float bossDamage = Random.Range(4f, 8.1f);
+        float bossDamage = rolls.Middle(4f, 8.1f);
         
-        if (Random.Range(0f, 100f) < playerEvasionChance)
+        if (rolls.Chance(AmanhaEuEstudo.Flow.CombatRoll.PlayerEvasion, playerEvasionChance))
         {
             UpdateLog("Você se esquivou do ataque físico do Chefe!");
         }
@@ -295,8 +296,8 @@ private void UpdateLog(string message)
 
     private void ExecuteBossSpell()
     {
-        int chosenSpell = Random.Range(0, 2);
-        bool spellHits = Random.Range(0f, 100f) < 75f;
+        int chosenSpell = rolls.Alternate(2);
+        bool spellHits = rolls.Chance(AmanhaEuEstudo.Flow.CombatRoll.SpellHit, 75f);
 
         if (!spellHits)
         {

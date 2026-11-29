@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AmanhaEuEstudo.Flow
 {
     // File access for the save slot. The path is injected so tests can use a temporary folder.
-    // The file changes only through Write: losing a match does not touch it.
+    // Losing during the preparation does not touch the file; the result of the exam erases it.
     public sealed class MatchSaveStore
     {
         private readonly string path;
@@ -28,6 +28,19 @@ namespace AmanhaEuEstudo.Flow
             {
                 Debug.LogWarning($"Could not read the save file: {e.Message}");
                 return false;
+            }
+        }
+
+        // After the exam the match is over.
+        public void Delete()
+        {
+            try
+            {
+                if (File.Exists(path)) File.Delete(path);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogError($"Could not delete the save file: {e.Message}");
             }
         }
 

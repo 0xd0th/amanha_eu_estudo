@@ -93,6 +93,13 @@ namespace AmanhaEuEstudo.EditorTools
             Ui("aula.focus_track", "Trilho da barra de foco", "aula (fora do fluxo)", "36", Dark, 400, 40),
             Background("aula.background", "Sala de computadores", "aula (fora do fluxo)", "36"),
             Icon("aula.monitor", "Monitor", "aula (fora do fluxo)", "36", Dark),
+            Character("boss_nakara", "Prof. Nakara. DIVERGÊNCIA: o quadro 63 mostra tronco nu com faixa vermelha; "
+                + "o GDD descreve camisa regata e caneta vermelha", "prova e finais", "63"),
+            Ui("boss.final_day_background", "Fundo vermelho do dia da avaliação", "antes da prova", "62",
+                new Color(0.91f, 0.28f, 0.30f), 1920, 1080),
+            Background("ending.victory_background", "Fundo do final de aprovação", "09_ending", "-"),
+            Background("ending.defeat_background", "Fundo do final de reprovação", "09_ending", "-"),
+
             Background("doom.background", "Fundo do doomscrolling", "doomscroll (fora do fluxo)", "54"),
             Icon("doom.symbol", "Símbolo zZ", "doomscroll (fora do fluxo)", "53", Symbol),
         };

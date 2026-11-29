@@ -41,6 +41,7 @@ namespace AmanhaEuEstudo.Gameplay
             OpeningSceneAdapter.TryAttach(scene, root);
             PauseMenuAdapter.Attach(scene, root);
             MinigameBridge.TryAttach(scene, root);
+            BossBridge.TryAttach(scene, root);
         }
     }
 }

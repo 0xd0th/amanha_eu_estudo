@@ -13,7 +13,7 @@ namespace AmanhaEuEstudo.EditorTools
         private static readonly string[] Scenes =
         {
             "00_opening", "02_home", "MinigameAula", "MinigameQuiz", "MinigameAcademia",
-            "MinigameProcrastinacao", "MinigameDoomscroll", "Chefe", "01_init_screen",
+            "MinigameProcrastinacao", "MinigameDoomscroll", "Chefe", "09_ending", "01_init_screen",
         };
 
         [MenuItem("Tools/Amanhã eu estudo/Registrar cenas na Scene List", priority = 105)]

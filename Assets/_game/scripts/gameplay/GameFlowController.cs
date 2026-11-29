@@ -23,7 +23,10 @@ namespace AmanhaEuEstudo.Gameplay
 
         private readonly MatchSession session = new MatchSession();
         private readonly PlayerProfile profile = new PlayerProfile();
+        private readonly ExamGate exam = new ExamGate();
         private MatchSaveStore store;
+        private BossConfig boss;
+        private bool introOpen;
         private bool skipOpeningOnce;
         private bool periodCardShown;
         private int cardDay;
@@ -42,7 +45,11 @@ namespace AmanhaEuEstudo.Gameplay
         public string PlayerName => profile.Name;
         public bool IsDialogOpen => overlays.Confirm.IsOpen;
         // True while the player must not act on the screen below.
-        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking;
+        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking || introOpen;
+        // Null until the Phase 6 data is built.
+        public BossConfig Boss => boss != null ? boss : boss = Resources.Load<BossConfig>(BossConfig.ResourceName);
+        public bool IsExamRunning => exam.IsRunning;
+        public BattleOutcome ExamResult => exam.Result;
         public bool HasValidSave => Store.TryLoad(manager.Balance, out _);
 
         private MatchSaveStore Store =>
@@ -110,7 +117,8 @@ namespace AmanhaEuEstudo.Gameplay
                 session.End();
                 return false;
             }
-            GoHome();
+            // A finished preparation goes straight to the exam, started by OnFinalDayReached.
+            if (!exam.IsRunning) GoHome();
             return true;
         }
 
@@ -127,6 +135,8 @@ namespace AmanhaEuEstudo.Gameplay
             // Static in the pause script: without this the next Esc would "resume" a closed pause.
             PauseManager.isPaused = false;
             periodCardShown = false;
+            introOpen = false;
+            exam.Reset();
             ClearMinigame();
         }
 
@@ -247,12 +257,78 @@ namespace AmanhaEuEstudo.Gameplay
             ShowEnd(texts.burnoutTitle, texts.burnoutBody, ReturnToMenu);
         }
 
-        // Provisional until the boss fight exists: the match goes on and can still be saved.
+        // The preparation is over: the match goes on, and can still be saved, until the exam result.
         private void HandleFinalDayReached()
         {
             if (!session.IsActive) return;
             session.Capture(profile.Name, CatalogId, manager.Match);
-            ShowEnd(texts.finalDayTitle, string.Empty, () => RequestReturnToMenu());
+            if (Boss == null)
+            {
+                Debug.LogWarning("No exam data: run 'Tools > Amanhã eu estudo > Fase 6'.", this);
+                ShowEnd(texts.finalDayTitle, string.Empty, () => RequestReturnToMenu());
+                return;
+            }
+            // After a minigame the exam waits for the result screen.
+            if (resolving) deferredEnd = StartExam;
+            else StartExam();
+        }
+
+        // ---------------------------------------------------------------- exam
+
+        // Frame 62 and then the exam scene, only once per match. The calendar is frozen: the finished
+        // preparation accepts no decision.
+        private void StartExam()
+        {
+            if (!exam.Start()) return;
+            overlays.CloseAll();
+            if (Boss.introPrefab == null)
+            {
+                LoadExam();
+                return;
+            }
+            introOpen = true;
+            var intro = Instantiate(Boss.introPrefab).GetComponent<ExamIntroView>();
+            intro.Show(Boss.introTitle, Boss.introDuration, LoadExam);
+        }
+
+        private void LoadExam()
+        {
+            introOpen = false;
+            // A scene may still be fading (loading a finished save): wait for it.
+            StartCoroutine(LoadWhenFree(Boss.examScene, AbortExam));
+        }
+
+        private System.Collections.IEnumerator LoadWhenFree(string scene, Action failed)
+        {
+            yield return new WaitUntil(() => !sceneFlow.IsLoading);
+            if (!sceneFlow.Load(scene)) failed();
+        }
+
+        // The single result of the exam: the match is over, the save is erased and the ending is shown.
+        public void FinishExam(BattleOutcome outcome)
+        {
+            if (!session.IsActive || !exam.Publish(outcome)) return;
+            Store.Delete();
+            session.End();
+            overlays.CloseAll();
+            SessionReset.Apply();
+            string title = outcome.ToString();
+            StartCoroutine(LoadWhenFree(Boss.endingScene,
+                () => overlays.MatchEnd.Show(title, string.Empty, texts.backToMenu, ReturnToMenu)));
+        }
+
+        // The exam scene cannot be played: nothing is decided and the save is kept.
+        public void AbortExam()
+        {
+            ReturnToMenu();
+        }
+
+        // "Jogar de novo" on the ending: a new match with the same name, straight to the hub.
+        public void PlayAgain()
+        {
+            if (IsBlocked) return;
+            BeginSession(profile.Name);
+            GoHome();
         }
 
         // Provisional: the catalog in use has no event for the current stage.
@@ -296,6 +372,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             string scene = SceneManager.GetActiveScene().name;
             if (scene == config.homeScene) return true;
+            if (exam.IsRunning && scene == Boss.examScene) return true;
             return pending != null && scene == minigameScene && FindAnyObjectByType<PauseManager>() == null;
         }
 
