@@ -99,6 +99,16 @@ namespace AmanhaEuEstudo.Core
             BeginNewGame(restarted: true);
         }
 
+        // Resumes a saved game. Returns false (no events, state untouched) if it cannot be resumed.
+        // Announces the same sequence as a new game, without OnGameRestarted. Nothing is reapplied.
+        public bool Load(GameState saved)
+        {
+            if (saved == null || !saved.CanResume(Config)) return false;
+            State.CopyFrom(saved);
+            AnnounceState();
+            return true;
+        }
+
         // Single path for start and restart, so both always announce the same sequence:
         // [OnGameRestarted] -> OnStatChanged (old == new) per stat -> OnStudyDebtChanged(0, 0)
         // -> OnDayStarted(1) -> OnPeriodChanged(Morning).
@@ -106,7 +116,12 @@ namespace AmanhaEuEstudo.Core
         {
             State.Reset(Config);
             if (restarted) OnGameRestarted?.Invoke();
+            AnnounceState();
+        }
 
+        // OnStatChanged (old == new) per stat -> OnStudyDebtChanged (old == new) -> OnDayStarted -> OnPeriodChanged.
+        private void AnnounceState()
+        {
             for (int i = 0; i < EnumExtensions.StatCount; i++)
             {
                 int value = State.stats[i];

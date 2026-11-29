@@ -49,7 +49,9 @@ pastas de código em `Assets/_game/scripts`:
 - `choices`: escolhas pelo telefone
 - `minigames`: minigames e seus componentes
 - `boss`: boss, turnos e gerenciador de tempo
-- `dialogue`, `gameplay`: reservadas, ainda vazias
+- `flow`: lógica pura do fluxo, save e hub (`AmanhaEuEstudo.Flow`, depende só do `core`)
+- `gameplay`: fluxo da partida, telas sobrepostas, hub e adaptadores das cenas existentes (`AmanhaEuEstudo.Gameplay`, em `Assembly-CSharp`)
+- `dialogue`: reservada, ainda vazia
 - `editor`: ferramentas de editor dos menus e das escolhas pelo telefone
 
 outras pastas de `Assets/_game`:
@@ -72,6 +74,25 @@ os menus de editor gravam assets por caminho e nome. se mover ou renomear algo, 
 - `editor_tools/B08Menu.cs`: `art/ui/hud/placeholder`, `HudConfig`, `GameConfig`, `prefabs/ui` e cena `B08_HudTestScene`
 - `editor_tools/B12Menu.cs`: `data/game_rules/choices`
 - `editor/ChoiceSceneBuilder.cs`: cena `choice_prototype`, `prefabs/ui/choice_card` e `data/choices`
+
+## fluxo da partida
+
+- `prefabs/Resources/game_root.prefab` persiste entre cenas (`GameManager`, fluxo, carregamento com fade e telas sobrepostas). nas cenas novas ele nasce pelo `GameRootEnsurer`; nas já existentes, pelo `GameRootBootstrap`. cenas com `GameManager` próprio (B02 e B08) são ignoradas.
+- só o botão INICIAR (`GameFlowController.StartNewGame`) começa uma partida; CONTINUAR carrega o save. abrir a `02_home` direto no editor inicia uma partida de desenvolvimento.
+- save: um slot em `Application.persistentDataPath/save_slot_1.json`, gravado só quando o jogador responde SIM, com o estado do início do período. burnout apaga.
+- textos, tempos e layout do hub ficam em `data/flow/`; perfis do telefone em `data/phone/home_*`.
+- a tela inicial dos quadros 07 e 08 é sobreposta em tempo de execução ao `MainMenuPanel`; a cena `00_opening` não é editada. ao fim da cutscene o fluxo vai para a `02_home`; `01_init_screen` ficou fora do fluxo.
+
+menus, nesta ordem (`Tools > Amanhã eu estudo`): `Importar sprites do storyboard`, `Fase 1 > 1 - Criar dados do fluxo`, `Fase 1 > 2 - Criar GameRoot e telas`, `Fase 1 > 3 - Ajustar HUD (storyboard)`, `Criar cena 02_home`, `Registrar cenas na Scene List`.
+
+## minigames
+
+- `data/minigames/MinigameCatalog` define qual escolha abre qual cena (com rodízio por dia: manhã alterna aula e quiz) e se a manhã descansada começa direto. há um `MinigameInfo` por minigame (instrução, hud, skin, regra do vermelho), além de `GymConfig` e `DoomscrollConfig`.
+- contrato único: o minigame termina com nota de 0 a 1. o `MinigameBridge`, criado em tempo de execução quando a cena carrega, assina o evento (`MinigameBase.OnMinigameCompleted` ou `QuizManager.OnQuizCompleted`), aplica a escolha no core e mostra o resultado. as cenas dos minigames não são editadas.
+- `memes` abre `MinigameDoomscroll` (quadros 53 a 56). `MinigameProcrastinacao` continua no projeto, fora do fluxo; para voltar a usá-la é preciso trocar a rota no catálogo e fazer o script dela emitir a nota.
+- pendências para os donos dos minigames: aula e academia ignoram `Dificuldade`; o quiz não recebe dificuldade; aula e academia usam o input legado e contam espaço mesmo pausadas.
+
+menus da fase 2, depois dos da fase 1: `Importar sprites do storyboard`, `Fase 2 > 1 - Criar dados e telas dos minigames`, `Fase 2 > 2 - Criar cena MinigameDoomscroll`, `Registrar cenas na Scene List`.
 
 ## convenções de nomes
 

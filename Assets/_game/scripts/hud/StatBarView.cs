@@ -27,6 +27,7 @@ namespace AmanhaEuEstudo.UI
         private BarFillAnimation animation;
         private Color fillColor = Color.white;
         private int pixelSteps;
+        private float fillStart;
         private bool low;
         private int shownValue = int.MinValue;
 
@@ -76,6 +77,12 @@ namespace AmanhaEuEstudo.UI
             {
                 fillColor = visual.fillColor;
                 pixelSteps = visual.pixelSteps;
+                fillStart = visual.barArt != null ? visual.fillStart : 0f;
+                if (visual.barArt != null)
+                {
+                    if (fill != null) fill.sprite = visual.barArt;
+                    if (background != null) background.sprite = visual.barArt;
+                }
                 if (icon != null)
                 {
                     icon.sprite = visual.icon;
@@ -132,7 +139,7 @@ namespace AmanhaEuEstudo.UI
 
             if (fill != null)
             {
-                fill.fillAmount = amount;
+                fill.fillAmount = BarFill.Remap(amount, fillStart);
                 fill.color = color;
             }
             if (valueText != null && shown != shownValue)

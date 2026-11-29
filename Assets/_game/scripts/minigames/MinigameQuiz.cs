@@ -25,6 +25,7 @@ public class QuizManager : MonoBehaviour
     private bool perguntaRespondida = false;
 
     private Button[] botoes;
+    public event System.Action<int, int> OnQuizCompleted; // (acertos, total), lido pelo fluxo do jogo
 
     [System.Serializable]
     public class PerguntaQuiz
@@ -200,5 +201,6 @@ public class QuizManager : MonoBehaviour
         }
 
         Debug.Log($"Pontuacao final: {pontuacao}");
+        OnQuizCompleted?.Invoke(pontuacao, perguntas.Count);
     }
 }

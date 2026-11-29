@@ -12,6 +12,11 @@ namespace AmanhaEuEstudo.UI
         public Color fillColor;
         [Tooltip("Fill is rounded to this many steps (pixels of the bar). <= 0 turns the snap off. Placeholder.")]
         public int pixelSteps;
+        [Tooltip("Optional full bar art (icon + track). Used as both the empty track and the fill.")]
+        public Sprite barArt;
+        [Range(0f, 0.9f)]
+        [Tooltip("Fraction of barArt taken by the icon: an empty bar still shows this part.")]
+        public float fillStart;
 
         public StatBarVisual(StatType stat, Sprite icon, Color fillColor, int pixelSteps)
         {
@@ -19,6 +24,8 @@ namespace AmanhaEuEstudo.UI
             this.icon = icon;
             this.fillColor = fillColor;
             this.pixelSteps = pixelSteps;
+            barArt = null;
+            fillStart = 0f;
         }
     }
 

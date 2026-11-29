@@ -83,7 +83,12 @@ namespace AmanhaEuEstudo.UI
         private void HandleStatChanged(StatType stat, int oldValue, int newValue)
         {
             var bar = GetBar(stat);
-            if (bar != null) bar.AnimateTo(newValue);
+            // old == new is a value announced by the Core (new or loaded game): no animation.
+            if (bar != null)
+            {
+                if (oldValue == newValue) bar.SetInstant(newValue);
+                else bar.AnimateTo(newValue);
+            }
             if (portrait != null && manager.State != null) portrait.Refresh(manager.State.stats);
         }
 

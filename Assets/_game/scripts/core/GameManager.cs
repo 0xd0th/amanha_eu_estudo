@@ -12,8 +12,11 @@ namespace AmanhaEuEstudo.Core
         public static GameManager Instance { get; private set; }
 
         [SerializeField] private GameConfig config;
+        [Tooltip("Off on the persistent GameRoot: the game flow decides when a game starts or is loaded.")]
+        [SerializeField] private bool startOnStart = true;
 
         private GameRules rules;
+        private bool gameStarted;
 
         public event Action<StatType, int, int> OnStatChanged;
         public event Action<int, int> OnStudyDebtChanged;
@@ -58,7 +61,28 @@ namespace AmanhaEuEstudo.Core
         // to receive the initial events; objects created later should read State when they spawn.
         private void Start()
         {
-            rules?.StartGame();
+            if (startOnStart && !gameStarted) StartNewGame();
+        }
+
+        // First call starts the game; later calls restart it (OnGameRestarted fires first).
+        public void StartNewGame()
+        {
+            if (rules == null) return;
+            if (gameStarted)
+            {
+                rules.Restart();
+                return;
+            }
+            gameStarted = true;
+            rules.StartGame();
+        }
+
+        // Resumes a saved game: same initial events as a new one, without OnGameRestarted.
+        public bool LoadGame(GameState saved)
+        {
+            if (rules == null || !rules.Load(saved)) return false;
+            gameStarted = true;
+            return true;
         }
 
         private void OnDestroy()
@@ -85,7 +109,9 @@ namespace AmanhaEuEstudo.Core
 
         public void RestartGame()
         {
-            rules?.Restart();
+            if (rules == null) return;
+            gameStarted = true;
+            rules.Restart();
         }
     }
 }

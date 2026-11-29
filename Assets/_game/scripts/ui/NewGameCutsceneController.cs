@@ -30,6 +30,8 @@ public class NewGameCutsceneController : MonoBehaviour
     public enum CutsceneStage { Idle, Title, Clock, Dialogue, Completed }
     public CutsceneStage Stage { get; private set; }
     public int LineIndex { get; private set; }
+    // Optional hook: when set, it replaces the onCompleted action configured in the scene (game flow).
+    public System.Action CompletionOverride { get; set; }
     private GameObject presentation;
     private GameObject cutscenePanel;
     private RawImage clockImage;
@@ -126,7 +128,8 @@ public class NewGameCutsceneController : MonoBehaviour
         cutscenePanel.SetActive(false);
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         // Keep the black background until the host transitions to the next scene.
-        onCompleted.Invoke();
+        if (CompletionOverride != null) CompletionOverride();
+        else onCompleted.Invoke();
     }
 
     public void LoadNextScene(string sceneName)

@@ -1,0 +1,17 @@
+using UnityEngine;
+
+namespace AmanhaEuEstudo.Flow
+{
+    // Flow settings: scene names, save slot and timings. Values are written by the editor builder.
+    [CreateAssetMenu(fileName = "FlowConfig", menuName = "Amanhã eu estudo/Flow Config")]
+    public class FlowConfig : ScriptableObject
+    {
+        public string menuScene;
+        public string homeScene;
+        public string saveFileName;
+        [Min(1)] public int playerNameMaxLength;
+        [Min(0f)] public float fadeDuration;
+        [Min(0f)] public float periodCardDuration;
+        [Min(0f)] public float periodCardFadeDuration;
+    }
+}

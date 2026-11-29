@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07e2f5a32cfd04ec0aa40de473f72700, type: 3}
+  m_Name: MinigameCatalog
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameCatalog
+  routes:
+  - choiceId: go_to_college
+    scenes:
+    - MinigameAula
+    - MinigameQuiz
+  - choiceId: go_tired
+    scenes:
+    - MinigameAula
+    - MinigameQuiz
+  - choiceId: study
+    scenes:
+    - MinigameQuiz
+  - choiceId: gym
+    scenes:
+    - MinigameAcademia
+  - choiceId: memes
+    scenes:
+    - MinigameDoomscroll
+  minigames:
+  - {fileID: 11400000, guid: 2eeac7907ab58421b90da6b7358b0206, type: 2}
+  - {fileID: 11400000, guid: a696a50f5ac834cf6ba5509241de8794, type: 2}
+  - {fileID: 11400000, guid: 263250cb26249410ea35373d9dcf4c1b, type: 2}
+  - {fileID: 11400000, guid: 923b6859a57e046938bdda5d853586d4, type: 2}
+  morningAutoStart: 1
+  morningAutoStartDelay: 0.4
+  maxDifficultyLevel: 3
+  scoreFormat: NOTA {0}%
+  continueLabel: CONTINUAR
+  resultDelay: 0.8
+  doomscroll: {fileID: 11400000, guid: 1f860f28118e848fe869a426da2eb14c, type: 2}
+  overlayPrefab: {fileID: 1369837437328672694, guid: c279b03e16eed4a7bace1b1bae1f5c32, type: 3}
+  hudPrefab: {fileID: 9100942181649246183, guid: b1f422f54a48a42728112b6e8de87aa9, type: 3}

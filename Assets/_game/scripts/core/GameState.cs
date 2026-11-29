@@ -25,6 +25,43 @@ namespace AmanhaEuEstudo.Core
 
         public StatType? BurnoutStat => burnoutStat >= 0 ? (StatType?)burnoutStat : null;
 
+        public GameState Clone()
+        {
+            var copy = new GameState();
+            copy.CopyFrom(this);
+            return copy;
+        }
+
+        // Deep copy: the stats array is never shared between two states.
+        public void CopyFrom(GameState other)
+        {
+            if (other == null) throw new ArgumentNullException(nameof(other));
+            day = other.day;
+            period = other.period;
+            stats = other.stats != null ? (int[])other.stats.Clone() : new int[EnumExtensions.StatCount];
+            exhaustedToday = other.exhaustedToday;
+            exhaustedTomorrow = other.exhaustedTomorrow;
+            phase = other.phase;
+            burnoutStat = other.burnoutStat;
+            studyDebt = other.studyDebt;
+        }
+
+        // True only for a game still in progress whose values make sense for this config (used by saves).
+        public bool CanResume(GameConfig config)
+        {
+            if (config == null) return false;
+            if (phase != GamePhase.Playing || burnoutStat != -1 || studyDebt < 0) return false;
+            if (day < 1 || day > config.TotalDays) return false;
+            if (!Enum.IsDefined(typeof(TimeOfDay), period)) return false;
+            if (stats == null || stats.Length != EnumExtensions.StatCount) return false;
+            foreach (int value in stats)
+            {
+                // A bar at the minimum would already be a burnout.
+                if (value <= config.MinValue || value > config.MaxValue) return false;
+            }
+            return true;
+        }
+
         public void Reset(GameConfig config)
         {
             day = 1;
