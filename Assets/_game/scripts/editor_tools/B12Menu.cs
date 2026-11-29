@@ -24,7 +24,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static string PathOf(string id) => $"{ChoicesFolder}/Choice_{id}.asset";
 
-        [MenuItem("Tools/Amanhã eu estudo/Atualizar dados (B12)")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void UpdateData()
         {
             int changes = 0;

@@ -25,7 +25,7 @@ namespace AmanhaEuEstudo.Gameplay
         }
 
         public void Apply(HubPeriodLayout layout, HubConfig config, ICollection<string> availableChoiceIds,
-            GameState state, GameConfig gameConfig)
+            MatchState state, BalanceRules balance)
         {
             composition.anchoredPosition = layout.phonePosition;
             composition.localScale = Vector3.one * config.phoneScale;
@@ -34,14 +34,14 @@ namespace AmanhaEuEstudo.Gameplay
                 profile != null ? profile.availableAppIds : null, config.appLinks, availableChoiceIds));
             // Order on the phone: brain, people, heart.
             phone.SetStatusPercentages(
-                Percent(state, gameConfig, StatType.Psychological),
-                Percent(state, gameConfig, StatType.Intelligence),
-                Percent(state, gameConfig, StatType.Health));
+                Percent(state, balance, Meter.Psychological),
+                Percent(state, balance, Meter.Social),
+                Percent(state, balance, Meter.Physical));
         }
 
-        private static float Percent(GameState state, GameConfig config, StatType stat)
+        private static float Percent(MatchState state, BalanceRules balance, Meter meter)
         {
-            return Mathf.InverseLerp(config.MinValue, config.MaxValue, state.GetStat(stat)) * 100f;
+            return Mathf.InverseLerp(balance.lowLimit, balance.highLimit, state.Get(meter)) * 100f;
         }
 
         private void HandleAppSelected(string appId)

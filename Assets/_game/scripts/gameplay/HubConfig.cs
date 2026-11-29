@@ -1,4 +1,5 @@
 using System;
+using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
 using AmanhaEuEstudo.Flow;
 using UnityEngine;
@@ -11,6 +12,8 @@ namespace AmanhaEuEstudo.Gameplay
     {
         public TimeOfDay period;
         public Sprite background;
+        [Tooltip("Art slot. When set it replaces background.")]
+        public ArtRef backgroundSlot;
         public Color shade;
         public PhoneAvailabilityProfile phoneProfile;
         public Vector2 phonePosition;

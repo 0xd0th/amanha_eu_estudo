@@ -10,10 +10,11 @@ using UnityEngine.UI;
 namespace AmanhaEuEstudo.Gameplay
 {
     // Connects the minigame of the loaded scene to the game, without editing that scene: instruction,
-    // storyboard look, one score from 0 to 1, GameManager.ApplyChoice and the result screens.
+    // storyboard look, one outcome, GameManager.ApplyDecision and the result screen.
     public class MinigameBridge : MonoBehaviour
     {
         private GameFlowController flow;
+        private PendingMinigame pending;
         private MinigameCatalog catalog;
         private MinigameInfo info;
         private MinigameBase game;
@@ -28,15 +29,16 @@ namespace AmanhaEuEstudo.Gameplay
         public static void TryAttach(Scene scene, GameRoot root)
         {
             var flow = root.Flow;
-            if (!flow.TryGetPendingMinigame(scene.name, out var choice)) return;
+            if (!flow.TryGetPendingMinigame(scene.name, out var minigame)) return;
             var host = new GameObject("MinigameBridge");
             SceneManager.MoveGameObjectToScene(host, scene);
-            host.AddComponent<MinigameBridge>().Init(flow, scene, choice);
+            host.AddComponent<MinigameBridge>().Init(flow, scene, minigame);
         }
 
-        private void Init(GameFlowController newFlow, Scene scene, ChoiceData choice)
+        private void Init(GameFlowController newFlow, Scene scene, PendingMinigame minigame)
         {
             flow = newFlow;
+            pending = minigame;
             catalog = flow.Minigames;
             info = catalog.InfoFor(scene.name);
             game = SceneSearch.First<MinigameBase>(scene);
@@ -48,16 +50,8 @@ namespace AmanhaEuEstudo.Gameplay
                 return;
             }
 
-            if (game != null)
-            {
-                game.OnMinigameCompleted += HandleResult;
-                // Hook: minigames that read Dificuldade get the harder version.
-                if (flow.Manager.IsMaxDifficultyForced(choice)) game.Dificuldade = catalog.maxDifficultyLevel;
-            }
-            else
-            {
-                quiz.OnQuizCompleted += HandleQuizResult;
-            }
+            if (game != null) game.OnMinigameCompleted += HandleResult;
+            else quiz.OnQuizCompleted += HandleQuizResult;
 
             if (info != null) Present(scene);
             screens = Instantiate(catalog.overlayPrefab, transform).GetComponent<MinigameOverlays>();
@@ -181,28 +175,37 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void HandleResult(MinigameResult result)
         {
-            Complete(result.NormalizedScore);
+            float score = failed ? 0f : ScoreMath.Clamp(result.NormalizedScore);
+            // Only the gym turns a finished exercise into an outcome; a lesson needs quiz answers.
+            var outcome = pending.Kind == MinigameKind.Gym
+                ? MinigameOutcome.Gym(WorkoutRule.IsCompleted(redZone != null,
+                    redZone != null && redZone.Armed, failed))
+                : MinigameOutcome.None;
+            Complete(outcome, score);
         }
 
         private void HandleQuizResult(int hits, int total)
         {
-            Complete(ScoreMath.Ratio(hits, total));
+            var outcome = pending.Kind == MinigameKind.Lesson
+                ? MinigameOutcome.Lesson(hits)
+                : MinigameOutcome.None;
+            Complete(outcome, ScoreMath.Ratio(hits, total));
         }
 
-        // Only the first score counts (ending the exercise early makes the script finish twice).
-        private void Complete(float score)
+        // Only the first result counts (ending the exercise early makes the script finish twice).
+        private void Complete(MinigameOutcome outcome, float score)
         {
             if (completed) return;
             completed = true;
-            StartCoroutine(Resolve(failed ? 0f : ScoreMath.Clamp(score)));
+            StartCoroutine(Resolve(outcome, score));
         }
 
-        private IEnumerator Resolve(float score)
+        private IEnumerator Resolve(MinigameOutcome outcome, float score)
         {
             yield return new WaitForSecondsRealtime(catalog.resultDelay);
             yield return new WaitUntil(() => !flow.IsBlocked);
 
-            var report = flow.ResolveMinigame(score);
+            var report = flow.ResolveMinigame(outcome, score);
             if (report == null)
             {
                 flow.FinishMinigame();
@@ -210,17 +213,7 @@ namespace AmanhaEuEstudo.Gameplay
             }
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
-            var doom = catalog.doomscroll;
-            if (report.ExhaustionScreen && doom != null && doom.resultVariants.Length > 0)
-            {
-                bool seen = false;
-                var variant = doom.resultVariants[MinigameRoutes.Rotation(report.Day, doom.resultVariants.Length)];
-                screens.Doom.Show(doom, variant, () => seen = true);
-                yield return new WaitUntil(() => seen);
-                screens.Doom.Hide();
-            }
-
-            screens.Result.Show(catalog, report, flow.Manager.Config, flow.FinishMinigame);
+            screens.Result.Show(catalog, report, flow.Manager.Balance, flow.FinishMinigame);
         }
     }
 }

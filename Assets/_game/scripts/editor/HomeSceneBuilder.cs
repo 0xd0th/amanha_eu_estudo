@@ -23,7 +23,7 @@ namespace AmanhaEuEstudo.EditorTools
         // Phone order: brain, people, heart.
         private static readonly string[] StatusIcons = { "status_psi", "status_social", "status_saude" };
 
-        [MenuItem("Tools/Amanhã eu estudo/Criar cena 02_home", priority = 104)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;

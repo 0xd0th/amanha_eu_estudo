@@ -5,6 +5,8 @@
         "AmanhaEuEstudo.Core",
         "AmanhaEuEstudo.Flow",
         "AmanhaEuEstudo.UI",
+        "AmanhaEuEstudo.Art",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

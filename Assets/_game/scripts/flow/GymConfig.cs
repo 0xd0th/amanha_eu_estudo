@@ -1,4 +1,5 @@
 using System;
+using AmanhaEuEstudo.Art;
 using UnityEngine;
 
 namespace AmanhaEuEstudo.Flow
@@ -10,6 +11,8 @@ namespace AmanhaEuEstudo.Flow
         public Sprite sprite;
         public Vector2 anchorMin;
         public Vector2 anchorMax;
+        [Tooltip("Art slot. When set it replaces sprite.")]
+        public ArtRef slot;
     }
 
     [Serializable]

@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using AmanhaEuEstudo.Core;
 using UnityEngine;
@@ -8,6 +9,7 @@ using UnityEngine.UI;
 namespace AmanhaEuEstudo.DebugTools
 {
     // Throwaway test UI built entirely from code. Not the real HUD: it only listens to GameManager events.
+    // It shows the effects of every alternative, which the game itself must never do.
     public class DebugHud : MonoBehaviour
     {
         private GameManager manager;
@@ -22,10 +24,6 @@ namespace AmanhaEuEstudo.DebugTools
         [SerializeField] private Vector2 panelAnchorMin = Vector2.zero;
         [SerializeField] private Vector2 panelAnchorMax = Vector2.one;
 
-        [Header("Scores sent to ApplyChoice by the two buttons of each choice")]
-        [SerializeField] private float normalScore = 1f;
-        [SerializeField] private float lowScore = 0.3f;
-
         private void Awake()
         {
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -38,52 +36,51 @@ namespace AmanhaEuEstudo.DebugTools
             manager = GameManager.Instance;
             if (manager == null)
             {
-                Debug.LogError("DebugHud needs a GameManager in the scene.", this);
+                Debug.LogError("DebugHud needs a GameManager with data in the scene.", this);
                 return;
             }
-            manager.OnStatChanged += OnStatChanged;
-            manager.OnStudyDebtChanged += OnDebtChanged;
-            manager.OnPeriodChanged += OnAnyChange;
-            manager.OnDayStarted += OnAnyChange;
-            manager.OnBurnout += OnBurnout;
-            manager.OnFinalDayReached += OnFinalDay;
-            manager.OnGameRestarted += OnRestarted;
+            manager.OnStageChanged += HandleStageChanged;
+            manager.OnDecisionResolved += HandleDecision;
+            manager.OnImbalance += HandleImbalance;
+            manager.OnFinalDayReached += HandleFinalDay;
+            manager.OnGameRestarted += HandleRestarted;
             dirty = true;
         }
 
         private void OnDisable()
         {
             if (manager == null) return;
-            manager.OnStatChanged -= OnStatChanged;
-            manager.OnStudyDebtChanged -= OnDebtChanged;
-            manager.OnPeriodChanged -= OnAnyChange;
-            manager.OnDayStarted -= OnAnyChange;
-            manager.OnBurnout -= OnBurnout;
-            manager.OnFinalDayReached -= OnFinalDay;
-            manager.OnGameRestarted -= OnRestarted;
+            manager.OnStageChanged -= HandleStageChanged;
+            manager.OnDecisionResolved -= HandleDecision;
+            manager.OnImbalance -= HandleImbalance;
+            manager.OnFinalDayReached -= HandleFinalDay;
+            manager.OnGameRestarted -= HandleRestarted;
             manager = null;
         }
 
         private void LateUpdate()
         {
-            if (!dirty || manager == null || manager.State == null) return;
+            if (!dirty || manager == null || manager.Match == null) return;
             dirty = false;
             Refresh();
         }
 
-        private void OnStatChanged(StatType s, int o, int n) { dirty = true; }
-        private void OnDebtChanged(int o, int n) { dirty = true; }
-        private void OnAnyChange(TimeOfDay p) { dirty = true; }
-        private void OnAnyChange(int d) { dirty = true; }
-        private void OnFinalDay() { dirty = true; }
+        private void HandleStageChanged(DayStage stage) { dirty = true; }
+        private void HandleDecision(DecisionRecord record) { dirty = true; }
 
-        private void OnBurnout(StatType stat)
+        private void HandleImbalance(Meter meter, MeterSide side)
         {
-            messageText.text = $"BURNOUT! {DisplayNames.Of(stat)} chegou a 0. Fim de jogo.";
+            messageText.text = $"DESEQUILÍBRIO: {NameOf(meter)} no extremo {(side == MeterSide.Low ? "baixo" : "alto")}.";
             dirty = true;
         }
 
-        private void OnRestarted()
+        private void HandleFinalDay()
+        {
+            messageText.text = "Dia final alcançado (OnFinalDayReached). A prova entra aqui.";
+            dirty = true;
+        }
+
+        private void HandleRestarted()
         {
             messageText.text = "";
             dirty = true;
@@ -91,19 +88,21 @@ namespace AmanhaEuEstudo.DebugTools
 
         private void Refresh()
         {
-            var state = manager.State;
+            var state = manager.Match;
             var sb = new StringBuilder();
-            sb.AppendLine($"Dia {state.day} / {manager.Config.TotalDays}   |   {DisplayNames.Of(state.period)}   |   {(state.exhaustedToday ? "EXAUSTO" : "Descansado")}   |   Fase: {state.phase}");
-            for (int i = 0; i < EnumExtensions.StatCount; i++)
+            sb.AppendLine($"Dia {state.day} / {manager.Balance.totalDays}   |   {state.stage}   |   {state.phase}");
+            for (int i = 0; i < Meters.Count; i++)
             {
-                var stat = (StatType)i;
-                sb.AppendLine($"{DisplayNames.Of(stat)}: {state.GetStat(stat)}");
+                var meter = (Meter)i;
+                sb.AppendLine($"{NameOf(meter)}: {state.Get(meter)}");
             }
-            sb.AppendLine($"Débito: {state.studyDebt}   |   Exausto: hoje {YesNo(state.exhaustedToday)} · amanhã {YesNo(state.exhaustedTomorrow)}");
+            if (state.history.Count > 0)
+            {
+                var last = state.history[state.history.Count - 1];
+                sb.Append($"Última: {last.eventId}/{last.alternativeId}");
+                foreach (var part in last.parts) sb.Append($"   {part.source} {part.effect}");
+            }
             statusText.text = sb.ToString();
-
-            if (state.phase == GamePhase.FinalDayReached)
-                messageText.text = "Dia final alcançado (OnFinalDayReached). O combate entra aqui.";
 
             for (int i = choicesRoot.childCount - 1; i >= 0; i--)
             {
@@ -112,27 +111,45 @@ namespace AmanhaEuEstudo.DebugTools
                 Destroy(old.gameObject);
             }
 
-            foreach (var choice in manager.GetAvailableChoices())
+            string eventId = manager.CurrentEvent?.id;
+            var alternatives = manager.GetAvailableAlternatives();
+            foreach (var alternative in alternatives)
+                CreateAlternativeRow(eventId, alternative);
+            if (state.phase == MatchPhase.Playing && alternatives.Count == 0)
+                messageText.text = "O catálogo não tem evento para este estágio.";
+        }
+
+        private void CreateAlternativeRow(string eventId, AlternativeDefinition alternative)
+        {
+            string id = alternative.id;
+            string description = $"{alternative.text}   {alternative.effect}   {string.Join(",", alternative.tags)}";
+            Action<MinigameOutcome> apply = outcome => manager.ApplyDecision(eventId, id, outcome);
+            switch (alternative.minigame)
             {
-                var captured = choice;
-                CreateChoiceRow(choicesRoot, Describe(choice),
-                    $"nota normal ({normalScore:0.0})", () => manager.ApplyChoice(captured, normalScore),
-                    $"nota baixa ({lowScore:0.0})", () => manager.ApplyChoice(captured, lowScore));
+                case MinigameKind.Lesson:
+                    CreateChoiceRow(choicesRoot, description,
+                        ("0 acertos", () => apply(MinigameOutcome.Lesson(0))),
+                        ("1 acerto", () => apply(MinigameOutcome.Lesson(1))),
+                        ("2 acertos", () => apply(MinigameOutcome.Lesson(2))));
+                    break;
+                case MinigameKind.Gym:
+                    CreateChoiceRow(choicesRoot, description,
+                        ("concluiu", () => apply(MinigameOutcome.Gym(true))),
+                        ("não concluiu", () => apply(MinigameOutcome.Gym(false))));
+                    break;
+                default:
+                    CreateChoiceRow(choicesRoot, description, ("escolher", () => apply(MinigameOutcome.None)));
+                    break;
             }
         }
 
-        private static string YesNo(bool value) => value ? "sim" : "não";
-
-        private string Describe(ChoiceData choice)
+        private string NameOf(Meter meter)
         {
-            var sb = new StringBuilder(choice.DisplayName);
-            foreach (var d in choice.Deltas)
-                sb.Append($"  [{DisplayNames.Of(d.stat)} {d.amount:+#;-#;0}]");
-            if (choice.DebtDelta != 0) sb.Append($"  [débito {choice.DebtDelta:+#;-#;0}]");
-            if (choice.LowScoreThreshold > 0f) sb.Append($"  [nota < {choice.LowScoreThreshold:0.0#}: extra]");
-            if (choice.CausesExhaustionNextDay) sb.Append("  (exausto amanhã)");
-            if (manager.IsMaxDifficultyForced(choice)) sb.Append("  [dificuldade máxima]");
-            return sb.ToString();
+            var names = manager.Balance.meterNames;
+            int index = (int)meter;
+            return names != null && index < names.Length && !string.IsNullOrEmpty(names[index])
+                ? names[index]
+                : meter.ToString();
         }
 
         private static void EnsureEventSystem()
@@ -172,7 +189,7 @@ namespace AmanhaEuEstudo.DebugTools
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
 
-            statusText = CreateText(panel.transform, 22, Color.white, 140);
+            statusText = CreateText(panel.transform, 22, Color.white, 160);
             messageText = CreateText(panel.transform, 24, new Color(1f, 0.4f, 0.4f), 34);
 
             var choices = new GameObject("Choices", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -202,9 +219,9 @@ namespace AmanhaEuEstudo.DebugTools
             return t;
         }
 
-        // One row per choice: description on the left, one button per score on the right.
-        private void CreateChoiceRow(Transform parent, string description, string normalLabel,
-            UnityEngine.Events.UnityAction onNormal, string lowLabel, UnityEngine.Events.UnityAction onLow)
+        // One row per alternative: description on the left, one button per result on the right.
+        private void CreateChoiceRow(Transform parent, string description,
+            params (string label, UnityEngine.Events.UnityAction onClick)[] buttons)
         {
             var row = new GameObject("ChoiceRow", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
             row.transform.SetParent(parent, false);
@@ -229,8 +246,7 @@ namespace AmanhaEuEstudo.DebugTools
             t.raycastTarget = false;
             textGo.GetComponent<LayoutElement>().flexibleWidth = 1;
 
-            CreateRowButton(row.transform, normalLabel, onNormal);
-            CreateRowButton(row.transform, lowLabel, onLow);
+            foreach (var (label, onClick) in buttons) CreateRowButton(row.transform, label, onClick);
         }
 
         private void CreateRowButton(Transform parent, string label, UnityEngine.Events.UnityAction onClick)

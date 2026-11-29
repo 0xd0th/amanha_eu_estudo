@@ -3,6 +3,7 @@
     "rootNamespace": "AmanhaEuEstudo.UI",
     "references": [
         "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art",
         "UnityEngine.UI",
         "Unity.TextMeshPro"
     ],

@@ -4,28 +4,37 @@ using UnityEngine;
 
 namespace AmanhaEuEstudo.Core
 {
-    // LEGACY half of the GameManager: the B02/B12 rules (three bars, daily decay, study debt, exhaustion),
-    // revoked by mechanics v0.1. Used while a GameConfig is assigned, until the flow and the HUD move to
-    // the new API (phase 3B).
-    public partial class GameManager
+    // LEGACY: the orchestrator of the B02/B12 rules (three bars, daily decay, study debt, exhaustion),
+    // revoked by mechanics v0.1. No scene of the game uses it; kept so that code is not lost.
+    [DefaultExecutionOrder(-100)]
+    public class LegacyGameManager : MonoBehaviour
     {
         [SerializeField] private GameConfig config;
+        [SerializeField] private bool startOnStart = true;
 
         private GameRules rules;
+        private bool gameStarted;
 
         public event Action<StatType, int, int> OnStatChanged;
         public event Action<int, int> OnStudyDebtChanged;
         public event Action<TimeOfDay> OnPeriodChanged;
+        public event Action<int> OnDayStarted;
         public event Action<int> OnDayEnded;
         public event Action<StatType> OnBurnout;
+        public event Action OnFinalDayReached;
+        public event Action OnGameRestarted;
 
-        public bool UsesLegacyRules => config != null;
         public GameConfig Config => config;
-        // Exposed for reading (HUD, save system). Mutate only through the methods below.
+        // Exposed for reading. Mutate only through the methods below.
         public GameState State => rules?.State;
 
-        private bool SetupLegacy()
+        private void Awake()
         {
+            if (config == null)
+            {
+                Debug.LogError("LegacyGameManager has no GameConfig assigned.", this);
+                return;
+            }
             rules = new GameRules(config);
             rules.OnStatChanged += (s, o, n) => OnStatChanged?.Invoke(s, o, n);
             rules.OnStudyDebtChanged += (o, n) => OnStudyDebtChanged?.Invoke(o, n);
@@ -35,11 +44,15 @@ namespace AmanhaEuEstudo.Core
             rules.OnBurnout += s => OnBurnout?.Invoke(s);
             rules.OnFinalDayReached += () => OnFinalDayReached?.Invoke();
             rules.OnGameRestarted += () => OnGameRestarted?.Invoke();
-            return true;
+        }
+
+        private void Start()
+        {
+            if (startOnStart && !gameStarted) StartNewGame();
         }
 
         // First call starts the game; later calls restart it (OnGameRestarted fires first).
-        private void StartLegacyGame()
+        public void StartNewGame()
         {
             if (rules == null) return;
             if (gameStarted)
@@ -74,6 +87,13 @@ namespace AmanhaEuEstudo.Core
         public bool IsMaxDifficultyForced(ChoiceData choice)
         {
             return rules != null && rules.IsMaxDifficultyForced(choice);
+        }
+
+        public void RestartGame()
+        {
+            if (rules == null) return;
+            gameStarted = true;
+            rules.Restart();
         }
     }
 }

@@ -1,0 +1,557 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869cc49e1b55940b9870f9cb2b866d40, type: 3}
+  m_Name: ArtCatalog
+  m_EditorClassIdentifier: AmanhaEuEstudo.Art::AmanhaEuEstudo.Art.ArtCatalog
+  showLabels: 0
+  showLegacyWhenEmpty: 0
+  slots:
+  - id: hud.bar_fill
+    description: "Preenchimento gen\xE9rico de barra"
+    whereUsed: HUD
+    size: {x: 64, y: 16}
+    frame: 04
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.bar_physical
+    description: "Barra do cora\xE7\xE3o (F), com \xEDcone"
+    whereUsed: HUD
+    size: {x: 212, y: 56}
+    frame: 04, 14
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.86, g: 0.25, b: 0.3, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.bar_psychological
+    description: "Barra do c\xE9rebro (P), com \xEDcone"
+    whereUsed: HUD
+    size: {x: 212, y: 56}
+    frame: 04, 14
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.9, g: 0.45, b: 0.75, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.bar_social
+    description: "Barra das pessoas (S), com \xEDcone"
+    whereUsed: HUD
+    size: {x: 212, y: 56}
+    frame: 04, 14
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.3, g: 0.55, b: 0.95, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.icon_physical
+    description: "\xCDcone do cora\xE7\xE3o"
+    whereUsed: HUD
+    size: {x: 128, y: 128}
+    frame: 04
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.86, g: 0.25, b: 0.3, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.icon_psychological
+    description: "\xCDcone do c\xE9rebro"
+    whereUsed: HUD
+    size: {x: 128, y: 128}
+    frame: 04
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.9, g: 0.45, b: 0.75, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.icon_social
+    description: "\xCDcone das pessoas"
+    whereUsed: HUD
+    size: {x: 128, y: 128}
+    frame: 04
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.3, g: 0.55, b: 0.95, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.calendar
+    description: "Calend\xE1rio vazio"
+    whereUsed: HUD
+    size: {x: 128, y: 128}
+    frame: 04
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.study_pile
+    description: Pilha de livros (estudo)
+    whereUsed: HUD
+    size: {x: 128, y: 128}
+    frame: 04, 09
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.portrait_0
+    description: Retrato, estado 1
+    whereUsed: HUD
+    size: {x: 400, y: 600}
+    frame: 09
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.portrait_1
+    description: Retrato, estado 2
+    whereUsed: HUD
+    size: {x: 400, y: 600}
+    frame: 09
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: hud.portrait_2
+    description: Retrato, estado 3
+    whereUsed: HUD
+    size: {x: 400, y: 600}
+    frame: 09
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ui.choice_bubble
+    description: "Bal\xE3o branco de escolha"
+    whereUsed: "hub e di\xE1logos"
+    size: {x: 460, y: 160}
+    frame: 22-28
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ui.dialog_button
+    description: "Bot\xE3o de di\xE1logo"
+    whereUsed: "confirma\xE7\xE3o"
+    size: {x: 250, y: 120}
+    frame: 08
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ui.speech_balloon
+    description: "Bal\xE3o de fala"
+    whereUsed: academia
+    size: {x: 600, y: 220}
+    frame: 38
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ui.hand_phone
+    description: "M\xE3o segurando o celular"
+    whereUsed: telas com celular
+    size: {x: 400, y: 600}
+    frame: 07, 54
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.background
+    description: Fundo da tela inicial
+    whereUsed: "t\xEDtulo"
+    size: {x: 1920, y: 1080}
+    frame: 07
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.hand_phone
+    description: "M\xE3o com celular do t\xEDtulo"
+    whereUsed: "t\xEDtulo"
+    size: {x: 400, y: 600}
+    frame: 07
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.name_field
+    description: Campo do nome
+    whereUsed: "t\xEDtulo"
+    size: {x: 600, y: 100}
+    frame: 08
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.new_game
+    description: "Bot\xE3o NOVO JOGO"
+    whereUsed: "t\xEDtulo"
+    size: {x: 500, y: 110}
+    frame: 07
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.continue
+    description: "Bot\xE3o CONTINUAR"
+    whereUsed: "t\xEDtulo"
+    size: {x: 500, y: 110}
+    frame: 07
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.start
+    description: "Bot\xE3o INICIAR"
+    whereUsed: "t\xEDtulo"
+    size: {x: 500, y: 110}
+    frame: 08
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.icon_settings
+    description: Engrenagem
+    whereUsed: "t\xEDtulo"
+    size: {x: 128, y: 128}
+    frame: 07
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: title.icon_exit
+    description: "\xCDcone de sa\xEDda"
+    whereUsed: "t\xEDtulo"
+    size: {x: 128, y: 128}
+    frame: 07
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: home.bg_morning
+    description: "Casa de manh\xE3"
+    whereUsed: 02_home
+    size: {x: 1920, y: 1080}
+    frame: 14, 22-28
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: home.bg_afternoon
+    description: Fundo da tarde
+    whereUsed: 02_home
+    size: {x: 1920, y: 1080}
+    frame: 37
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: home.bg_night
+    description: "Casa \xE0 noite"
+    whereUsed: 02_home
+    size: {x: 1920, y: 1080}
+    frame: 51
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.status_psychological
+    description: "Indicador do c\xE9rebro"
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.9, g: 0.45, b: 0.75, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.status_social
+    description: Indicador das pessoas
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.3, g: 0.55, b: 0.95, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.status_physical
+    description: "Indicador do cora\xE7\xE3o"
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.86, g: 0.25, b: 0.3, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_college
+    description: App faculdade
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_gym
+    description: App academia
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_uber
+    description: App transporte
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_instagram
+    description: App Instagram
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_tiktok
+    description: App TikTok
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.app_spark
+    description: App Spark
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.opt_settings
+    description: "Atalho de op\xE7\xF5es"
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.opt_accessibility
+    description: Atalho de acessibilidade
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: phone.opt_exit
+    description: "Atalho de sa\xEDda"
+    whereUsed: telefone
+    size: {x: 128, y: 128}
+    frame: 14
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.trainer
+    description: Treinador
+    whereUsed: academia
+    size: {x: 400, y: 600}
+    frame: 38
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.machine_treadmill
+    description: Esteira
+    whereUsed: academia
+    size: {x: 128, y: 128}
+    frame: 40
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.machine_fly
+    description: Voador
+    whereUsed: academia
+    size: {x: 128, y: 128}
+    frame: 40
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.machine_dumbbell
+    description: Halteres
+    whereUsed: academia
+    size: {x: 128, y: 128}
+    frame: 40
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.room_background
+    description: "Sal\xE3o da academia"
+    whereUsed: academia
+    size: {x: 1920, y: 1080}
+    frame: 39
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.pov_background
+    description: "Ponto de vista na m\xE1quina"
+    whereUsed: academia
+    size: {x: 1920, y: 1080}
+    frame: 50
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.pov_hands
+    description: "M\xE3os no puxador"
+    whereUsed: academia
+    size: {x: 400, y: 600}
+    frame: 50
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.space_arrow
+    description: "Seta da tecla de espa\xE7o"
+    whereUsed: "instru\xE7\xF5es"
+    size: {x: 128, y: 128}
+    frame: 52
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.space_key
+    description: "Tecla de espa\xE7o"
+    whereUsed: "instru\xE7\xF5es"
+    size: {x: 128, y: 128}
+    frame: 52
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.92, g: 0.92, b: 0.92, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_0_0
+    description: "Barra vertical, m\xE1quina 1, parte 1"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_0_1
+    description: "Barra vertical, m\xE1quina 1, parte 2"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_1_0
+    description: "Barra vertical, m\xE1quina 2, parte 1"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_1_1
+    description: "Barra vertical, m\xE1quina 2, parte 2"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_2_0
+    description: "Barra vertical, m\xE1quina 3, parte 1"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: gym.tube_2_1
+    description: "Barra vertical, m\xE1quina 3, parte 2"
+    whereUsed: academia
+    size: {x: 120, y: 600}
+    frame: 42-49
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: aula.focus_fill
+    description: Preenchimento da barra de foco
+    whereUsed: aula (fora do fluxo)
+    size: {x: 400, y: 40}
+    frame: 36
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
+    legacySprite: {fileID: 0}
+  - id: aula.focus_track
+    description: Trilho da barra de foco
+    whereUsed: aula (fora do fluxo)
+    size: {x: 400, y: 40}
+    frame: 36
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: aula.background
+    description: Sala de computadores
+    whereUsed: aula (fora do fluxo)
+    size: {x: 1920, y: 1080}
+    frame: 36
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: aula.monitor
+    description: Monitor
+    whereUsed: aula (fora do fluxo)
+    size: {x: 128, y: 128}
+    frame: 36
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.35, b: 0.42, a: 1}
+    legacySprite: {fileID: 0}
+  - id: doom.background
+    description: Fundo do doomscrolling
+    whereUsed: doomscroll (fora do fluxo)
+    size: {x: 1920, y: 1080}
+    frame: 54
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: doom.symbol
+    description: "S\xEDmbolo zZ"
+    whereUsed: doomscroll (fora do fluxo)
+    size: {x: 128, y: 128}
+    frame: 53
+    kind: 2
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
+    legacySprite: {fileID: 0}

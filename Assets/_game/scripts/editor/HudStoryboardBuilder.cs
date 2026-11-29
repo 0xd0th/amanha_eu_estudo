@@ -31,7 +31,7 @@ namespace AmanhaEuEstudo.EditorTools
         private const int BarPixelSteps = 32;
         private static readonly Color EmptyTint = new Color(0.38f, 0.38f, 0.38f, 1f);
 
-        [MenuItem("Tools/Amanhã eu estudo/Fase 1/3 - Ajustar HUD (storyboard)", priority = 103)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;

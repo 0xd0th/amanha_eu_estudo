@@ -2,7 +2,8 @@
     "name": "AmanhaEuEstudo.Flow",
     "rootNamespace": "AmanhaEuEstudo.Flow",
     "references": [
-        "AmanhaEuEstudo.Core"
+        "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

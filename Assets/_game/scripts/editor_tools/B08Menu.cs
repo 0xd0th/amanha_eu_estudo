@@ -33,7 +33,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         // ---------------------------------------------------------------- sprites
 
-        [MenuItem("Tools/Amanhã eu estudo/Configurar sprites do HUD")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void ConfigureHudSprites()
         {
             if (!AssetDatabase.IsValidFolder(SpriteFolder))
@@ -85,7 +85,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         // ---------------------------------------------------------------- HUD assets
 
-        [MenuItem("Tools/Amanhã eu estudo/Criar HUD")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void CreateHud()
         {
             // All checks first: abort before creating anything.
@@ -309,7 +309,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         // ---------------------------------------------------------------- test scene
 
-        [MenuItem("Tools/Amanhã eu estudo/Criar cena de teste do HUD")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void CreateTestScene()
         {
             var gameConfig = AssetDatabase.LoadAssetAtPath<GameConfig>(GameConfigPath);
@@ -352,11 +352,11 @@ namespace AmanhaEuEstudo.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.1f, 0.1f, 0.12f);
 
-            var gm = new GameObject("GameManager", typeof(GameManager));
-            var gso = new SerializedObject(gm.GetComponent<GameManager>());
+            var gm = new GameObject("GameManager", typeof(LegacyGameManager));
+            var gso = new SerializedObject(gm.GetComponent<LegacyGameManager>());
             gso.FindProperty("config").objectReferenceValue = gameConfig;
             gso.ApplyModifiedPropertiesWithoutUndo();
-            if (gm.GetComponent<GameManager>().Config == null)
+            if (gm.GetComponent<LegacyGameManager>().Config == null)
                 Debug.LogError("[B08] O GameConfig não foi atribuído ao GameManager da cena. Cena criada sem config.");
 
             PrefabUtility.InstantiatePrefab(hud);

@@ -1,3 +1,4 @@
+using AmanhaEuEstudo.Art;
 using UnityEngine;
 
 namespace AmanhaEuEstudo.Flow
@@ -21,6 +22,10 @@ namespace AmanhaEuEstudo.Flow
         public Sprite icon;
         public Sprite arrow;
         public Sprite key;
+        [Tooltip("Art slots. When set they replace the sprites above.")]
+        public ArtRef iconSlot;
+        public ArtRef arrowSlot;
+        public ArtRef keySlot;
         [Min(0f)] public float instructionDuration;
         [Tooltip("On when the minigame script already waits by itself at the start: the instruction covers that wait.")]
         public bool sceneWaitsDuringInstruction;

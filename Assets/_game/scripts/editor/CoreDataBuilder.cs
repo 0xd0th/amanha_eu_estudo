@@ -81,10 +81,11 @@ namespace AmanhaEuEstudo.EditorTools
             log.AppendLine();
         }
 
-        // Only the three alternatives whose values appear in the mechanics document (section 7).
+        // Day 1 only: the three alternatives whose values appear in the mechanics document (section 7),
+        // plus the gym with no base effect (unknown values), so the workout can be played.
         private static CatalogData SampleDay1()
         {
-            return new CatalogData
+            var sample = new CatalogData
             {
                 catalogId = "sample_day1",
                 tags = new[] { "estudo", "sair" },
@@ -106,6 +107,17 @@ namespace AmanhaEuEstudo.EditorTools
                         new EffectVector(8, -5, -3, 0), MinigameKind.None),
                 },
             };
+            var afternoon = sample.events[1];
+            var gym = new AlternativeDefinition
+            {
+                id = "academia",
+                text = "ACADEMIA",
+                effect = EffectVector.Zero,
+                minigame = MinigameKind.Gym,
+                provisional = true,
+            };
+            afternoon.alternatives = new[] { afternoon.alternatives[0], gym };
+            return sample;
         }
 
         private static EventDefinition Event(string id, DayStage stage, string alternativeId, string text,

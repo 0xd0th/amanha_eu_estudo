@@ -9,25 +9,24 @@ using UnityEngine.UI;
 
 namespace AmanhaEuEstudo.Gameplay
 {
-    // Score and the three bars moving from the old to the new values; CONTINUAR appears when they stop.
+    // Score and the bars moving from the old to the new values; CONTINUAR appears when they stop.
+    // No numbers on the meters: the movement of the bars is the feedback (mechanics v0.1).
     public class MinigameResultView : MonoBehaviour
     {
         [SerializeField] private HudConfig hudConfig;
         [SerializeField] private TMP_Text scoreText;
         [SerializeField] private StatBarView[] bars;
-        [Tooltip("Same order as the bars.")]
+        [Tooltip("Kept empty: the meter changes are not written as numbers.")]
         [SerializeField] private TMP_Text[] deltaTexts;
         [SerializeField] private Button continueButton;
         [SerializeField] private TMP_Text continueLabel;
         [SerializeField] private float animationDelay;
-        [SerializeField] private Color gainColor;
-        [SerializeField] private Color lossColor;
 
         private Action onContinue;
         private int pending;
         private bool wired;
 
-        public void Show(MinigameCatalog catalog, MinigameReport report, GameConfig gameConfig, Action continued)
+        public void Show(MinigameCatalog catalog, MinigameReport report, BalanceRules balance, Action continued)
         {
             if (!wired)
             {
@@ -42,26 +41,24 @@ namespace AmanhaEuEstudo.Gameplay
 
             for (int i = 0; i < bars.Length; i++)
             {
-                var stat = bars[i].Stat;
-                bars[i].Configure(hudConfig, stat, gameConfig.MinValue, gameConfig.MaxValue);
-                bars[i].SetInstant(report.Before[(int)stat]);
-                deltaTexts[i].text = string.Empty;
+                var meter = HudMeters.MeterOf(bars[i].Stat);
+                bars[i].Configure(hudConfig, bars[i].Stat, balance.lowLimit, balance.highLimit);
+                bars[i].SetDisplayName(HudMeters.NameOf(balance, meter));
+                bars[i].SetInstant(balance.Display(meter, report.Before[meter]));
             }
-            StartCoroutine(Animate(report));
+            foreach (var delta in deltaTexts)
+                if (delta != null) delta.text = string.Empty;
+            StartCoroutine(Animate(report, balance));
         }
 
-        private IEnumerator Animate(MinigameReport report)
+        private IEnumerator Animate(MinigameReport report, BalanceRules balance)
         {
             yield return new WaitForSecondsRealtime(animationDelay);
             pending = bars.Length;
             for (int i = 0; i < bars.Length; i++)
             {
-                int index = (int)bars[i].Stat;
-                int delta = report.After[index] - report.Before[index];
-                deltaTexts[i].text = delta > 0 ? "+" + delta : delta.ToString();
-                deltaTexts[i].color = delta < 0 ? lossColor : gainColor;
-
                 var bar = bars[i];
+                var meter = HudMeters.MeterOf(bar.Stat);
                 Action done = null;
                 done = () =>
                 {
@@ -69,7 +66,7 @@ namespace AmanhaEuEstudo.Gameplay
                     if (--pending == 0) continueButton.gameObject.SetActive(true);
                 };
                 bar.OnFillAnimationCompleted += done;
-                bar.AnimateTo(report.After[index]);
+                bar.AnimateTo(balance.Display(meter, report.After[meter]));
             }
         }
 

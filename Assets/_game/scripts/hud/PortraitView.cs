@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AmanhaEuEstudo.Art;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,7 +26,7 @@ namespace AmanhaEuEstudo.UI
 
             int index = PortraitSelector.Select(stats, config.PortraitSource, config.PortraitStat, minValues);
             if (index < 0) return;
-            image.sprite = states[index].sprite;
+            ArtBinding.Apply(image, states[index].slot, states[index].sprite);
             image.color = states[index].tint;
         }
     }

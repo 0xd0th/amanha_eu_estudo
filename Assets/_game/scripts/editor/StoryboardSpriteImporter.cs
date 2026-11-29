@@ -36,7 +36,7 @@ namespace AmanhaEuEstudo.EditorTools
             new Entry("p53_138_448x397.png", FlowPaths.Doom + "/simbolo_zz.png"),
         };
 
-        [MenuItem("Tools/Amanhã eu estudo/Importar sprites do storyboard", priority = 100)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Import()
         {
             if (!UiBuild.CanRun()) return;

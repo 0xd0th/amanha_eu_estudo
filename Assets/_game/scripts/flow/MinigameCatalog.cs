@@ -6,6 +6,9 @@ namespace AmanhaEuEstudo.Flow
     [CreateAssetMenu(fileName = "MinigameCatalog", menuName = "Amanhã eu estudo/Minigame Catalog")]
     public class MinigameCatalog : ScriptableObject
     {
+        [Tooltip("Mechanics v0.1: scene opened by the minigame of an alternative.")]
+        public ActivityRoute[] activityRoutes;
+        [Tooltip("Legacy routes by choice id.")]
         public MinigameRoute[] routes;
         public MinigameInfo[] minigames;
 

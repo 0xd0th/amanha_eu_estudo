@@ -9,6 +9,7 @@ namespace AmanhaEuEstudo.UI
     {
         [SerializeField] private HudConfig config;
         [SerializeField] private StatBarView[] bars = new StatBarView[0];
+        [Tooltip("Study Debt was revoked: the pile stays empty until the HUD phase.")]
         [SerializeField] private DebtPileView debtPile;
         [SerializeField] private CalendarView calendar;
         [SerializeField] private PortraitView portrait;
@@ -26,39 +27,48 @@ namespace AmanhaEuEstudo.UI
 
         private void OnEnable()
         {
-            manager = GameManager.Instance;
-            if (manager == null)
+            var current = GameManager.Instance;
+            if (current == null || current.Balance == null)
             {
-                Debug.LogWarning("HudView needs a GameManager in the scene; disabling.", this);
+                Debug.LogWarning("HudView needs a GameManager with data in the scene; disabling.", this);
                 enabled = false;
                 return;
             }
 
+            Unsubscribe();
+            manager = current;
             ConfigureViews();
-            manager.OnStatChanged += HandleStatChanged;
-            manager.OnStudyDebtChanged += HandleStudyDebtChanged;
+            manager.OnMeterChanged += HandleMeterChanged;
             manager.OnDayStarted += HandleDayStarted;
-            manager.OnPeriodChanged += HandlePeriodChanged;
+            manager.OnStageChanged += HandleStageChanged;
             manager.OnGameRestarted += ApplyStateInstant;
             ApplyStateInstant();
         }
 
         private void OnDisable()
         {
+            Unsubscribe();
+        }
+
+        private void Unsubscribe()
+        {
             if (manager == null) return;
-            manager.OnStatChanged -= HandleStatChanged;
-            manager.OnStudyDebtChanged -= HandleStudyDebtChanged;
+            manager.OnMeterChanged -= HandleMeterChanged;
             manager.OnDayStarted -= HandleDayStarted;
-            manager.OnPeriodChanged -= HandlePeriodChanged;
+            manager.OnStageChanged -= HandleStageChanged;
             manager.OnGameRestarted -= ApplyStateInstant;
             manager = null;
         }
 
         private void ConfigureViews()
         {
-            var gameConfig = manager.Config;
+            var balance = manager.Balance;
             for (int i = 0; i < bars.Length; i++)
-                if (bars[i] != null) bars[i].Configure(config, bars[i].Stat, gameConfig.MinValue, gameConfig.MaxValue);
+            {
+                if (bars[i] == null) continue;
+                bars[i].Configure(config, bars[i].Stat, balance.lowLimit, balance.highLimit);
+                bars[i].SetDisplayName(HudMeters.NameOf(balance, HudMeters.MeterOf(bars[i].Stat)));
+            }
             if (debtPile != null) debtPile.Configure(config);
             if (portrait != null) portrait.Configure(config);
         }
@@ -66,48 +76,43 @@ namespace AmanhaEuEstudo.UI
         // Reads the full state once, without animation (enable and restart).
         private void ApplyStateInstant()
         {
-            var state = manager != null ? manager.State : null;
+            var state = manager != null ? manager.Match : null;
             if (state == null) return;
+            var balance = manager.Balance;
 
             for (int i = 0; i < bars.Length; i++)
-                if (bars[i] != null) bars[i].SetInstant(state.GetStat(bars[i].Stat));
-            if (debtPile != null) debtPile.SetDebtInstant(state.studyDebt);
+            {
+                if (bars[i] == null) continue;
+                var meter = HudMeters.MeterOf(bars[i].Stat);
+                bars[i].SetInstant(balance.Display(meter, state.Get(meter)));
+            }
+            if (debtPile != null) debtPile.SetDebtInstant(0);
             if (calendar != null)
             {
-                calendar.SetDay(state.day, manager.Config.TotalDays);
-                calendar.SetPeriod(state.period);
+                calendar.SetDay(state.day, balance.totalDays);
+                calendar.SetPeriod(HudMeters.PeriodOf(state.stage));
             }
-            if (portrait != null) portrait.Refresh(state.stats);
         }
 
-        private void HandleStatChanged(StatType stat, int oldValue, int newValue)
+        private void HandleMeterChanged(Meter meter, int oldValue, int newValue)
         {
-            var bar = GetBar(stat);
-            // old == new is a value announced by the Core (new or loaded game): no animation.
-            if (bar != null)
+            for (int i = 0; i < bars.Length; i++)
             {
-                if (oldValue == newValue) bar.SetInstant(newValue);
-                else bar.AnimateTo(newValue);
+                if (bars[i] == null || HudMeters.MeterOf(bars[i].Stat) != meter) continue;
+                // old == new is a value announced by the Core (new or loaded game): no animation.
+                if (oldValue == newValue) bars[i].SetInstant(newValue);
+                else bars[i].AnimateTo(newValue);
             }
-            if (portrait != null && manager.State != null) portrait.Refresh(manager.State.stats);
-        }
-
-        // old == new is the initial value announced by the Core (same convention as the bars): no animation.
-        private void HandleStudyDebtChanged(int oldValue, int newValue)
-        {
-            if (debtPile == null) return;
-            if (oldValue == newValue) debtPile.SetDebtInstant(newValue);
-            else debtPile.SetDebt(newValue);
         }
 
         private void HandleDayStarted(int day)
         {
-            if (calendar != null) calendar.SetDay(day, manager.Config.TotalDays);
+            if (calendar != null) calendar.SetDay(day, manager.Balance.totalDays);
         }
 
-        private void HandlePeriodChanged(TimeOfDay period)
+        private void HandleStageChanged(DayStage stage)
         {
-            if (calendar != null) calendar.SetPeriod(period);
+            if (calendar != null) calendar.SetPeriod(HudMeters.PeriodOf(stage));
         }
     }
 }

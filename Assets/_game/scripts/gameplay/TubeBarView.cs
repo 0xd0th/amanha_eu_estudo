@@ -1,3 +1,4 @@
+using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Flow;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,7 +37,7 @@ namespace AmanhaEuEstudo.Gameplay
                 bool used = style.parts != null && i < style.parts.Length;
                 artParts[i].gameObject.SetActive(used);
                 if (!used) continue;
-                artParts[i].sprite = style.parts[i].sprite;
+                ArtBinding.Apply(artParts[i], style.parts[i].slot, style.parts[i].sprite);
                 Place(artParts[i].rectTransform, style.parts[i].anchorMin, style.parts[i].anchorMax);
             }
             Place(inner, style.inner.min, style.inner.max);

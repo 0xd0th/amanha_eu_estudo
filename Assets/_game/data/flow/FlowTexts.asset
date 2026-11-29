@@ -31,6 +31,13 @@ MonoBehaviour:
   pauseContinue: CONTINUAR
   pauseOptions: "OP\xC7\xD5ES"
   periodCardFormat: "Dia {0} \u2014 {1}"
+  stageNames:
+  - "Manh\xE3"
+  - Tarde
+  - Evento
+  - Noite
+  noEventsTitle: "FIM DO CAT\xC1LOGO"
+  noEventsBody: "AINDA N\xC3O H\xC1 EVENTOS PARA ESTE MOMENTO"
   burnoutTitle: GAME OVER
   burnoutBody: "VOC\xCA TEVE UM BURNOUT E AGORA PRECISA SE CUIDAR"
   finalDayTitle: "DIA DA AVALIA\xC7\xC3O MAIS TEMIDA"

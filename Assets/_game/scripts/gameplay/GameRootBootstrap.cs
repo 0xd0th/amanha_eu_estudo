@@ -23,6 +23,7 @@ namespace AmanhaEuEstudo.Gameplay
         private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (!Application.isPlaying) return;
+            EventSystemGuard.Apply(scene);
             if (GameRoot.Instance == null)
             {
                 if (Object.FindAnyObjectByType<GameManager>() != null) return;

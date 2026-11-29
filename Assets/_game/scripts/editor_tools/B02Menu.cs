@@ -77,7 +77,7 @@ namespace AmanhaEuEstudo.EditorTools
                 deltas = new[] { D(StatType.Psychological, 15), D(StatType.Health, -8) } },
         };
 
-        [MenuItem("Tools/Amanhã eu estudo/Criar dados de exemplo")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void CreateSampleData()
         {
             EnsureFolder(DataFolder);
@@ -123,7 +123,7 @@ namespace AmanhaEuEstudo.EditorTools
             AssetDatabase.Refresh();
         }
 
-        [MenuItem("Tools/Amanhã eu estudo/Criar cena de debug")]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void CreateDebugScene()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(ConfigPath);
@@ -152,8 +152,8 @@ namespace AmanhaEuEstudo.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.1f, 0.1f, 0.12f);
 
-            var gm = new GameObject("GameManager", typeof(GameManager));
-            var so = new SerializedObject(gm.GetComponent<GameManager>());
+            var gm = new GameObject("GameManager", typeof(LegacyGameManager));
+            var so = new SerializedObject(gm.GetComponent<LegacyGameManager>());
             so.FindProperty("config").objectReferenceValue = config;
             so.ApplyModifiedPropertiesWithoutUndo();
 

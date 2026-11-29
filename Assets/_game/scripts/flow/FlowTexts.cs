@@ -34,6 +34,12 @@ namespace AmanhaEuEstudo.Flow
 
         [Header("Cartão de período: {0} = dia, {1} = período")]
         public string periodCardFormat;
+        [Tooltip("Names of the stages, in the order of DayStage.")]
+        public string[] stageNames;
+
+        [Header("Catálogo sem eventos para o estágio (provisório)")]
+        public string noEventsTitle;
+        [TextArea] public string noEventsBody;
 
         [Header("Fim de partida (quadros 60 e 62)")]
         public string burnoutTitle;

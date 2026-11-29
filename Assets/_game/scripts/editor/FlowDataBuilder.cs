@@ -17,7 +17,7 @@ namespace AmanhaEuEstudo.EditorTools
             "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;!?()[]<>-—'\"%/" +
             "ÁÀÂÃÉÊÍÓÔÕÚÇáàâãéêíóôõúç";
 
-        [MenuItem("Tools/Amanhã eu estudo/Fase 1/1 - Criar dados do fluxo", priority = 101)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;

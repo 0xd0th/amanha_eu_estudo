@@ -18,7 +18,7 @@ namespace AmanhaEuEstudo.EditorTools
         private static Sprite bubble;
         private static Sprite circle;
 
-        [MenuItem("Tools/Amanhã eu estudo/Fase 1/2 - Criar GameRoot e telas", priority = 102)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;
@@ -294,7 +294,6 @@ namespace AmanhaEuEstudo.EditorTools
             UiBuild.Set(overlays, "matchEnd", end);
             UiBuild.Set(overlays, "confirm", confirm);
 
-            UiBuild.Set(manager, "config", gameConfig);
             UiBuild.Edit(manager, "startOnStart", p => p.boolValue = false);
 
             UiBuild.Set(sceneFlow, "config", flowConfig);

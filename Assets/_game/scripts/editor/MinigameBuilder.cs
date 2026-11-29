@@ -22,7 +22,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static TMP_FontAsset font;
 
-        [MenuItem("Tools/Amanhã eu estudo/Fase 2/1 - Criar dados e telas dos minigames", priority = 120)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;

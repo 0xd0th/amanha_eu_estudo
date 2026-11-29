@@ -8,8 +8,9 @@ using UnityEngine.SceneManagement;
 
 namespace AmanhaEuEstudo.Gameplay
 {
-    // Orchestrates the match: new game / continue, periods, saving, pause and match end.
+    // Orchestrates the match: new game / continue, stages, minigames, saving, pause and match end.
     // Rules stay in the Core; this class only decides when to call them and which screen comes next.
+    // The save file changes only when the player confirms "salvar?".
     [DefaultExecutionOrder(-50)]
     public class GameFlowController : MonoBehaviour
     {
@@ -20,46 +21,48 @@ namespace AmanhaEuEstudo.Gameplay
         [SerializeField] private FlowTexts texts;
         [SerializeField] private MinigameCatalog minigames;
 
-        private readonly GameSession session = new GameSession();
+        private readonly MatchSession session = new MatchSession();
         private readonly PlayerProfile profile = new PlayerProfile();
-        private SaveStore store;
+        private MatchSaveStore store;
         private bool skipOpeningOnce;
         private bool periodCardShown;
         private int cardDay;
-        private TimeOfDay cardPeriod;
-        private ChoiceData pendingChoice;
-        private string pendingScene;
+        private DayStage cardStage;
+        private PendingMinigame pending;
+        private string minigameScene;
         private bool resolving;
         private Action deferredEnd;
         private float timeScaleBeforePause = 1f;
 
         public GameManager Manager => manager;
         public FlowTexts Texts => texts;
-        // Null until the Phase 2 data is built: every choice is then applied directly.
         public MinigameCatalog Minigames => minigames;
-        public bool HasPendingMinigame => pendingChoice != null;
+        public bool HasPendingMinigame => pending != null;
         public bool HasSession => session.IsActive;
         public string PlayerName => profile.Name;
         public bool IsDialogOpen => overlays.Confirm.IsOpen;
         // True while the player must not act on the screen below.
         public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking;
-        public bool HasValidSave => Store.TryLoad(manager.Config, out _);
+        public bool HasValidSave => Store.TryLoad(manager.Balance, out _);
 
-        private SaveStore Store =>
-            store ?? (store = new SaveStore(Path.Combine(Application.persistentDataPath, config.saveFileName)));
+        private MatchSaveStore Store =>
+            store ?? (store = new MatchSaveStore(
+                Path.Combine(Application.persistentDataPath, config.saveFileName)));
+
+        private string CatalogId => manager.Catalog?.catalogId;
 
         private void OnEnable()
         {
-            manager.OnPeriodChanged += HandlePeriodChanged;
-            manager.OnBurnout += HandleBurnout;
+            manager.OnStageChanged += HandleStageChanged;
+            manager.OnImbalance += HandleImbalance;
             manager.OnFinalDayReached += HandleFinalDayReached;
         }
 
         private void OnDisable()
         {
             if (manager == null) return;
-            manager.OnPeriodChanged -= HandlePeriodChanged;
-            manager.OnBurnout -= HandleBurnout;
+            manager.OnStageChanged -= HandleStageChanged;
+            manager.OnImbalance -= HandleImbalance;
             manager.OnFinalDayReached -= HandleFinalDayReached;
         }
 
@@ -75,14 +78,13 @@ namespace AmanhaEuEstudo.Gameplay
 
         // ---------------------------------------------------------------- start
 
-        // The only place a new match starts (title screen, INICIAR). Erases the previous save.
+        // The only place a new match starts (title screen, INICIAR). The save file is not touched.
         public void StartNewGame(string rawName)
         {
-            Store.Delete();
             BeginSession(rawName);
         }
 
-        // Editor shortcut: the hub opened directly, without a match. Keeps the save file.
+        // Editor shortcut: the hub opened directly, without a match.
         public void EnsureSession()
         {
             if (!session.IsActive) BeginSession(null);
@@ -91,25 +93,17 @@ namespace AmanhaEuEstudo.Gameplay
         private void BeginSession(string rawName)
         {
             profile.SetName(rawName, texts.defaultPlayerName, config.playerNameMaxLength);
-            periodCardShown = false;
-            ClearMinigame();
+            ResetScreens();
             session.Begin();
             manager.StartNewGame();
         }
 
-        // NOVO JOGO over an existing save needs a confirmation.
-        public void AskOverwrite(Action onConfirmed)
-        {
-            overlays.Confirm.Show(texts.overwritePrompt, texts.yes, onConfirmed, texts.no);
-        }
-
-        // CONTINUAR: loads the save and goes straight to the hub of the saved period.
+        // CONTINUAR: loads the save and goes straight to the hub of the saved stage.
         public bool ContinueGame()
         {
-            if (!Store.TryLoad(manager.Config, out var data)) return false;
+            if (!Store.TryLoad(manager.Balance, out var data)) return false;
             profile.SetName(data.playerName, texts.defaultPlayerName, config.playerNameMaxLength);
-            periodCardShown = false;
-            ClearMinigame();
+            ResetScreens();
             session.Begin();
             if (!manager.LoadGame(data.state))
             {
@@ -125,87 +119,104 @@ namespace AmanhaEuEstudo.Gameplay
             sceneFlow.Load(config.homeScene);
         }
 
-        // ---------------------------------------------------------------- periods
-
-        // A choice with a minigame opens its scene and is only applied with the score. The others are
-        // applied directly, with the neutral performance multiplier.
-        public bool Choose(ChoiceData choice)
+        // Leftovers of a previous match: pause, time scale, overlays and pending minigame.
+        private void ResetScreens()
         {
-            if (!session.IsActive || IsBlocked || pendingChoice != null) return false;
-            if (!manager.GetAvailableChoices().Contains(choice)) return false;
-            if (!HasMinigame(choice, out var scene)) return manager.ApplyChoice(choice);
+            overlays.CloseAll();
+            SessionReset.Apply();
+            // Static in the pause script: without this the next Esc would "resume" a closed pause.
+            PauseManager.isPaused = false;
+            periodCardShown = false;
+            ClearMinigame();
+        }
+
+        // ---------------------------------------------------------------- stages
+
+        // A choice with a minigame opens its scene and is only applied with the result. The others are
+        // applied directly. The event id comes from the screen, so a late click cannot hit the next one.
+        public bool Choose(string eventId, string alternativeId)
+        {
+            if (!session.IsActive || IsBlocked || pending != null) return false;
+            var current = manager.CurrentEvent;
+            if (current == null || current.id != eventId) return false;
+            var alternative = manager.GetAvailableAlternatives().Find(item => item.id == alternativeId);
+            if (alternative == null) return false;
+
+            if (!ActivityRoutes.TryGetScene(minigames != null ? minigames.activityRoutes : null,
+                    alternative.minigame, out string scene))
+            {
+                if (alternative.minigame != MinigameKind.None)
+                    Debug.LogWarning($"No scene for the {alternative.minigame} minigame: run 'Fase 3 > " +
+                        "3 - Atualizar dados do fluxo'. Applying without it.", this);
+                return manager.ApplyDecision(eventId, alternativeId);
+            }
 
             if (!sceneFlow.Load(scene)) return false;
-            pendingChoice = choice;
-            pendingScene = scene;
+            pending = new PendingMinigame(eventId, alternativeId, alternative.minigame);
+            minigameScene = scene;
             return true;
         }
 
-        public bool HasMinigame(ChoiceData choice, out string scene)
-        {
-            scene = null;
-            return minigames != null && choice != null
-                && MinigameRoutes.TryGetScene(minigames.routes, choice.Id, manager.State.day, out scene);
-        }
-
-        // "Dia X — Período", once for each period.
+        // "Dia X — Período", once for each stage.
         public void ShowPeriodCard()
         {
-            var state = manager.State;
-            if (state == null || !session.IsActive) return;
-            if (periodCardShown && cardDay == state.day && cardPeriod == state.period) return;
+            var state = manager.Match;
+            if (state == null || !session.IsActive || state.phase != MatchPhase.Playing) return;
+            if (overlays.MatchEnd.IsOpen) return;
+            if (periodCardShown && cardDay == state.day && cardStage == state.stage) return;
             periodCardShown = true;
             cardDay = state.day;
-            cardPeriod = state.period;
+            cardStage = state.stage;
             overlays.PeriodCard.Show(
-                string.Format(texts.periodCardFormat, state.day, DisplayNames.Of(state.period)),
+                string.Format(texts.periodCardFormat, state.day, StageName(state.stage)),
                 config.periodCardDuration, config.periodCardFadeDuration);
         }
 
-        // Fires at the start, after a load and after each period advance: the only save points.
-        private void HandlePeriodChanged(TimeOfDay period)
+        private string StageName(DayStage stage)
         {
-            session.CapturePeriodStart(profile.Name, manager.State);
+            int index = (int)stage;
+            return texts.stageNames != null && index < texts.stageNames.Length
+                ? texts.stageNames[index]
+                : stage.ToString();
+        }
+
+        // Fires at the start, after a load and after each decision: the save points.
+        private void HandleStageChanged(DayStage stage)
+        {
+            session.Capture(profile.Name, CatalogId, manager.Match);
         }
 
         // ---------------------------------------------------------------- minigame
 
-        public bool TryGetPendingMinigame(string sceneName, out ChoiceData choice)
+        public bool TryGetPendingMinigame(string sceneName, out PendingMinigame minigame)
         {
-            choice = session.IsActive && sceneName == pendingScene ? pendingChoice : null;
-            return choice != null;
+            minigame = session.IsActive && sceneName == minigameScene ? pending : null;
+            return minigame != null;
         }
 
-        // Applies the pending choice with the score. Null when there is nothing to apply.
-        public MinigameReport ResolveMinigame(float score)
+        // Applies the pending choice with the result. Null when there is nothing to apply.
+        public MinigameReport ResolveMinigame(MinigameOutcome outcome, float score)
         {
-            var choice = pendingChoice;
+            var choice = pending;
             if (!session.IsActive || choice == null) return null;
-            pendingChoice = null;
+            pending = null;
 
-            var report = new MinigameReport
-            {
-                Score = score,
-                Day = manager.State.day,
-                Before = (int[])manager.State.stats.Clone(),
-            };
-            // A burnout or the final day reached here waits for the result screen.
+            var report = new MinigameReport { Score = score, Before = manager.Match.Values };
+            // A defeat or the final day reached here waits for the result screen.
             resolving = true;
-            bool applied = manager.ApplyChoice(choice, score);
+            bool applied = manager.ApplyDecision(choice.EventId, choice.AlternativeId, outcome);
             resolving = false;
             if (!applied) return null;
 
-            report.After = (int[])manager.State.stats.Clone();
-            report.ExhaustionScreen = choice.LowScoreCausesExhaustion && score < choice.LowScoreThreshold
-                && manager.State.phase != GamePhase.GameOver;
+            report.After = manager.Match.Values;
             return report;
         }
 
         // CONTINUAR on the result screen.
         public void FinishMinigame()
         {
-            Time.timeScale = 1f;
-            pendingScene = null;
+            SessionReset.Apply();
+            minigameScene = null;
             var end = deferredEnd;
             deferredEnd = null;
             if (end != null) end();
@@ -221,34 +232,42 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void ClearMinigame()
         {
-            pendingChoice = null;
-            pendingScene = null;
+            pending = null;
+            minigameScene = null;
             deferredEnd = null;
         }
 
         // ---------------------------------------------------------------- match end
 
-        private void HandleBurnout(StatType stat)
+        // Defeat: the match is over and the save file stays as it was.
+        private void HandleImbalance(Meter meter, MeterSide side)
         {
             if (!session.IsActive) return;
-            Store.Delete();
-            ShowMatchEnd(texts.burnoutTitle, texts.burnoutBody);
+            session.End();
+            ShowEnd(texts.burnoutTitle, texts.burnoutBody, ReturnToMenu);
         }
 
-        // Provisional until the boss fight exists: the match is not over, so the save is kept.
+        // Provisional until the boss fight exists: the match goes on and can still be saved.
         private void HandleFinalDayReached()
         {
             if (!session.IsActive) return;
-            ShowMatchEnd(texts.finalDayTitle, string.Empty);
+            session.Capture(profile.Name, CatalogId, manager.Match);
+            ShowEnd(texts.finalDayTitle, string.Empty, () => RequestReturnToMenu());
         }
 
-        private void ShowMatchEnd(string title, string body)
+        // Provisional: the catalog in use has no event for the current stage.
+        public void ShowCatalogEnd()
         {
-            session.End();
+            if (!session.IsActive || overlays.MatchEnd.IsOpen) return;
+            ShowEnd(texts.noEventsTitle, texts.noEventsBody, () => RequestReturnToMenu());
+        }
+
+        private void ShowEnd(string title, string body, Action leave)
+        {
             Action show = () =>
             {
                 overlays.CloseAll();
-                overlays.MatchEnd.Show(title, body, texts.backToMenu, ReturnToMenu);
+                overlays.MatchEnd.Show(title, body, texts.backToMenu, leave);
             };
             if (resolving) deferredEnd = show;
             else show();
@@ -277,7 +296,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             string scene = SceneManager.GetActiveScene().name;
             if (scene == config.homeScene) return true;
-            return pendingChoice != null && scene == pendingScene && FindAnyObjectByType<PauseManager>() == null;
+            return pending != null && scene == minigameScene && FindAnyObjectByType<PauseManager>() == null;
         }
 
         // VOLTAR AO MENU: asks "SALVAR O JOGO?" while a match is in progress.
@@ -301,7 +320,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void AskToSave(Action leave, Action onCancelled)
         {
-            if (!session.IsActive)
+            if (!session.CanSave)
             {
                 leave();
                 return;
@@ -315,21 +334,19 @@ namespace AmanhaEuEstudo.Gameplay
         // If the file cannot be written the player stays in the game.
         private void SaveAndLeave(Action leave, Action onFailed)
         {
-            if (Store.Write(session.GetPeriodStart()))
+            if (Store.Write(session.GetSnapshot()))
             {
                 leave();
                 return;
             }
+            // On the end screen the failed save must not close it.
             overlays.Confirm.Show(texts.saveFailed, texts.ok, onFailed, onCancel: onFailed);
         }
 
         private void ReturnToMenu()
         {
-            overlays.CloseAll();
-            Time.timeScale = 1f;
-            // Static in the pause script: without this the next Esc there would "resume" a closed pause.
-            PauseManager.isPaused = false;
-            ClearMinigame();
+            if (sceneFlow.IsLoading) return;
+            ResetScreens();
             session.End();
             skipOpeningOnce = true;
             sceneFlow.Load(config.menuScene);

@@ -92,16 +92,10 @@ namespace AmanhaEuEstudo.Gameplay
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
 
+        // A new game does not touch the save: it only changes when the player confirms "salvar?".
         private void HandleNewGame()
         {
-            if (flow.IsBlocked) return;
-            if (!flow.HasValidSave)
-            {
-                ShowNamePage();
-                return;
-            }
-            // The save is only erased on INICIAR, so going back keeps it.
-            flow.AskOverwrite(ShowNamePage);
+            if (!flow.IsBlocked) ShowNamePage();
         }
 
         private void ShowNamePage()

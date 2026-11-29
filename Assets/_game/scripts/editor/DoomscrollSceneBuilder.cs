@@ -13,7 +13,7 @@ namespace AmanhaEuEstudo.EditorTools
     // Builds the doomscroll scene (frames 53-54).
     public static class DoomscrollSceneBuilder
     {
-        [MenuItem("Tools/Amanhã eu estudo/Fase 2/2 - Criar cena MinigameDoomscroll", priority = 121)]
+        // Menu disabled in phase 3B: it writes legacy data or fixed sprites. Re-enabled when adapted to art slots.
         public static void Build()
         {
             if (!UiBuild.CanRun()) return;

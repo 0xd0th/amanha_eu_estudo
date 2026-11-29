@@ -15,6 +15,9 @@ MonoBehaviour:
   layouts:
   - period: 0
     background: {fileID: 1967229532925044619, guid: 11a488b01ef69467fadaaa6f0f01fe6c, type: 3}
+    backgroundSlot:
+      catalog: {fileID: 0}
+      slotId: 
     shade: {r: 0, g: 0, b: 0, a: 0}
     phoneProfile: {fileID: 11400000, guid: f54e78548695048ac9cf648dc053ca3d, type: 2}
     phonePosition: {x: -301, y: -111}
@@ -39,6 +42,9 @@ MonoBehaviour:
     - {x: 462, y: -250}
   - period: 1
     background: {fileID: -1844550896686293905, guid: 8872ebd38fa12457880993ad9fafbf22, type: 3}
+    backgroundSlot:
+      catalog: {fileID: 0}
+      slotId: 
     shade: {r: 0, g: 0, b: 0, a: 0.35}
     phoneProfile: {fileID: 11400000, guid: 7a837b9ed3d09464191f9c695c08aac4, type: 2}
     phonePosition: {x: 298, y: -231}
@@ -54,6 +60,9 @@ MonoBehaviour:
     - {x: -272, y: -260}
   - period: 2
     background: {fileID: 1967229532925044619, guid: 11a488b01ef69467fadaaa6f0f01fe6c, type: 3}
+    backgroundSlot:
+      catalog: {fileID: 0}
+      slotId: 
     shade: {r: 0, g: 0, b: 0, a: 0.55}
     phoneProfile: {fileID: 11400000, guid: 49cd9b1b9d2414a14a0cf7055597678b, type: 2}
     phonePosition: {x: -310, y: -96}
@@ -82,23 +91,18 @@ MonoBehaviour:
   appLinks:
   - appId: college
     choiceIds:
-    - go_to_college
-    - go_tired
+    - aula
   - appId: gym
     choiceIds:
-    - gym
+    - academia
   - appId: instagram
-    choiceIds:
-    - memes
+    choiceIds: []
   - appId: tiktok
-    choiceIds:
-    - memes
+    choiceIds: []
   - appId: spark
-    choiceIds:
-    - friends
+    choiceIds: []
   - appId: transport
-    choiceIds:
-    - nightclub
+    choiceIds: []
   phoneScale: 0.95
   exitAppId: exit
   pauseAppId: settings

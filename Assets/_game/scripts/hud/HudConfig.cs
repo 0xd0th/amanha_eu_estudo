@@ -1,4 +1,5 @@
 using System;
+using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
 using UnityEngine;
 
@@ -17,6 +18,9 @@ namespace AmanhaEuEstudo.UI
         [Range(0f, 0.9f)]
         [Tooltip("Fraction of barArt taken by the icon: an empty bar still shows this part.")]
         public float fillStart;
+        [Tooltip("Art slots. When set they replace icon and barArt.")]
+        public ArtRef iconSlot;
+        public ArtRef barSlot;
 
         public StatBarVisual(StatType stat, Sprite icon, Color fillColor, int pixelSteps)
         {
@@ -26,6 +30,8 @@ namespace AmanhaEuEstudo.UI
             this.pixelSteps = pixelSteps;
             barArt = null;
             fillStart = 0f;
+            iconSlot = default;
+            barSlot = default;
         }
     }
 
@@ -36,12 +42,15 @@ namespace AmanhaEuEstudo.UI
         public int minValue;
         public Sprite sprite;
         public Color tint;
+        [Tooltip("Art slot. When set it replaces sprite.")]
+        public ArtRef slot;
 
         public PortraitState(int minValue, Sprite sprite, Color tint)
         {
             this.minValue = minValue;
             this.sprite = sprite;
             this.tint = tint;
+            slot = default;
         }
     }
 

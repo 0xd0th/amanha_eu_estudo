@@ -1,4 +1,5 @@
 using System;
+using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
 using TMPro;
 using UnityEngine;
@@ -30,6 +31,7 @@ namespace AmanhaEuEstudo.UI
         private float fillStart;
         private bool low;
         private int shownValue = int.MinValue;
+        private string displayName;
 
         // Fires when an AnimateTo finishes (also immediately when there is nothing to animate).
         public event Action OnFillAnimationCompleted;
@@ -66,7 +68,7 @@ namespace AmanhaEuEstudo.UI
 
         private void ApplyConfig()
         {
-            if (nameText != null) nameText.text = DisplayNames.Of(stat);
+            ApplyName();
             if (config == null) return;
 
             Anim.Duration = config.FillDuration;
@@ -77,21 +79,22 @@ namespace AmanhaEuEstudo.UI
             {
                 fillColor = visual.fillColor;
                 pixelSteps = visual.pixelSteps;
-                fillStart = visual.barArt != null ? visual.fillStart : 0f;
-                if (visual.barArt != null)
+                // A placeholder has no icon drawn in it: an empty bar must look empty.
+                fillStart = visual.barSlot.ShowsArt(visual.barArt) ? visual.fillStart : 0f;
+                if (visual.barSlot.IsSet || visual.barArt != null)
                 {
-                    if (fill != null) fill.sprite = visual.barArt;
-                    if (background != null) background.sprite = visual.barArt;
+                    ArtBinding.Apply(fill, visual.barSlot, visual.barArt);
+                    ArtBinding.Apply(background, visual.barSlot, visual.barArt);
                 }
                 if (icon != null)
                 {
-                    icon.sprite = visual.icon;
-                    icon.enabled = visual.icon != null;
+                    ArtBinding.Apply(icon, visual.iconSlot, visual.icon);
+                    icon.enabled = visual.iconSlot.IsSet || visual.icon != null;
                 }
             }
             else
             {
-                Debug.LogWarning($"HudConfig has no visual for {DisplayNames.Of(stat)}.", this);
+                Debug.LogWarning($"HudConfig has no visual for {stat}.", this);
             }
             if (fill != null)
             {
@@ -99,6 +102,18 @@ namespace AmanhaEuEstudo.UI
                 fill.fillMethod = Image.FillMethod.Horizontal;
                 fill.fillOrigin = (int)Image.OriginHorizontal.Left;
             }
+        }
+
+        // Name shown by nameText; it comes from the balance data.
+        public void SetDisplayName(string newName)
+        {
+            displayName = newName;
+            ApplyName();
+        }
+
+        private void ApplyName()
+        {
+            if (nameText != null && !string.IsNullOrEmpty(displayName)) nameText.text = displayName;
         }
 
         public void SetInstant(int value)

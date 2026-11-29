@@ -3,6 +3,7 @@
     "rootNamespace": "AmanhaEuEstudo.EditorTools",
     "references": [
         "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art",
         "AmanhaEuEstudo.DebugTools",
         "AmanhaEuEstudo.UI",
         "UnityEngine.UI",

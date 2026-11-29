@@ -1,3 +1,4 @@
+using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Flow;
 using TMPro;
 using UnityEngine;
@@ -18,9 +19,9 @@ namespace AmanhaEuEstudo.Gameplay
         {
             SetText(firstLine, info.firstLine, info.firstLinePosition);
             SetText(secondLine, info.secondLine, info.secondLinePosition);
-            SetImage(icon, info.icon, info.iconArea);
-            SetImage(arrow, info.arrow, info.arrowArea);
-            SetImage(key, info.key, info.keyArea);
+            SetImage(icon, info.iconSlot, info.icon, info.iconArea);
+            SetImage(arrow, info.arrowSlot, info.arrow, info.arrowArea);
+            SetImage(key, info.keySlot, info.key, info.keyArea);
             gameObject.SetActive(true);
         }
 
@@ -36,11 +37,12 @@ namespace AmanhaEuEstudo.Gameplay
         }
 
         // area: x/y = offset of the image center from the screen center; width/height = size.
-        private static void SetImage(Image image, Sprite sprite, Rect area)
+        private static void SetImage(Image image, ArtRef art, Sprite sprite, Rect area)
         {
-            image.gameObject.SetActive(sprite != null);
-            if (sprite == null) return;
-            image.sprite = sprite;
+            bool used = art.IsSet || sprite != null;
+            image.gameObject.SetActive(used);
+            if (!used) return;
+            ArtBinding.Apply(image, art, sprite);
             image.rectTransform.anchoredPosition = area.position;
             image.rectTransform.sizeDelta = area.size;
         }

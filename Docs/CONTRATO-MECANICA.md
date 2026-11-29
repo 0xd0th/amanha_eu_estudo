@@ -46,7 +46,7 @@ Combos usam só tags, listadas no catálogo. `estudo`: apenas a alternativa Estu
 ## escolhas
 
 - Sem 2× e sem qualquer previsão de efeitos antes de confirmar (valor, sinal, ícone ou seta).
-- Depois de confirmar: resposta narrativa e movimento das barras.
+- Depois de confirmar: resposta narrativa e movimento das barras. A tela de resultado não escreve números dos medidores (G03).
 
 ## retirados do fluxo
 
@@ -58,7 +58,7 @@ Só E altera a dificuldade, por função linear em ScriptableObject. F, P e S n�
 
 ## save (formato 2)
 
-Guarda a foto do início do estágio, e o arquivo só muda quando o jogador confirma "salvar?". Derrota não apaga o save. O fim do dia 14 é salvável. Save do formato 1 conta como "sem save".
+Guarda a foto do início do estágio, e o arquivo só muda quando o jogador confirma "salvar?". Derrota e NOVO JOGO não apagam o save. O fim do dia 14 é salvável. Save do formato 1 conta como "sem save".
 
 ## decisões G03 abertas e perguntas ao Said
 

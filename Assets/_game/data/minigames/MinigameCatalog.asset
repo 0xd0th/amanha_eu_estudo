@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e2f5a32cfd04ec0aa40de473f72700, type: 3}
   m_Name: MinigameCatalog
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameCatalog
+  activityRoutes:
+  - kind: 1
+    scene: MinigameQuiz
+  - kind: 2
+    scene: MinigameAcademia
   routes:
   - choiceId: go_to_college
     scenes:
@@ -35,7 +40,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a696a50f5ac834cf6ba5509241de8794, type: 2}
   - {fileID: 11400000, guid: 263250cb26249410ea35373d9dcf4c1b, type: 2}
   - {fileID: 11400000, guid: 923b6859a57e046938bdda5d853586d4, type: 2}
-  morningAutoStart: 1
+  morningAutoStart: 0
   morningAutoStartDelay: 0.4
   maxDifficultyLevel: 3
   scoreFormat: NOTA {0}%
