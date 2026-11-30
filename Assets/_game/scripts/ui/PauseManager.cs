@@ -27,15 +27,21 @@ public class PauseManager : MonoBehaviour
     public Color corFundoNormal = new Color(0f, 0f, 0f, 0.7f);
     public Color corTextoNormal = Color.white;
     public Color corFundoDaltonico = new Color(0.05f, 0.15f, 0.3f, 0.95f);
-    public Color corTextoDaltonico = Color.yellow; // Amarelo de alto contraste
+    public Color corTextoDaltonico = Color.yellow;
 
     [Header("Elementos de UI para Alterar Paleta")]
-    public Image[] imagensUI;                 // Fundo do menu e painéis
-    public TextMeshProUGUI[] textosUI;        // Apenas os textos dentro dos botões (Continuar, Opções, Sair)
-    public TextMeshProUGUI textoDiaEStatus;   // Texto separado que fica direto sobre o fundo azul
+    public Image[] imagensUI;
+    public TextMeshProUGUI[] textosUI;
+    public TextMeshProUGUI textoDiaEStatus;
 
     public static bool isPaused = false;
     public static bool modoDaltonicoAtivo = false;
+
+    private void Start()
+    {
+        modoDaltonicoAtivo = PlayerPrefs.GetInt("ModoDaltonico", modoDaltonicoAtivo ? 1 : 0) == 1;
+        AplicarEstadoDaltonico();
+    }
 
     void Update()
     {
@@ -62,19 +68,19 @@ public class PauseManager : MonoBehaviour
     public void Resume()
     {
         if (opcoesPanelUI != null) opcoesPanelUI.SetActive(false);
-        pauseMenuUI.SetActive(false);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
     }
 
     public void Pause()
     {
-        pauseMenuUI.SetActive(true);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
         if (opcoesPanelUI != null) opcoesPanelUI.SetActive(false);
         Time.timeScale = 0f;
         isPaused = true;
 
-        if (primeiroBotaoSelecionado != null)
+        if (primeiroBotaoSelecionado != null && EventSystem.current != null)
         {
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(primeiroBotaoSelecionado);
@@ -83,14 +89,14 @@ public class PauseManager : MonoBehaviour
 
     public void AbrirOpcoes()
     {
-        pauseMenuUI.SetActive(false);
-        opcoesPanelUI.SetActive(true);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
+        if (opcoesPanelUI != null) opcoesPanelUI.SetActive(true);
     }
 
     public void FecharOpcoes()
     {
-        opcoesPanelUI.SetActive(false);
-        pauseMenuUI.SetActive(true);
+        if (opcoesPanelUI != null) opcoesPanelUI.SetActive(false);
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
     }
 
     public void AlterarVolume(float valor)
@@ -101,15 +107,27 @@ public class PauseManager : MonoBehaviour
     public void VoltarAoMenuPrincipal(string nomeCenaMenu)
     {
         Time.timeScale = 1f;
+        isPaused = false;
         SceneManager.LoadScene(nomeCenaMenu);
     }
 
-    // Método disparado pelo Dropdown do Modo Daltônico
+    // Para Toggle (Boolean) -> Dynamic bool
+    public void AlterarModoDaltonicoToggle(bool ativo)
+    {
+        modoDaltonicoAtivo = ativo;
+        PlayerPrefs.SetInt("ModoDaltonico", ativo ? 1 : 0);
+        PlayerPrefs.Save();
+        AplicarEstadoDaltonico();
+    }
+
+    // Para Dropdown (Int) -> Dynamic int
     public void AlterarModoDaltonico(int indiceOpcao)
     {
-        modoDaltonicoAtivo = (indiceOpcao == 1);
+        AlterarModoDaltonicoToggle(indiceOpcao == 1);
+    }
 
-        // 1. Alterna paleta da UI (fundo e textos)
+    private void AplicarEstadoDaltonico()
+    {
         if (modoDaltonicoAtivo)
         {
             AplicarPaleta(corFundoDaltonico, corTextoDaltonico);
@@ -119,13 +137,11 @@ public class PauseManager : MonoBehaviour
             AplicarPaleta(corFundoNormal, corTextoNormal);
         }
 
-        // 2. Alterna o Sprite do Jogador
         if (jogadorSpriteRenderer != null)
         {
             jogadorSpriteRenderer.sprite = modoDaltonicoAtivo ? spriteJogadorDaltonico : spriteJogadorNormal;
         }
 
-        // 3. Alterna Sprites das Notificações/Raios na tela
         AtualizarRaiosExistentes();
     }
 
@@ -139,7 +155,6 @@ public class PauseManager : MonoBehaviour
             }
         }
 
-        // Aplica a cor configurada no Inspector para os textos dos botões
         if (textosUI != null)
         {
             foreach (TextMeshProUGUI txt in textosUI)
@@ -148,7 +163,6 @@ public class PauseManager : MonoBehaviour
             }
         }
 
-        // Mantém o TextoDiaEStatus branco no modo normal e usa a cor de alto contraste no modo daltônico
         if (textoDiaEStatus != null)
         {
             textoDiaEStatus.color = modoDaltonicoAtivo ? corTextoDaltonico : Color.white;
