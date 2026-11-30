@@ -3,6 +3,7 @@
   "perguntas": [
     {
       "id": "q01_1",
+      "dificuldade": "medio",
       "dia": 1,
       "pergunta": "Qual etapa do pipeline gráfico converte primitivas em fragmentos?",
       "opcoes": [
@@ -16,6 +17,7 @@
     },
     {
       "id": "q01_2",
+      "dificuldade": "facil",
       "dia": 1,
       "pergunta": "O que significa a sigla RGB?",
       "opcoes": [
@@ -28,6 +30,7 @@
     },
     {
       "id": "q02_1",
+      "dificuldade": "facil",
       "dia": 2,
       "pergunta": "Qual destas é uma transformação geométrica básica?",
       "opcoes": [
@@ -41,6 +44,7 @@
     },
     {
       "id": "q02_2",
+      "dificuldade": "dificil",
       "dia": 2,
       "pergunta": "Para que servem as coordenadas homogêneas?",
       "opcoes": [
@@ -54,6 +58,7 @@
     },
     {
       "id": "q03_1",
+      "dificuldade": "medio",
       "dia": 3,
       "pergunta": "Em 2D com coordenadas homogêneas, qual é o tamanho da matriz de transformação?",
       "opcoes": [
@@ -66,6 +71,7 @@
     },
     {
       "id": "q03_2",
+      "dificuldade": "dificil",
       "dia": 3,
       "pergunta": "Trocar a ordem entre uma rotação e uma translação altera o resultado?",
       "opcoes": [
@@ -78,6 +84,7 @@
     },
     {
       "id": "q04_1",
+      "dificuldade": "medio",
       "dia": 4,
       "pergunta": "Para que serve o algoritmo de Bresenham?",
       "opcoes": [
@@ -91,6 +98,7 @@
     },
     {
       "id": "q04_2",
+      "dificuldade": "facil",
       "dia": 4,
       "pergunta": "Como se chama o serrilhado nas bordas de uma imagem rasterizada?",
       "opcoes": [
@@ -104,6 +112,7 @@
     },
     {
       "id": "q05_1",
+      "dificuldade": "facil",
       "dia": 5,
       "pergunta": "Qual técnica reduz o serrilhado?",
       "opcoes": [
@@ -116,6 +125,7 @@
     },
     {
       "id": "q05_2",
+      "dificuldade": "facil",
       "dia": 5,
       "pergunta": "O que é um pixel?",
       "opcoes": [
@@ -128,6 +138,7 @@
     },
     {
       "id": "q06_1",
+      "dificuldade": "medio",
       "dia": 6,
       "pergunta": "O que o Z-buffer guarda para cada pixel?",
       "opcoes": [
@@ -141,6 +152,7 @@
     },
     {
       "id": "q06_2",
+      "dificuldade": "medio",
       "dia": 6,
       "pergunta": "O que o back-face culling descarta?",
       "opcoes": [
@@ -154,6 +166,7 @@
     },
     {
       "id": "q07_1",
+      "dificuldade": "dificil",
       "dia": 7,
       "pergunta": "O algoritmo de Cohen-Sutherland é usado para:",
       "opcoes": [
@@ -166,6 +179,7 @@
     },
     {
       "id": "q07_2",
+      "dificuldade": "facil",
       "dia": 7,
       "pergunta": "No recorte, o que acontece com a parte fora do volume de visualização?",
       "opcoes": [
@@ -178,6 +192,7 @@
     },
     {
       "id": "q08_1",
+      "dificuldade": "facil",
       "dia": 8,
       "pergunta": "Na projeção perspectiva, objetos mais distantes:",
       "opcoes": [
@@ -190,6 +205,7 @@
     },
     {
       "id": "q08_2",
+      "dificuldade": "facil",
       "dia": 8,
       "pergunta": "Em qual projeção as retas paralelas continuam sempre paralelas?",
       "opcoes": [
@@ -202,6 +218,7 @@
     },
     {
       "id": "q09_1",
+      "dificuldade": "dificil",
       "dia": 9,
       "pergunta": "O produto escalar de dois vetores unitários fornece:",
       "opcoes": [
@@ -214,6 +231,7 @@
     },
     {
       "id": "q09_2",
+      "dificuldade": "dificil",
       "dia": 9,
       "pergunta": "O produto vetorial de duas arestas de um triângulo é usado para obter:",
       "opcoes": [
@@ -226,6 +244,7 @@
     },
     {
       "id": "q10_1",
+      "dificuldade": "dificil",
       "dia": 10,
       "pergunta": "Na reflexão difusa de Lambert, a intensidade depende principalmente:",
       "opcoes": [
@@ -238,6 +257,7 @@
     },
     {
       "id": "q10_2",
+      "dificuldade": "dificil",
       "dia": 10,
       "pergunta": "No modelo de Phong, qual componente cria o brilho concentrado?",
       "opcoes": [
@@ -250,6 +270,7 @@
     },
     {
       "id": "q11_1",
+      "dificuldade": "medio",
       "dia": 11,
       "pergunta": "Qual sombreamento usa uma única cor por polígono?",
       "opcoes": [
@@ -262,6 +283,7 @@
     },
     {
       "id": "q11_2",
+      "dificuldade": "medio",
       "dia": 11,
       "pergunta": "O que o sombreamento de Gouraud interpola?",
       "opcoes": [
@@ -274,6 +296,7 @@
     },
     {
       "id": "q12_1",
+      "dificuldade": "facil",
       "dia": 12,
       "pergunta": "Para que servem as coordenadas UV?",
       "opcoes": [
@@ -286,6 +309,7 @@
     },
     {
       "id": "q12_2",
+      "dificuldade": "dificil",
       "dia": 12,
       "pergunta": "O que o mipmapping utiliza?",
       "opcoes": [
@@ -298,6 +322,7 @@
     },
     {
       "id": "q13_1",
+      "dificuldade": "facil",
       "dia": 13,
       "pergunta": "Qual shader é executado para cada vértice?",
       "opcoes": [
@@ -310,6 +335,7 @@
     },
     {
       "id": "q13_2",
+      "dificuldade": "medio",
       "dia": 13,
       "pergunta": "O que o fragment shader calcula principalmente?",
       "opcoes": [
@@ -322,6 +348,7 @@
     },
     {
       "id": "q14_1",
+      "dificuldade": "medio",
       "dia": 14,
       "pergunta": "Para que serve o double buffering?",
       "opcoes": [
@@ -334,6 +361,7 @@
     },
     {
       "id": "q14_2",
+      "dificuldade": "dificil",
       "dia": 14,
       "pergunta": "Quantos pontos de controle tem uma curva de Bézier cúbica?",
       "opcoes": [

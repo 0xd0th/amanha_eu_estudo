@@ -9,7 +9,7 @@ namespace AmanhaEuEstudo.UI
     {
         [SerializeField] private HudConfig config;
         [SerializeField] private StatBarView[] bars = new StatBarView[0];
-        [Tooltip("Study Debt was revoked: the pile stays empty until the HUD phase.")]
+        [Tooltip("Débito acumulado ao matar aula e reduzido por atividades com a tag estudo.")]
         [SerializeField] private DebtPileView debtPile;
         [SerializeField] private CalendarView calendar;
         [SerializeField] private PortraitView portrait;
@@ -39,6 +39,7 @@ namespace AmanhaEuEstudo.UI
             manager = current;
             ConfigureViews();
             manager.OnMeterChanged += HandleMeterChanged;
+            manager.OnDecisionResolved += HandleDecisionResolved;
             manager.OnDayStarted += HandleDayStarted;
             manager.OnStageChanged += HandleStageChanged;
             manager.OnGameRestarted += ApplyStateInstant;
@@ -54,6 +55,7 @@ namespace AmanhaEuEstudo.UI
         {
             if (manager == null) return;
             manager.OnMeterChanged -= HandleMeterChanged;
+            manager.OnDecisionResolved -= HandleDecisionResolved;
             manager.OnDayStarted -= HandleDayStarted;
             manager.OnStageChanged -= HandleStageChanged;
             manager.OnGameRestarted -= ApplyStateInstant;
@@ -86,12 +88,17 @@ namespace AmanhaEuEstudo.UI
                 var meter = HudMeters.MeterOf(bars[i].Stat);
                 bars[i].SetInstant(balance.Display(meter, state.Get(meter)));
             }
-            if (debtPile != null) debtPile.SetDebtInstant(0);
+            if (debtPile != null) debtPile.SetDebtInstant(state.studyDebt);
             if (calendar != null)
             {
                 calendar.SetDay(state.day, balance.totalDays);
                 calendar.SetPeriod(HudMeters.PeriodOf(state.stage));
             }
+        }
+
+        private void HandleDecisionResolved(DecisionRecord record)
+        {
+            if (debtPile != null) debtPile.SetDebt(record.studyDebtAfter);
         }
 
         private void HandleMeterChanged(Meter meter, int oldValue, int newValue)

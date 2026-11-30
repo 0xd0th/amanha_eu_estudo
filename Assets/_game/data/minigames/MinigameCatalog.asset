@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameCatalog
   activityRoutes:
   - kind: 1
-    scene: minigame_quiz
+    scene: minigame_aula
   - kind: 2
     scene: minigame_academia
   routes:

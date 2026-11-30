@@ -19,6 +19,9 @@ namespace AmanhaEuEstudo.Core
         public int studyMin = 0;
         public int studyMax = 100;
 
+        [Header("Quiz adaptativo")]
+        public QuizRoundRules quiz = new QuizRoundRules();
+
         [Header("Calendário")]
         [Min(1)] public int totalDays = 14;
         [Tooltip("Days with an extra decision between afternoon and night (no turn consumed).")]

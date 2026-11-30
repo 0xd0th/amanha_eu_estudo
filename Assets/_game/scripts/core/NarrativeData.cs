@@ -39,6 +39,7 @@ namespace AmanhaEuEstudo.Core
     [Serializable]
     public class QuizQuestion
     {
+        public QuestionDifficulty difficulty = QuestionDifficulty.Medium;
         public string id;
         public int day = 1;
         [UnityEngine.TextArea] public string prompt;

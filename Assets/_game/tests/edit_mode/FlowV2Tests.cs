@@ -11,11 +11,11 @@ namespace AmanhaEuEstudo.Tests
     {
         private static readonly ActivityRoute[] Routes =
         {
-            new ActivityRoute(MinigameKind.Lesson, "minigame_quiz"),
+            new ActivityRoute(MinigameKind.Lesson, "minigame_aula"),
             new ActivityRoute(MinigameKind.Gym, "minigame_academia"),
         };
 
-        [TestCase(MinigameKind.Lesson, "minigame_quiz")]
+        [TestCase(MinigameKind.Lesson, "minigame_aula")]
         [TestCase(MinigameKind.Gym, "minigame_academia")]
         public void Activity_OpensItsScene(MinigameKind kind, string expected)
         {

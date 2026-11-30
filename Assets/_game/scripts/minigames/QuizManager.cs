@@ -9,6 +9,7 @@ public class QuizManager : MonoBehaviour
     [Header("Elementos da Interface")]
     [SerializeField] private TMP_Text pergunta;
     [SerializeField] private TMP_Text timer;
+    [SerializeField] private Image timeFill;
 
     [SerializeField] private Button opcao1;
     [SerializeField] private Button opcao2;
@@ -26,23 +27,34 @@ public class QuizManager : MonoBehaviour
 
     private Button[] botoes;
     private bool configuredForLesson;
+    private float secondsPerQuestion = 30f;
+    [Header("Banco e prévia da rodada")]
+    [SerializeField] private AmanhaEuEstudo.Core.EventCatalog questionBank;
+    [SerializeField] private AmanhaEuEstudo.Core.BalanceConfig quizBalance;
+    [SerializeField, Range(0, 100)] private int previewStudy = 30;
+    [SerializeField, Min(0)] private int previewDebt;
+    public float SecondsPerQuestion => secondsPerQuestion;
+    public int QuestionCount => perguntas != null ? perguntas.Count : 0;
 
-    // Called by the scene bridge before Start. Standalone previews keep their old sample questions.
-    public void ConfigureLesson(System.Collections.Generic.IReadOnlyList<AmanhaEuEstudo.Core.QuizQuestion> source)
+    // Called before Start: a round owns copied questions and its time limit.
+    public void ConfigureRound(AmanhaEuEstudo.Core.QuizRound round)
     {
-        if (botoes != null) throw new System.InvalidOperationException("Configure the lesson before Start.");
-        if (source == null || source.Count != 2) throw new System.ArgumentException("A lesson needs two questions.");
+        if (botoes != null) throw new System.InvalidOperationException("Configure the quiz before Start.");
+        if (round == null || round.Questions == null || round.Questions.Length == 0 || round.SecondsPerQuestion <= 0)
+            throw new System.ArgumentException("Invalid quiz round.");
         var configured = new List<PerguntaQuiz>();
-        foreach (var q in source)
+        foreach (var q in round.Questions)
         {
             if (q == null || q.options == null || q.options.Length < 3 || q.options.Length > 4
                 || q.correct < 0 || q.correct >= q.options.Length)
-                throw new System.ArgumentException("Invalid lesson question.");
-            configured.Add(new PerguntaQuiz {enunciado=q.prompt, alternativas=(string[])q.options.Clone(), respostaCorreta=q.correct});
+                throw new System.ArgumentException("Invalid quiz question.");
+            configured.Add(new PerguntaQuiz { enunciado = q.prompt, alternativas = (string[])q.options.Clone(), respostaCorreta = q.correct });
         }
         perguntas = configured;
+        secondsPerQuestion = round.SecondsPerQuestion;
         configuredForLesson = true;
     }
+
     public event System.Action<int, int> OnQuizCompleted; // (acertos, total), lido pelo fluxo do jogo
 
     [System.Serializable]
@@ -57,47 +69,17 @@ public class QuizManager : MonoBehaviour
 
     private void Start()
     {
-        if (!configuredForLesson) perguntas = new List<PerguntaQuiz>
+        if (!configuredForLesson)
         {
-            new PerguntaQuiz
+            if (questionBank == null || quizBalance == null)
             {
-                enunciado = "Qual estrutura de dados segue o principio LIFO?",
-                alternativas = new string[]
-                {
-                    "Fila (Queue)",
-                    "Pilha (Stack)",
-                    "Lista (List)",
-                    "Arvore (Tree)"
-                },
-                respostaCorreta = 1
-            },
-
-            new PerguntaQuiz
-            {
-                enunciado = "Qual componente executa instrucoes de um programa?",
-                alternativas = new string[]
-                {
-                    "Memoria RAM",
-                    "Disco rigido",
-                    "Processador (CPU)",
-                    "Placa de video"
-                },
-                respostaCorreta = 2
-            },
-
-            new PerguntaQuiz
-            {
-                enunciado = "Qual protocolo atribui enderecos IP automaticamente?",
-                alternativas = new string[]
-                {
-                    "DNS",
-                    "HTTP",
-                    "FTP",
-                    "DHCP"
-                },
-                respostaCorreta = 3
+                Debug.LogError("Configure o banco e o balanceamento do quiz no Inspector.", this);
+                enabled = false;
+                return;
             }
-        };
+            var rules = quizBalance.rules.quiz ?? new AmanhaEuEstudo.Core.QuizRoundRules();
+            ConfigureRound(rules.Draw(questionBank.data.questions, previewStudy, previewDebt, new System.Random()));
+        }
 
         botoes = new Button[]
         {
@@ -127,6 +109,7 @@ public class QuizManager : MonoBehaviour
         tempoRestante -= Time.deltaTime;
 
         timer.text = Mathf.CeilToInt(tempoRestante).ToString();
+        if (timeFill != null) timeFill.fillAmount = Mathf.Clamp01(tempoRestante / secondsPerQuestion);
 
         if (tempoRestante <= 0)
         {
@@ -148,9 +131,10 @@ public class QuizManager : MonoBehaviour
         }
 
         perguntaRespondida = false;
-        tempoRestante = 30f;
+        tempoRestante = secondsPerQuestion;
 
-        timer.text = "30";
+        timer.text = Mathf.CeilToInt(secondsPerQuestion).ToString();
+        if (timeFill != null) timeFill.fillAmount = 1f;
 
         PerguntaQuiz atual = perguntas[perguntaAtual];
 
@@ -214,6 +198,7 @@ public class QuizManager : MonoBehaviour
             $"Pontuacao: {pontuacao}/{perguntas.Count}";
 
         timer.text = "";
+        if (timeFill != null) timeFill.fillAmount = 0f;
 
         foreach (Button botao in botoes)
         {

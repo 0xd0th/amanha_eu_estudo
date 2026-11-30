@@ -9,6 +9,7 @@ namespace AmanhaEuEstudo.Core
         public MinigameKind kind;
         public bool performed;
         public int correctAnswers;
+        public int totalQuestions;
         public bool completed;
 
         public static MinigameOutcome None => default;
@@ -22,6 +23,14 @@ namespace AmanhaEuEstudo.Core
                 correctAnswers = correctAnswers,
                 completed = true,
             };
+        }
+
+        public static MinigameOutcome Lesson(int correctAnswers, int totalQuestions)
+        {
+            if (totalQuestions <= 0) throw new ArgumentOutOfRangeException(nameof(totalQuestions));
+            var outcome = Lesson(Math.Max(0, Math.Min(correctAnswers, totalQuestions)));
+            outcome.totalQuestions = totalQuestions;
+            return outcome;
         }
 
         public static MinigameOutcome Gym(bool completed)

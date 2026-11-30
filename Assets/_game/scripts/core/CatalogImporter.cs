@@ -213,6 +213,7 @@ namespace AmanhaEuEstudo.Core
                 {
                     id = item.Text("id"),
                     day = item.Integer("dia"),
+                    difficulty = ReadDifficulty(item, context),
                     prompt = item.Text("pergunta"),
                     options = item.Texts("opcoes"),
                     correct = item.Integer("correta"),
@@ -224,7 +225,21 @@ namespace AmanhaEuEstudo.Core
             root.Done();
         }
 
-        // A playable match: every decision point, one conversation per day and the questions of each lesson.
+        private static QuestionDifficulty ReadDifficulty(JsonObjectReader item, Context context)
+        {
+            if (!item.Has("dificuldade")) return QuestionDifficulty.Medium;
+            switch (item.Text("dificuldade").ToLowerInvariant())
+            {
+                case "facil": case "fácil": return QuestionDifficulty.Easy;
+                case "medio": case "médio": return QuestionDifficulty.Medium;
+                case "dificil": case "difícil": return QuestionDifficulty.Hard;
+                default:
+                    context.Errors.Add($"{item.Path}.dificuldade: use facil, medio ou dificil.");
+                    return QuestionDifficulty.Medium;
+            }
+        }
+
+        // A playable match: every decision point, one conversation per day and enough questions for a round.
         private static void CheckCompleteness(Context context, BalanceRules balance)
         {
             var data = context.result.Data;
@@ -241,7 +256,9 @@ namespace AmanhaEuEstudo.Core
                     errors.Add($"{found.id}: the lesson is mandatory, skipping cannot be listed.");
             }
 
-            int perLesson = balance.TryGetBonus(MinigameKind.Lesson, out var lesson) ? lesson.maxCorrectAnswers : 0;
+            int roundSize = (balance.quiz ?? new QuizRoundRules()).questionsPerRound;
+            if (data.questions.Length < roundSize)
+                errors.Add($"Question bank: expected at least {roundSize} questions, found {data.questions.Length}.");
             for (int day = 1; day <= balance.totalDays; day++)
             {
                 int conversations = data.conversations.Count(c => c.day == day);
@@ -249,8 +266,7 @@ namespace AmanhaEuEstudo.Core
                 else if (data.ConversationOf(day).lines.Length == 0 || data.ConversationOf(day).responses.Length == 0)
                     errors.Add($"Day {day}: the conversation needs lines and at least one response.");
 
-                int count = data.QuestionsOf(day).Count;
-                if (count != perLesson) errors.Add($"Day {day}: expected {perLesson} questions, found {count}.");
+
             }
 
             var ids = new HashSet<string>();

@@ -80,6 +80,8 @@ namespace AmanhaEuEstudo.Core
             var resolution = DecisionResolver.Resolve(Balance, before, parts);
             var record = new DecisionRecord
             {
+                studyDebtBefore = State.studyDebt,
+                studyDebtAfter = (Balance.quiz ?? new QuizRoundRules()).ResolveDebt(State.studyDebt, State.stage, alternative),
                 day = State.day,
                 stage = State.stage,
                 eventId = current.id,
@@ -94,6 +96,7 @@ namespace AmanhaEuEstudo.Core
             };
 
             State.SetValues(resolution.result);
+            State.studyDebt = record.studyDebtAfter;
             State.history.Add(record);
             bool dayChanged = false;
             if (resolution.breaches.Length > 0)

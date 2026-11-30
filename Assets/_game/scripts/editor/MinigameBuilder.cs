@@ -229,11 +229,11 @@ namespace AmanhaEuEstudo.EditorTools
         private static void FillLesson(MinigameInfo i, GameObject skin)
         {
             Base(i, "minigame_aula");
-            i.firstLine = $"APERTE {Yellow}ESPAÇO{End} PARA MANTER O\nFOCO NA AULA";
-            SpaceBar(i);
-            i.sceneWaitsDuringInstruction = true;
+            i.firstLine = $"CLIQUE NA {Yellow}RESPOSTA CERTA{End}";
+            i.firstLinePosition = new Vector2(0, 60);
             i.hud = MinigameHud.Full;
-            i.skinPrefab = skin;
+            // The scene contains its own skin_aula instance and quiz widgets.
+            // Do not instantiate another skin or disable its canvas at runtime.
         }
 
         private static void FillQuiz(MinigameInfo i)
@@ -363,6 +363,7 @@ namespace AmanhaEuEstudo.EditorTools
         private static GameObject BuildLessonSkin()
         {
             var root = SkinRoot("SkinAula");
+            root.AddComponent<GraphicRaycaster>();
             Cover(root.transform, "Background", Art("screens/college/cenario_facul_sala"));
             UiBuild.Image(UiBuild.Stretched("Shade", root.transform), null, new Color(0, 0, 0, 0.35f));
             Picture(root.transform, "Monitor", Art("ui/hud/elementos/computador"), new Vector2(264, -102),

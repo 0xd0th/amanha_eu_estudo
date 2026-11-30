@@ -91,9 +91,9 @@ namespace AmanhaEuEstudo.EditorTools
         {
             var text = new StringBuilder("# perguntas do quiz para revisão\n\nGerado por `Tools > Amanhã eu estudo > "
                 + $"Importar catálogo` a partir de `{source}`. A resposta marcada como certa está em **negrito**.\n");
-            foreach (var group in data.questions.GroupBy(q => q.day).OrderBy(g => g.Key))
+            foreach (var group in data.questions.GroupBy(q => q.difficulty).OrderBy(g => g.Key))
             {
-                text.AppendLine($"\n## dia {group.Key}");
+                text.AppendLine($"\n## {(group.Key == QuestionDifficulty.Easy ? "fácil" : group.Key == QuestionDifficulty.Medium ? "médio" : "difícil")}");
                 foreach (var question in group)
                 {
                     text.AppendLine($"\n`{question.id}`{(question.provisional ? " (provisória)" : "")} "

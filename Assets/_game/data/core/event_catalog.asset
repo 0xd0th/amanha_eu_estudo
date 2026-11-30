@@ -2057,6 +2057,7 @@ MonoBehaviour:
         text: "HOJE \xC9 O \xDALTIMO ENSAIO."
     questions:
     - id: q01_1
+      difficulty: 1
       day: 1
       prompt: "Qual etapa do pipeline gr\xE1fico converte primitivas em fragmentos?"
       options:
@@ -2067,6 +2068,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q01_2
+      difficulty: 0
       day: 1
       prompt: O que significa a sigla RGB?
       options:
@@ -2076,6 +2078,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q02_1
+      difficulty: 0
       day: 2
       prompt: "Qual destas \xE9 uma transforma\xE7\xE3o geom\xE9trica b\xE1sica?"
       options:
@@ -2086,6 +2089,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q02_2
+      difficulty: 2
       day: 2
       prompt: "Para que servem as coordenadas homog\xEAneas?"
       options:
@@ -2096,6 +2100,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q03_1
+      difficulty: 1
       day: 3
       prompt: "Em 2D com coordenadas homog\xEAneas, qual \xE9 o tamanho da matriz de transforma\xE7\xE3o?"
       options:
@@ -2105,6 +2110,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q03_2
+      difficulty: 2
       day: 3
       prompt: "Trocar a ordem entre uma rota\xE7\xE3o e uma transla\xE7\xE3o altera o resultado?"
       options:
@@ -2114,6 +2120,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q04_1
+      difficulty: 1
       day: 4
       prompt: Para que serve o algoritmo de Bresenham?
       options:
@@ -2124,6 +2131,7 @@ MonoBehaviour:
       correct: 3
       provisional: 1
     - id: q04_2
+      difficulty: 0
       day: 4
       prompt: Como se chama o serrilhado nas bordas de uma imagem rasterizada?
       options:
@@ -2134,6 +2142,7 @@ MonoBehaviour:
       correct: 3
       provisional: 1
     - id: q05_1
+      difficulty: 0
       day: 5
       prompt: "Qual t\xE9cnica reduz o serrilhado?"
       options:
@@ -2143,6 +2152,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q05_2
+      difficulty: 0
       day: 5
       prompt: "O que \xE9 um pixel?"
       options:
@@ -2152,6 +2162,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q06_1
+      difficulty: 1
       day: 6
       prompt: O que o Z-buffer guarda para cada pixel?
       options:
@@ -2162,6 +2173,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q06_2
+      difficulty: 1
       day: 6
       prompt: O que o back-face culling descarta?
       options:
@@ -2172,6 +2184,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q07_1
+      difficulty: 2
       day: 7
       prompt: "O algoritmo de Cohen-Sutherland \xE9 usado para:"
       options:
@@ -2181,6 +2194,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q07_2
+      difficulty: 0
       day: 7
       prompt: "No recorte, o que acontece com a parte fora do volume de visualiza\xE7\xE3o?"
       options:
@@ -2190,6 +2204,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q08_1
+      difficulty: 0
       day: 8
       prompt: "Na proje\xE7\xE3o perspectiva, objetos mais distantes:"
       options:
@@ -2199,6 +2214,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q08_2
+      difficulty: 0
       day: 8
       prompt: "Em qual proje\xE7\xE3o as retas paralelas continuam sempre paralelas?"
       options:
@@ -2208,6 +2224,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q09_1
+      difficulty: 2
       day: 9
       prompt: "O produto escalar de dois vetores unit\xE1rios fornece:"
       options:
@@ -2217,6 +2234,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q09_2
+      difficulty: 2
       day: 9
       prompt: "O produto vetorial de duas arestas de um tri\xE2ngulo \xE9 usado para obter:"
       options:
@@ -2226,6 +2244,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q10_1
+      difficulty: 2
       day: 10
       prompt: "Na reflex\xE3o difusa de Lambert, a intensidade depende principalmente:"
       options:
@@ -2235,6 +2254,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q10_2
+      difficulty: 2
       day: 10
       prompt: No modelo de Phong, qual componente cria o brilho concentrado?
       options:
@@ -2244,6 +2264,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q11_1
+      difficulty: 1
       day: 11
       prompt: "Qual sombreamento usa uma \xFAnica cor por pol\xEDgono?"
       options:
@@ -2253,6 +2274,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q11_2
+      difficulty: 1
       day: 11
       prompt: O que o sombreamento de Gouraud interpola?
       options:
@@ -2262,6 +2284,7 @@ MonoBehaviour:
       correct: 2
       provisional: 1
     - id: q12_1
+      difficulty: 0
       day: 12
       prompt: Para que servem as coordenadas UV?
       options:
@@ -2271,6 +2294,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q12_2
+      difficulty: 2
       day: 12
       prompt: O que o mipmapping utiliza?
       options:
@@ -2280,6 +2304,7 @@ MonoBehaviour:
       correct: 0
       provisional: 1
     - id: q13_1
+      difficulty: 0
       day: 13
       prompt: "Qual shader \xE9 executado para cada v\xE9rtice?"
       options:
@@ -2289,6 +2314,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q13_2
+      difficulty: 1
       day: 13
       prompt: O que o fragment shader calcula principalmente?
       options:
@@ -2298,6 +2324,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q14_1
+      difficulty: 1
       day: 14
       prompt: Para que serve o double buffering?
       options:
@@ -2307,6 +2334,7 @@ MonoBehaviour:
       correct: 1
       provisional: 1
     - id: q14_2
+      difficulty: 2
       day: 14
       prompt: "Quantos pontos de controle tem uma curva de B\xE9zier c\xFAbica?"
       options:

@@ -8,6 +8,7 @@ namespace AmanhaEuEstudo.Core
     public class MatchState
     {
         public int day = 1;
+        public int studyDebt;
         public DayStage stage = DayStage.Morning;
         public MatchPhase phase = MatchPhase.Playing;
         // Indexed by Meter. F, P and S keep the raw value when the match ends by imbalance.
@@ -30,6 +31,7 @@ namespace AmanhaEuEstudo.Core
         public void Reset(BalanceRules rules)
         {
             day = 1;
+            studyDebt = 0;
             stage = DayStage.Morning;
             phase = MatchPhase.Playing;
             SetValues(rules.initialValues);
@@ -42,6 +44,7 @@ namespace AmanhaEuEstudo.Core
         {
             if (other == null) throw new ArgumentNullException(nameof(other));
             day = other.day;
+            studyDebt = other.studyDebt;
             stage = other.stage;
             phase = other.phase;
             meters = other.meters != null ? (int[])other.meters.Clone() : new int[Meters.Count];
@@ -62,6 +65,7 @@ namespace AmanhaEuEstudo.Core
         // A match lost by imbalance cannot be resumed.
         public bool CanResume(BalanceRules rules)
         {
+            if (studyDebt < 0) return false;
             if (rules == null || meters == null || meters.Length != Meters.Count || history == null) return false;
             if (phase != MatchPhase.Playing && phase != MatchPhase.PreparationFinished) return false;
 

@@ -45,6 +45,8 @@ namespace AmanhaEuEstudo.Core
     public class DecisionRecord
     {
         public int day;
+        public int studyDebtBefore;
+        public int studyDebtAfter;
         public DayStage stage;
         public string eventId;
         public string alternativeId;

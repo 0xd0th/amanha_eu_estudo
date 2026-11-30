@@ -139,7 +139,7 @@ namespace AmanhaEuEstudo.Tests
 
         [TestCase("(\"correta\": )\\d", "${1}9", "points to no option")]
         [TestCase("\"q01_2\"", "\"q01_1\"", "Repeated question id")]
-        [TestCase("(\"id\": \"q02_1\",\\s*\"dia\": )2", "${1}1", "expected 2 questions")]
+        [TestCase("(\"dia\": )1", "${1}15", "day out of range")]
         public void WrongQuestions_AreRejected(string pattern, string replacement, string expected)
         {
             AssertError(Import(Catalog, ChangeFirst(Questions, pattern, replacement)), expected);

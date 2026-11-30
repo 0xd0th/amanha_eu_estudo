@@ -19,8 +19,18 @@ namespace AmanhaEuEstudo.Core
             if (!outcome.performed || outcome.kind != kind) return EffectVector.Zero;
             int correct = Math.Max(0, Math.Min(outcome.correctAnswers, maxCorrectAnswers));
             var total = perCorrectAnswer * correct;
+            if (outcome.totalQuestions > 0)
+            {
+                double fraction = Math.Max(0, Math.Min(outcome.correctAnswers, outcome.totalQuestions)) / (double)outcome.totalQuestions;
+                var maximum = perCorrectAnswer * maxCorrectAnswers;
+                total = new EffectVector(Scale(maximum.physical, fraction), Scale(maximum.psychological, fraction),
+                    Scale(maximum.social, fraction), Scale(maximum.study, fraction));
+            }
             if (outcome.completed) total += onCompletion;
             return total;
         }
+
+        private static int Scale(int maximum, double fraction)
+            => (int)Math.Round(maximum * fraction, MidpointRounding.AwayFromZero);
     }
 }

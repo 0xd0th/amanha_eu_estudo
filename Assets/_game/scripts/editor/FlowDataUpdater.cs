@@ -32,7 +32,7 @@ namespace AmanhaEuEstudo.EditorTools
 
             minigames.activityRoutes = new[]
             {
-                new ActivityRoute(MinigameKind.Lesson, "minigame_quiz"),
+                new ActivityRoute(MinigameKind.Lesson, "minigame_aula"),
                 new ActivityRoute(MinigameKind.Gym, "minigame_academia"),
             };
             minigames.morningAutoStart = false;

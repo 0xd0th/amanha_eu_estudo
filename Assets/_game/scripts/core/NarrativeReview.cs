@@ -27,15 +27,17 @@ namespace AmanhaEuEstudo.Core
                 if (current.stage != DayStage.Morning) continue;
                 var conversation = catalog.ConversationOf(current.day);
                 if (conversation == null && completeSchedule) errors.Add($"Dia {current.day}: falta conversa da manhã.");
-                if ((current.alternatives ?? new AlternativeDefinition[0]).Any(a => a != null && a.minigame == MinigameKind.Lesson)
-                    && catalog.QuestionsOf(current.day).Count != 2)
-                    errors.Add($"Dia {current.day}: a aula precisa de duas perguntas.");
+
             }
+            int roundSize = (balance.quiz ?? new QuizRoundRules()).questionsPerRound;
+            if ((catalog.questions ?? new QuizQuestion[0]).Length < roundSize)
+                errors.Add($"O banco precisa de pelo menos {roundSize} perguntas para sortear uma rodada.");
             var questionIds = new HashSet<string>();
             foreach (var question in catalog.questions ?? new QuizQuestion[0])
             {
                 if (question == null) { errors.Add("Pergunta nula."); continue; }
                 if (string.IsNullOrWhiteSpace(question.id) || !questionIds.Add(question.id)) errors.Add("Pergunta com ID vazio ou repetido.");
+                if (!System.Enum.IsDefined(typeof(QuestionDifficulty), question.difficulty)) errors.Add($"{question.id}: dificuldade inválida.");
                 if (string.IsNullOrWhiteSpace(question.prompt)) errors.Add($"{question.id}: enunciado vazio.");
                 if (question.options == null || question.options.Length < 3 || question.options.Length > 4 || question.options.Any(string.IsNullOrWhiteSpace))
                     errors.Add($"{question.id}: alternativas incompletas.");

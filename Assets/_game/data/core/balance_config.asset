@@ -22,6 +22,19 @@ MonoBehaviour:
     highLimit: 100
     studyMin: 0
     studyMax: 100
+    quiz:
+      questionsPerRound: 6
+      baseSeconds: 30
+      minimumSeconds: 18
+      debtForMaximumPenalty: 4
+      debtPerSkippedLesson: 1
+      debtRecoveredByStudy: 1
+      baseHardWeight: 0.15
+      studyHardIncrease: 0.35
+      debtHardIncrease: 0.35
+      baseEasyWeight: 0.5
+      studyEasyDecrease: 0.35
+      debtEasyDecrease: 0.3
     totalDays: 14
     extraEventDays: 0300000006000000090000000c000000i
     mandatoryLessonDays: 01000000i

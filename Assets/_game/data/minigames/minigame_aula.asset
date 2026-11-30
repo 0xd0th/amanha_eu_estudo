@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: minigame_aula
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
   sceneName: minigame_aula
-  firstLine: "APERTE <color=#FFD21F>ESPA\xC7O</color> PARA MANTER O\nFOCO NA AULA"
+  firstLine: CLIQUE NA <color=#FFD21F>RESPOSTA CERTA</color>
   secondLine: 
   icon: {fileID: 0}
-  arrow: {fileID: 5445816058991746285, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
-  key: {fileID: -7278292355324693637, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
+  arrow: {fileID: 0}
+  key: {fileID: 0}
   instructionDuration: 3
-  sceneWaitsDuringInstruction: 1
-  firstLinePosition: {x: 0, y: 330}
+  sceneWaitsDuringInstruction: 0
+  firstLinePosition: {x: 0, y: 60}
   secondLinePosition: {x: 0, y: 156}
   iconArea:
     serializedVersion: 2
@@ -41,7 +41,7 @@ MonoBehaviour:
     width: 660
     height: 180
   hud: 2
-  skinPrefab: {fileID: 8322981874786479646, guid: e4be1fb84cc5b4976a6db26839faafb3, type: 3}
+  skinPrefab: {fileID: 0}
   scaleSceneCanvas: 0
   sceneCanvasResolution: {x: 800, y: 600}
   gym: {fileID: 0}
