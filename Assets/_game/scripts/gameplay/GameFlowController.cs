@@ -29,6 +29,7 @@ namespace AmanhaEuEstudo.Gameplay
         private bool introOpen;
         private bool skipOpeningOnce;
         private bool periodCardShown;
+        private bool tutorialPending;
         private int cardDay;
         private DayStage cardStage;
         private PendingMinigame pending;
@@ -103,6 +104,15 @@ namespace AmanhaEuEstudo.Gameplay
             ResetScreens();
             session.Begin();
             manager.StartNewGame();
+            tutorialPending = true;
+        }
+
+        // True once, for the home of a new game. CONTINUAR never brings the tutorial back.
+        public bool ConsumeTutorial()
+        {
+            bool show = tutorialPending && TutorialRule.AppliesTo(manager.Match);
+            tutorialPending = false;
+            return show;
         }
 
         // CONTINUAR: loads the save and goes straight to the hub of the saved stage.
@@ -135,6 +145,7 @@ namespace AmanhaEuEstudo.Gameplay
             // Static in the pause script: without this the next Esc would "resume" a closed pause.
             PauseManager.isPaused = false;
             periodCardShown = false;
+            tutorialPending = false;
             introOpen = false;
             exam.Reset();
             ClearMinigame();

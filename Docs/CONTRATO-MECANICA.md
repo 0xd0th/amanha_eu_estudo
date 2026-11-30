@@ -65,6 +65,8 @@ Guarda a foto do início do estágio, e o arquivo só muda quando o jogador conf
 - O catálogo (`data/core/event_catalog.asset`, importado de JSON: ver `CATALOGO-FORMATO.md`) é a única fonte de verdade de eventos, valores, textos, conversas e perguntas. `ChoiceData` e `ChoiceDefinition` estão fora do fluxo.
 - O catálogo atual é **provisório**: valores calibrados para os critérios (a)–(e) do §12 (ver `SIMULACAO.md`), não aprovados como balanceamento.
 - Perguntas do quiz: banco provisório de 168 (doze por dia), quatro por aula. Não repete enquanto houver inédita: primeiro as do dia, depois qualquer uma; esgotado o banco, voltam as vistas há mais tempo. O registro (`quiz_history.json`) fica fora do save e sobrevive a burnout, prova e NOVO JOGO (G03: pedido de José).
+- Tutorial: quatro telas sobre o quarto na primeira manhã de um jogo novo (conteúdo dos quadros 09-10, com layout em cartão sobre fundo quase opaco), sem consumir turno; CONTINUAR não o repete. Legendas de "conteúdo acumulado" e "exausto" omitidas porque essas mecânicas não existem (G03: pedido de José).
+- Prova: ao entrar, cinco telas explicam o que o estudo virou (vida da prova), os turnos, as ações, os feitiços e uma dica; podem ser puladas (G03: pedido de José).
 - Conversa do dia 1: só os textos dos quadros 32-34, com uma resposta (G03). Quadros 35 (Flávio) e 61 (Thais) não usados (G03).
 - Estados sem saída existem (cerca de 1,8% dos estados alcançáveis) e todos têm um medidor a no máximo 7 pontos de um extremo (G03: aceito como consequência de escolhas anteriores).
 

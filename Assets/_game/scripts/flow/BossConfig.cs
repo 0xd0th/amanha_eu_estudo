@@ -31,5 +31,6 @@ namespace AmanhaEuEstudo.Flow
         public string introTitle;
         public string victoryLog;
         public string defeatLog;
+        public BossHudTexts hud = new BossHudTexts();
     }
 }

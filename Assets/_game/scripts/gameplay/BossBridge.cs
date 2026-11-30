@@ -1,5 +1,4 @@
 using System.Collections;
-using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Flow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,6 +15,9 @@ namespace AmanhaEuEstudo.Gameplay
         private TurnBasedManager combat;
         private bool armed;
         private bool finished;
+        private BossHudView view;
+        private TutorialConfig tutorial;
+        private int study;
 
         // Called right after the scene loads, before the Start of its scripts.
         public static void TryAttach(Scene scene, GameRoot root)
@@ -41,9 +43,31 @@ namespace AmanhaEuEstudo.Gameplay
 
             PreparePlayer();
             var manager = flow.Manager;
-            combat.bossMaxHealth *= ExamDifficulty.Multiplier(config.rules, manager.Balance,
-                manager.Match.Get(Core.Meter.Study));
-            ShowBossArt(scene);
+            study = manager.Match.Get(Core.Meter.Study);
+            combat.bossMaxHealth *= ExamDifficulty.Multiplier(config.rules, manager.Balance, study);
+            ShowScreen(scene);
+        }
+
+        // Replaces the canvas of the scene, which is laid out for a fixed small window, keeping its art.
+        private void ShowScreen(Scene scene)
+        {
+            var background = SpriteOf(scene, "Fundo");
+            var boss = config.bossArt.IsSet && config.bossArt.catalog.HasArt(config.bossArt.slotId)
+                ? config.bossArt.catalog.ResolveSprite(config.bossArt.slotId)
+                : SpriteOf(scene, config.bossObjectName);
+            foreach (var canvas in SceneSearch.All<Canvas>(scene)) canvas.enabled = false;
+
+            var host = new GameObject("BossHud", typeof(RectTransform));
+            SceneManager.MoveGameObjectToScene(host, scene);
+            view = host.AddComponent<BossHudView>();
+            view.Build(combat, config.hud, background, boss);
+        }
+
+        private static Sprite SpriteOf(Scene scene, string objectName)
+        {
+            var target = SceneSearch.Transform(scene, objectName);
+            var image = target != null ? target.GetComponent<Image>() : null;
+            return image != null ? image.sprite : null;
         }
 
         // The combat reads PlayerStatus in its Start; the scene has none.
@@ -57,15 +81,30 @@ namespace AmanhaEuEstudo.Gameplay
             status.intelligencePercentage = config.intelligence;
         }
 
-        private void ShowBossArt(Scene scene)
+        // Every time the exam is entered. The combat only moves on an action, so nothing runs meanwhile.
+        private IEnumerator Explain()
         {
-            if (!config.bossArt.IsSet) return;
-            var target = SceneSearch.Transform(scene, config.bossObjectName);
-            var image = target != null ? target.GetComponent<Image>() : null;
-            if (image == null) return;
-            var slot = image.GetComponent<ArtSlotImage>();
-            if (slot == null) slot = image.gameObject.AddComponent<ArtSlotImage>();
-            slot.SetSlot(config.bossArt.catalog, config.bossArt.slotId);
+            yield return new WaitUntil(() => !flow.IsBlocked);
+            var texts = config.hud;
+            if (finished || texts.tutorial == null || texts.tutorial.Length == 0) yield break;
+
+            tutorial = ScriptableObject.CreateInstance<TutorialConfig>();
+            tutorial.title = texts.tutorialTitle;
+            tutorial.startLabel = texts.tutorialStart;
+            tutorial.pages = new TutorialPage[texts.tutorial.Length];
+            for (int i = 0; i < texts.tutorial.Length; i++)
+            {
+                var page = texts.tutorial[i];
+                tutorial.pages[i] = new TutorialPage(page.title, string.Format(page.text, study,
+                    Mathf.CeilToInt(combat.bossMaxHealth), Mathf.CeilToInt(combat.maxHealth),
+                    Mathf.CeilToInt(combat.maxFocus)), false);
+            }
+            TutorialView.Show(tutorial, combat.healthText != null ? combat.healthText.font : null);
+        }
+
+        private void OnDestroy()
+        {
+            if (tutorial != null) Destroy(tutorial);
         }
 
         private IEnumerator AbortWhenReady()
@@ -82,6 +121,8 @@ namespace AmanhaEuEstudo.Gameplay
             if (!armed)
             {
                 armed = combat.currentHealth > 0f && combat.bossCurrentHealth > 0f;
+                // The values of the match are known now: explain the fight before the first action.
+                if (armed) StartCoroutine(Explain());
                 return;
             }
             var outcome = BattleWatch.Check(combat.currentHealth, combat.bossCurrentHealth);
@@ -97,6 +138,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (combat.mainActionsPanel != null) combat.mainActionsPanel.SetActive(false);
             if (combat.skillsPanel != null) combat.skillsPanel.SetActive(false);
             combat.UpdateHUD();
+            if (view != null) view.End();
             if (combat.battleLogText != null)
                 combat.battleLogText.text = outcome == BattleOutcome.Victory ? config.victoryLog : config.defeatLog;
             StartCoroutine(Publish(outcome));

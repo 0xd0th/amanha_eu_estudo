@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
@@ -41,6 +42,14 @@ namespace AmanhaEuEstudo.Gameplay
             moreLabel.text = config.moreLabel;
             Refresh();
             flow.ShowPeriodCard();
+            if (flow.ConsumeTutorial()) StartCoroutine(ShowTutorial());
+        }
+
+        // After the "Dia 1" card.
+        private IEnumerator ShowTutorial()
+        {
+            yield return new WaitUntil(() => !flow.IsBlocked);
+            TutorialView.Show(TutorialConfig.LoadOrDefault(), moreLabel.font);
         }
 
         private void OnDestroy()
