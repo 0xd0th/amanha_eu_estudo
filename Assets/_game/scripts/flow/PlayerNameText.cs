@@ -7,6 +7,12 @@ namespace AmanhaEuEstudo.Flow
     {
         public const string Token = "[JOGADOR]";
 
+        // True when something is left after the cleanup: spaces alone are not a name.
+        public static bool IsFilled(string raw)
+        {
+            return Sanitize(raw, string.Empty, 0).Length > 0;
+        }
+
         // Trims, drops control characters and rich text brackets, limits the length (<= 0: no limit).
         // An empty result becomes the fallback.
         public static string Sanitize(string raw, string fallback, int maxLength)

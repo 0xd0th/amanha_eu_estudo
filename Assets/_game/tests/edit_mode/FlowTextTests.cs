@@ -37,6 +37,23 @@ namespace AmanhaEuEstudo.Tests
             Assert.AreEqual(Fallback, PlayerNameText.Sanitize(raw, Fallback, 12));
         }
 
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("   ")]
+        [TestCase("<>")]
+        [TestCase("\u200B")]
+        public void EmptyName_IsNotFilled(string raw)
+        {
+            Assert.IsFalse(PlayerNameText.IsFilled(raw));
+        }
+
+        [TestCase("A")]
+        [TestCase("  Ana  ")]
+        public void TypedName_IsFilled(string raw)
+        {
+            Assert.IsTrue(PlayerNameText.IsFilled(raw));
+        }
+
         [Test]
         public void Sanitize_TrimsRemovesRichTextBracketsAndLimitsLength()
         {

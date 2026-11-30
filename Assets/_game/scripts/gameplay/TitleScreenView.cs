@@ -38,7 +38,10 @@ namespace AmanhaEuEstudo.Gameplay
 
         private GameFlowController flow;
         private NewGameCutsceneController cutscene;
+        private const float LockedLabelAlpha = 0.35f;
+
         private bool starting;
+        private bool refocusName;
         private int nameShownFrame;
 
         public void Bind(GameFlowController newFlow, NewGameCutsceneController newCutscene)
@@ -52,6 +55,7 @@ namespace AmanhaEuEstudo.Gameplay
             backButton.onClick.AddListener(ShowHome);
             startButton.onClick.AddListener(HandleStart);
             nameField.onSubmit.AddListener(_ => HandleStart());
+            nameField.onValueChanged.AddListener(_ => RefreshStart());
             ShowHome();
         }
 
@@ -64,6 +68,11 @@ namespace AmanhaEuEstudo.Gameplay
         private void Update()
         {
             if (flow == null || !namePage.activeSelf || flow.IsDialogOpen) return;
+            if (refocusName)
+            {
+                refocusName = false;
+                nameField.ActivateInputField();
+            }
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) ShowHome();
         }
@@ -106,6 +115,15 @@ namespace AmanhaEuEstudo.Gameplay
             nameField.text = string.Empty;
             nameField.Select();
             nameField.ActivateInputField();
+            RefreshStart();
+        }
+
+        // INICIAR is only available with a name.
+        private void RefreshStart()
+        {
+            bool filled = PlayerNameText.IsFilled(nameField.text);
+            startButton.interactable = filled;
+            startLabel.alpha = filled ? 1f : LockedLabelAlpha;
         }
 
         private void HandleContinue()
@@ -119,6 +137,12 @@ namespace AmanhaEuEstudo.Gameplay
             if (starting || flow.IsBlocked || !namePage.activeSelf) return;
             // The Enter that opened this page must not submit it right away.
             if (Time.frameCount <= nameShownFrame + 1) return;
+            if (!PlayerNameText.IsFilled(nameField.text))
+            {
+                // Enter on an empty field: keep typing.
+                refocusName = true;
+                return;
+            }
             starting = true;
             flow.StartNewGame(nameField.text);
             cutscene.BeginNewGame();
