@@ -76,7 +76,7 @@ namespace AmanhaEuEstudo.Tests
         public void FixedRoute_FollowsTheIdsAndStopsWhenTheyEnd()
         {
             var ids = new[] { "aula", "estudar", "sair" };
-            var result = RouteSimulator.Fixed(balance, catalog, ids, new Performance { correctAnswers = 2 });
+            var result = RouteSimulator.Fixed(balance, catalog, ids, new Performance { correctAnswers = 4 });
             Assert.AreEqual(3, result.state.history.Count);
             CollectionAssert.AreEqual(ids, result.state.history.Select(r => r.alternativeId).ToArray());
             Assert.AreEqual(34 - 3, result.state.Get(Meter.Study));

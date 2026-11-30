@@ -149,7 +149,7 @@ namespace AmanhaEuEstudo.Core.Simulation
                     foreach (var outcome in new[]
                              {
                                  MinigameOutcome.None,
-                                 alternative.minigame == MinigameKind.Lesson ? MinigameOutcome.Lesson(2)
+                                 alternative.minigame == MinigameKind.Lesson ? MinigameOutcome.Lesson(4)
                                      : alternative.minigame == MinigameKind.Gym ? MinigameOutcome.Gym(true)
                                      : MinigameOutcome.None,
                              })
@@ -176,7 +176,7 @@ namespace AmanhaEuEstudo.Core.Simulation
             var text = new StringBuilder();
             text.AppendLine("# simulação do catálogo\n");
             text.AppendLine($"Catálogo: `{catalog.catalogId}`. Sorteio com semente {result.random.seed}, "
-                + "1 acerto por aula e academia concluída.\n");
+                + "2 acertos por aula e academia concluída.\n");
 
             text.AppendLine("## critérios do §12\n\n| | esperado | observado | situação |\n|---|---|---|---|");
             foreach (var c in result.criteria)

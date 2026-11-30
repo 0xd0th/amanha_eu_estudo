@@ -25,6 +25,7 @@ public class QuizManager : MonoBehaviour
     private bool perguntaRespondida = false;
 
     private Button[] botoes;
+    private List<PerguntaQuiz> perguntasDoJogo;
     public event System.Action<int, int> OnQuizCompleted; // (acertos, total), lido pelo fluxo do jogo
 
     [System.Serializable]
@@ -35,6 +36,12 @@ public class QuizManager : MonoBehaviour
 
         [Range(0, 3)]
         public int respostaCorreta;
+    }
+
+    // Chamado pelo fluxo do jogo antes do Start: troca as perguntas fixas pelas do banco.
+    public void UsarPerguntas(List<PerguntaQuiz> novas)
+    {
+        perguntasDoJogo = novas;
     }
 
     private void Start()
@@ -78,8 +85,24 @@ public class QuizManager : MonoBehaviour
                     "DHCP"
                 },
                 respostaCorreta = 3
+            },
+
+            new PerguntaQuiz
+            {
+                enunciado = "Qual destes e um dispositivo de entrada?",
+                alternativas = new string[]
+                {
+                    "Teclado",
+                    "Monitor",
+                    "Impressora",
+                    "Caixa de som"
+                },
+                respostaCorreta = 0
             }
         };
+
+        if (perguntasDoJogo != null && perguntasDoJogo.Count > 0)
+            perguntas = perguntasDoJogo;
 
         botoes = new Button[]
         {

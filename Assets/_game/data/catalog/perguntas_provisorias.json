@@ -21,9 +21,140 @@
       "opcoes": [
         "Raster, Grid, Bitmap",
         "Red, Green, Blue",
-        "Render, Geometry, Buffer"
+        "Render, Geometry, Buffer",
+        "Rotate, Grid, Blend"
       ],
       "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q01_3",
+      "dia": 1,
+      "pergunta": "Qual estrutura de dados segue o princípio LIFO?",
+      "opcoes": [
+        "Pilha (Stack)",
+        "Fila (Queue)",
+        "Lista (List)",
+        "Árvore (Tree)"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q01_4",
+      "dia": 1,
+      "pergunta": "Qual componente executa as instruções de um programa?",
+      "opcoes": [
+        "Memória RAM",
+        "Disco rígido",
+        "Placa de vídeo",
+        "Processador (CPU)"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q01_5",
+      "dia": 1,
+      "pergunta": "Qual protocolo atribui endereços IP automaticamente?",
+      "opcoes": [
+        "DNS",
+        "HTTP",
+        "DHCP",
+        "FTP"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q01_6",
+      "dia": 1,
+      "pergunta": "Qual destes é um dispositivo de entrada?",
+      "opcoes": [
+        "Monitor",
+        "Teclado",
+        "Impressora",
+        "Caixa de som"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q01_7",
+      "dia": 1,
+      "pergunta": "Qual dispositivo é usado para apontar e clicar na tela?",
+      "opcoes": [
+        "Mouse",
+        "Impressora",
+        "Caixa de som",
+        "Projetor"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q01_8",
+      "dia": 1,
+      "pergunta": "Qual destes é um editor de texto?",
+      "opcoes": [
+        "Calculadora",
+        "Gerenciador de Tarefas",
+        "Paint",
+        "Bloco de Notas"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q01_9",
+      "dia": 1,
+      "pergunta": "O que é hardware?",
+      "opcoes": [
+        "Os programas instalados",
+        "Os arquivos salvos",
+        "As peças físicas do computador",
+        "As páginas da internet"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q01_10",
+      "dia": 1,
+      "pergunta": "O que é software?",
+      "opcoes": [
+        "As peças de metal",
+        "Os programas do computador",
+        "A tela do monitor",
+        "O cabo de energia"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q01_11",
+      "dia": 1,
+      "pergunta": "Qual tecla apaga o caractere à esquerda do cursor?",
+      "opcoes": [
+        "Shift",
+        "Backspace",
+        "Caps Lock",
+        "Tab"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q01_12",
+      "dia": 1,
+      "pergunta": "Para que serve a tecla Caps Lock?",
+      "opcoes": [
+        "Fixar as letras maiúsculas",
+        "Apagar um arquivo",
+        "Desligar o computador",
+        "Abrir o navegador"
+      ],
+      "correta": 0,
       "provisorio": true
     },
     {
@@ -53,13 +184,144 @@
       "provisorio": true
     },
     {
+      "id": "q02_3",
+      "dia": 2,
+      "pergunta": "Quantos bits formam um byte?",
+      "opcoes": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q02_4",
+      "dia": 2,
+      "pergunta": "Qual sistema de numeração usa apenas 0 e 1?",
+      "opcoes": [
+        "Binário",
+        "Decimal",
+        "Octal",
+        "Hexadecimal"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q02_5",
+      "dia": 2,
+      "pergunta": "Qual memória perde o conteúdo quando o computador é desligado?",
+      "opcoes": [
+        "SSD",
+        "Disco rígido",
+        "Pen drive",
+        "Memória RAM"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q02_6",
+      "dia": 2,
+      "pergunta": "Qual destes é um sistema operacional?",
+      "opcoes": [
+        "HTML",
+        "Google Chrome",
+        "Linux",
+        "Wi-Fi"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q02_7",
+      "dia": 2,
+      "pergunta": "Aproximadamente, 1 KB corresponde a quantos bytes?",
+      "opcoes": [
+        "Dez",
+        "Oito",
+        "Um milhão",
+        "Mil"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q02_8",
+      "dia": 2,
+      "pergunta": "Quantos valores diferentes um bit pode representar?",
+      "opcoes": [
+        "1",
+        "8",
+        "2",
+        "10"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q02_9",
+      "dia": 2,
+      "pergunta": "Qual destes sistemas é usado principalmente em celulares?",
+      "opcoes": [
+        "MS-DOS",
+        "BIOS",
+        "Android",
+        "Excel"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q02_10",
+      "dia": 2,
+      "pergunta": "O que é um arquivo?",
+      "opcoes": [
+        "Uma peça do processador",
+        "Um conjunto de dados com um nome",
+        "Um tipo de cabo",
+        "Uma tecla do teclado"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q02_11",
+      "dia": 2,
+      "pergunta": "Para que serve uma pasta no computador?",
+      "opcoes": [
+        "Organizar arquivos",
+        "Resfriar peças",
+        "Aumentar a internet",
+        "Desenhar na tela"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q02_12",
+      "dia": 2,
+      "pergunta": "Qual destas empresas criou o Windows?",
+      "opcoes": [
+        "Apple",
+        "Google",
+        "Intel",
+        "Microsoft"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
       "id": "q03_1",
       "dia": 3,
       "pergunta": "Em 2D com coordenadas homogêneas, qual é o tamanho da matriz de transformação?",
       "opcoes": [
         "2x2",
         "4x4",
-        "3x3"
+        "3x3",
+        "3x4"
       ],
       "correta": 2,
       "provisorio": true
@@ -71,9 +333,140 @@
       "opcoes": [
         "Não, a ordem nunca importa",
         "Só quando o ângulo é zero",
-        "Sim, em geral matrizes não comutam"
+        "Sim, em geral matrizes não comutam",
+        "Só quando a escala é negativa"
       ],
       "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q03_3",
+      "dia": 3,
+      "pergunta": "O número binário 101 equivale a qual número decimal?",
+      "opcoes": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q03_4",
+      "dia": 3,
+      "pergunta": "Qual estrutura de dados segue o princípio FIFO?",
+      "opcoes": [
+        "Pilha",
+        "Fila",
+        "Árvore",
+        "Grafo"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q03_5",
+      "dia": 3,
+      "pergunta": "Qual linguagem é usada para estruturar páginas da web?",
+      "opcoes": [
+        "HTML",
+        "SQL",
+        "Assembly",
+        "Pascal"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q03_6",
+      "dia": 3,
+      "pergunta": "Qual destes é um dispositivo de saída?",
+      "opcoes": [
+        "Mouse",
+        "Microfone",
+        "Scanner",
+        "Monitor"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q03_7",
+      "dia": 3,
+      "pergunta": "O número binário 10 equivale a qual número decimal?",
+      "opcoes": [
+        "10",
+        "1",
+        "3",
+        "2"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q03_8",
+      "dia": 3,
+      "pergunta": "Além de 0 a 9, o que o sistema hexadecimal usa?",
+      "opcoes": [
+        "Letras de X a Z",
+        "Apenas o sinal de menos",
+        "Letras de A a F",
+        "Números romanos"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q03_9",
+      "dia": 3,
+      "pergunta": "Qual estrutura guarda vários valores acessados por posição?",
+      "opcoes": [
+        "Variável booleana",
+        "Vetor (array)",
+        "Comentário",
+        "Operador"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q03_10",
+      "dia": 3,
+      "pergunta": "O que é um comentário no código?",
+      "opcoes": [
+        "Um texto ignorado pelo programa",
+        "Um erro de compilação",
+        "Uma variável especial",
+        "Um comando de repetição"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q03_11",
+      "dia": 3,
+      "pergunta": "Qual aparelho digitaliza um documento em papel?",
+      "opcoes": [
+        "Scanner",
+        "Impressora",
+        "Projetor",
+        "Teclado"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q03_12",
+      "dia": 3,
+      "pergunta": "Qual destes funciona como entrada e saída?",
+      "opcoes": [
+        "Caixa de som",
+        "Mouse",
+        "Microfone",
+        "Tela sensível ao toque"
+      ],
+      "correta": 3,
       "provisorio": true
     },
     {
@@ -103,13 +496,144 @@
       "provisorio": true
     },
     {
+      "id": "q04_3",
+      "dia": 4,
+      "pergunta": "O que é um algoritmo?",
+      "opcoes": [
+        "Um tipo de memória",
+        "Uma peça do processador",
+        "Um cabo de rede",
+        "Passos para resolver um problema"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q04_4",
+      "dia": 4,
+      "pergunta": "Para que serve um laço de repetição?",
+      "opcoes": [
+        "Apagar o programa",
+        "Desligar o computador",
+        "Executar um trecho várias vezes",
+        "Criar uma pasta"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q04_5",
+      "dia": 4,
+      "pergunta": "Qual comando é usado para tomar uma decisão no código?",
+      "opcoes": [
+        "print",
+        "if",
+        "import",
+        "return"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q04_6",
+      "dia": 4,
+      "pergunta": "Qual destas é a maior quantidade de dados?",
+      "opcoes": [
+        "1 TB",
+        "1 KB",
+        "1 MB",
+        "1 GB"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q04_7",
+      "dia": 4,
+      "pergunta": "O que é um fluxograma?",
+      "opcoes": [
+        "Um tipo de memória",
+        "Um cabo de rede",
+        "Um desenho dos passos de um processo",
+        "Um programa antivírus"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q04_8",
+      "dia": 4,
+      "pergunta": "O que é um laço infinito?",
+      "opcoes": [
+        "Um arquivo muito grande",
+        "Uma repetição que nunca termina",
+        "Uma rede sem senha",
+        "Um monitor sem bordas"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q04_9",
+      "dia": 4,
+      "pergunta": "Qual palavra indica o caminho quando o if é falso?",
+      "opcoes": [
+        "for",
+        "else",
+        "int",
+        "var"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q04_10",
+      "dia": 4,
+      "pergunta": "Qual operador costuma testar se dois valores são iguais?",
+      "opcoes": [
+        "==",
+        "=",
+        "+=",
+        "!="
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q04_11",
+      "dia": 4,
+      "pergunta": "Quanto é 2 + 3 * 4 na maioria das linguagens?",
+      "opcoes": [
+        "20",
+        "24",
+        "9",
+        "14"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q04_12",
+      "dia": 4,
+      "pergunta": "O que significa ordenar uma lista?",
+      "opcoes": [
+        "Apagar os itens repetidos",
+        "Copiar a lista inteira",
+        "Colocar os itens em uma ordem",
+        "Esconder os itens"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
       "id": "q05_1",
       "dia": 5,
       "pergunta": "Qual técnica reduz o serrilhado?",
       "opcoes": [
         "Back-face culling",
         "Teste de profundidade",
-        "Antialiasing"
+        "Antialiasing",
+        "Recorte de linhas"
       ],
       "correta": 2,
       "provisorio": true
@@ -121,9 +645,140 @@
       "opcoes": [
         "Um vetor normal",
         "O menor elemento de uma imagem matricial",
-        "Uma matriz de projeção"
+        "Uma matriz de projeção",
+        "Um arquivo de textura"
       ],
       "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q05_3",
+      "dia": 5,
+      "pergunta": "O que significa a sigla HTTP?",
+      "opcoes": [
+        "HyperText Transfer Protocol",
+        "High Transfer Text Program",
+        "Hyper Tool Transport Process",
+        "Home Text Transfer Page"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q05_4",
+      "dia": 5,
+      "pergunta": "Qual serviço traduz nomes de sites em endereços IP?",
+      "opcoes": [
+        "FTP",
+        "SMTP",
+        "SSH",
+        "DNS"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q05_5",
+      "dia": 5,
+      "pergunta": "O que é um navegador?",
+      "opcoes": [
+        "Um cabo de internet",
+        "Uma peça do computador",
+        "Um programa para acessar sites",
+        "Um tipo de vírus"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q05_6",
+      "dia": 5,
+      "pergunta": "Qual destas é uma linguagem de programação?",
+      "opcoes": [
+        "HDMI",
+        "Python",
+        "USB",
+        "JPEG"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q05_7",
+      "dia": 5,
+      "pergunta": "O que significa a sigla WWW?",
+      "opcoes": [
+        "World Web Window",
+        "Wide Word Web",
+        "World Wide Web",
+        "Web World Wire"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q05_8",
+      "dia": 5,
+      "pergunta": "O que o S de HTTPS indica?",
+      "opcoes": [
+        "Site simples",
+        "Conexão segura",
+        "Servidor lento",
+        "Sistema salvo"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q05_9",
+      "dia": 5,
+      "pergunta": "O que é uma URL?",
+      "opcoes": [
+        "O endereço de um recurso na web",
+        "Um tipo de processador",
+        "Uma senha de rede",
+        "Um arquivo de vídeo"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q05_10",
+      "dia": 5,
+      "pergunta": "O que é um servidor?",
+      "opcoes": [
+        "Um cabo de energia",
+        "Um tipo de teclado",
+        "Um programa de desenho",
+        "Um computador que oferece serviços"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q05_11",
+      "dia": 5,
+      "pergunta": "Qual destes é um buscador na internet?",
+      "opcoes": [
+        "Photoshop",
+        "Windows",
+        "Bluetooth",
+        "Google"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q05_12",
+      "dia": 5,
+      "pergunta": "Qual símbolo aparece em todo endereço de e-mail?",
+      "opcoes": [
+        "#",
+        "%",
+        "@",
+        "&"
+      ],
+      "correta": 2,
       "provisorio": true
     },
     {
@@ -153,13 +808,144 @@
       "provisorio": true
     },
     {
+      "id": "q06_3",
+      "dia": 6,
+      "pergunta": "Qual destes guarda arquivos mesmo com o computador desligado?",
+      "opcoes": [
+        "Memória cache",
+        "SSD",
+        "Registrador",
+        "Memória RAM"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q06_4",
+      "dia": 6,
+      "pergunta": "Qual atalho costuma copiar um texto selecionado?",
+      "opcoes": [
+        "Ctrl+C",
+        "Ctrl+V",
+        "Ctrl+X",
+        "Ctrl+Z"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q06_5",
+      "dia": 6,
+      "pergunta": "Qual extensão é de um arquivo de imagem?",
+      "opcoes": [
+        ".mp3",
+        ".txt",
+        ".exe",
+        ".png"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q06_6",
+      "dia": 6,
+      "pergunta": "O que faz um compilador?",
+      "opcoes": [
+        "Conecta o PC à internet",
+        "Aumenta a memória RAM",
+        "Traduz o código para a máquina",
+        "Limpa a tela do monitor"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q06_7",
+      "dia": 6,
+      "pergunta": "Qual atalho costuma colar o que foi copiado?",
+      "opcoes": [
+        "Ctrl+C",
+        "Ctrl+V",
+        "Ctrl+S",
+        "Ctrl+P"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q06_8",
+      "dia": 6,
+      "pergunta": "Qual atalho costuma salvar um arquivo?",
+      "opcoes": [
+        "Ctrl+S",
+        "Ctrl+A",
+        "Ctrl+N",
+        "Ctrl+F"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q06_9",
+      "dia": 6,
+      "pergunta": "Qual atalho costuma desfazer a última ação?",
+      "opcoes": [
+        "Ctrl+Z",
+        "Ctrl+S",
+        "Ctrl+O",
+        "Ctrl+P"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q06_10",
+      "dia": 6,
+      "pergunta": "Qual extensão é comum em documentos para leitura e impressão?",
+      "opcoes": [
+        ".mp4",
+        ".exe",
+        ".wav",
+        ".pdf"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q06_11",
+      "dia": 6,
+      "pergunta": "Para onde costumam ir os arquivos apagados no computador?",
+      "opcoes": [
+        "Área de notificação",
+        "Barra de tarefas",
+        "Lixeira",
+        "Memória cache"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q06_12",
+      "dia": 6,
+      "pergunta": "O que significa instalar um programa?",
+      "opcoes": [
+        "Apagar o programa",
+        "Prepará-lo para uso no computador",
+        "Enviar o programa por e-mail",
+        "Imprimir o código"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
       "id": "q07_1",
       "dia": 7,
       "pergunta": "O algoritmo de Cohen-Sutherland é usado para:",
       "opcoes": [
         "Sombreamento de faces",
         "Filtragem de texturas",
-        "Recorte de linhas"
+        "Recorte de linhas",
+        "Projeção em perspectiva"
       ],
       "correta": 2,
       "provisorio": true
@@ -171,9 +957,140 @@
       "opcoes": [
         "É descartada",
         "É espelhada para dentro",
-        "É pintada de preto"
+        "É pintada de preto",
+        "É ampliada na tela"
       ],
       "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q07_3",
+      "dia": 7,
+      "pergunta": "O que é um bug em um programa?",
+      "opcoes": [
+        "Um tipo de variável",
+        "Um comando de repetição",
+        "Um erro no funcionamento",
+        "Uma peça do teclado"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q07_4",
+      "dia": 7,
+      "pergunta": "Como se chama o ato de encontrar e corrigir erros no código?",
+      "opcoes": [
+        "Compactação",
+        "Depuração (debug)",
+        "Formatação",
+        "Criptografia"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q07_5",
+      "dia": 7,
+      "pergunta": "Qual tipo de dado representa verdadeiro ou falso?",
+      "opcoes": [
+        "Booleano",
+        "Inteiro",
+        "Texto (string)",
+        "Decimal"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q07_6",
+      "dia": 7,
+      "pergunta": "Em C, C# e Java, qual é o primeiro índice de um vetor?",
+      "opcoes": [
+        "1",
+        "-1",
+        "10",
+        "0"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q07_7",
+      "dia": 7,
+      "pergunta": "O que é um erro de sintaxe?",
+      "opcoes": [
+        "Falta de energia",
+        "Código fora das regras da linguagem",
+        "Um monitor quebrado",
+        "Internet lenta"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q07_8",
+      "dia": 7,
+      "pergunta": "Qual tipo de dado é usado para números inteiros?",
+      "opcoes": [
+        "int",
+        "bool",
+        "string",
+        "char"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q07_9",
+      "dia": 7,
+      "pergunta": "Qual tipo de dado é mais indicado para guardar um nome?",
+      "opcoes": [
+        "int",
+        "bool",
+        "float",
+        "string"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q07_10",
+      "dia": 7,
+      "pergunta": "Qual tipo de dado guarda números com casas decimais?",
+      "opcoes": [
+        "bool",
+        "char",
+        "float",
+        "int"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q07_11",
+      "dia": 7,
+      "pergunta": "Um vetor de 5 itens começa no índice 0. Qual é o último índice?",
+      "opcoes": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q07_12",
+      "dia": 7,
+      "pergunta": "O que é a linguagem de máquina?",
+      "opcoes": [
+        "Uma língua falada por robôs",
+        "Instruções que o processador executa",
+        "Um tipo de planilha",
+        "Um programa de e-mail"
+      ],
+      "correta": 1,
       "provisorio": true
     },
     {
@@ -183,7 +1100,8 @@
       "opcoes": [
         "Aparecem menores",
         "Aparecem maiores",
-        "Mantêm o mesmo tamanho na tela"
+        "Mantêm o mesmo tamanho na tela",
+        "Mudam de cor"
       ],
       "correta": 0,
       "provisorio": true
@@ -195,9 +1113,140 @@
       "opcoes": [
         "Perspectiva com um ponto de fuga",
         "Ortográfica",
-        "Perspectiva com dois pontos de fuga"
+        "Perspectiva com dois pontos de fuga",
+        "Projeção olho de peixe"
       ],
       "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q08_3",
+      "dia": 8,
+      "pergunta": "Qual é uma boa prática para criar senhas?",
+      "opcoes": [
+        "Usar a data de aniversário",
+        "Repetir a mesma senha em tudo",
+        "Usar 123456",
+        "Usar uma senha longa e única"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q08_4",
+      "dia": 8,
+      "pergunta": "O que é phishing?",
+      "opcoes": [
+        "Uma limpeza do disco",
+        "Uma atualização do sistema",
+        "Um golpe para roubar dados",
+        "Um backup automático"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q08_5",
+      "dia": 8,
+      "pergunta": "Para que serve um backup?",
+      "opcoes": [
+        "Aumentar a velocidade da rede",
+        "Guardar uma cópia dos dados",
+        "Apagar arquivos antigos",
+        "Instalar programas"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q08_6",
+      "dia": 8,
+      "pergunta": "Qual programa ajuda a proteger o computador contra vírus?",
+      "opcoes": [
+        "Antivírus",
+        "Editor de texto",
+        "Calculadora",
+        "Reprodutor de vídeo"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q08_7",
+      "dia": 8,
+      "pergunta": "O que é um vírus de computador?",
+      "opcoes": [
+        "Um programa malicioso",
+        "Uma peça com defeito",
+        "Um cabo quebrado",
+        "Um arquivo de música"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q08_8",
+      "dia": 8,
+      "pergunta": "Para que serve um firewall?",
+      "opcoes": [
+        "Resfriar o computador",
+        "Aumentar o armazenamento",
+        "Editar fotos",
+        "Filtrar o tráfego da rede"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q08_9",
+      "dia": 8,
+      "pergunta": "O que é a verificação em duas etapas?",
+      "opcoes": [
+        "Usar dois monitores",
+        "Salvar o arquivo duas vezes",
+        "Ter duas contas iguais",
+        "Confirmar o acesso de duas formas"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q08_10",
+      "dia": 8,
+      "pergunta": "O que fazer ao receber um link suspeito?",
+      "opcoes": [
+        "Clicar para testar",
+        "Repassar aos amigos",
+        "Não clicar e conferir a origem",
+        "Digitar a senha no site"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q08_11",
+      "dia": 8,
+      "pergunta": "O que significa criptografar um dado?",
+      "opcoes": [
+        "Apagar o dado para sempre",
+        "Codificar para proteger o conteúdo",
+        "Diminuir o brilho",
+        "Copiar para outra pasta"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q08_12",
+      "dia": 8,
+      "pergunta": "Qual destas senhas é a mais forte?",
+      "opcoes": [
+        "T7#pq9!Lm2@x",
+        "123456",
+        "senha",
+        "aaaaaaaa"
+      ],
+      "correta": 0,
       "provisorio": true
     },
     {
@@ -207,7 +1256,8 @@
       "opcoes": [
         "O cosseno do ângulo entre eles",
         "Um vetor perpendicular aos dois",
-        "A área de um triângulo"
+        "A área de um triângulo",
+        "A soma dos comprimentos"
       ],
       "correta": 0,
       "provisorio": true
@@ -219,9 +1269,140 @@
       "opcoes": [
         "A cor do vértice",
         "A normal da face",
-        "A profundidade do pixel"
+        "A profundidade do pixel",
+        "A área da textura"
       ],
       "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q09_3",
+      "dia": 9,
+      "pergunta": "O que é um banco de dados?",
+      "opcoes": [
+        "Informações organizadas",
+        "Um tipo de monitor",
+        "Uma fonte de energia",
+        "Um cabo de vídeo"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q09_4",
+      "dia": 9,
+      "pergunta": "Qual linguagem consulta bancos de dados relacionais?",
+      "opcoes": [
+        "CSS",
+        "HTML",
+        "XML",
+        "SQL"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q09_5",
+      "dia": 9,
+      "pergunta": "Qual comando SQL busca dados em uma tabela?",
+      "opcoes": [
+        "DELETE",
+        "DROP",
+        "SELECT",
+        "INSERT"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q09_6",
+      "dia": 9,
+      "pergunta": "Para que serve a linguagem CSS?",
+      "opcoes": [
+        "Armazenar senhas",
+        "Definir o estilo das páginas",
+        "Compilar programas",
+        "Criar bancos de dados"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q09_7",
+      "dia": 9,
+      "pergunta": "Em um banco relacional, onde os registros são organizados?",
+      "opcoes": [
+        "Em tabelas",
+        "Em faixas de áudio",
+        "Em cabos",
+        "Em pixels"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q09_8",
+      "dia": 9,
+      "pergunta": "Em uma tabela, como se chama cada linha de dados?",
+      "opcoes": [
+        "Coluna",
+        "Esquema",
+        "Consulta",
+        "Registro"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q09_9",
+      "dia": 9,
+      "pergunta": "O que é uma chave primária?",
+      "opcoes": [
+        "A senha do computador",
+        "A primeira tecla do teclado",
+        "Um campo que identifica cada registro",
+        "O nome do banco"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q09_10",
+      "dia": 9,
+      "pergunta": "Qual comando SQL insere novos dados?",
+      "opcoes": [
+        "SELECT",
+        "INSERT",
+        "ORDER",
+        "WHERE"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q09_11",
+      "dia": 9,
+      "pergunta": "Qual comando SQL apaga linhas de uma tabela?",
+      "opcoes": [
+        "SELECT",
+        "DELETE",
+        "INSERT",
+        "UPDATE"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q09_12",
+      "dia": 9,
+      "pergunta": "Qual comando SQL altera dados já existentes?",
+      "opcoes": [
+        "UPDATE",
+        "CREATE",
+        "SELECT",
+        "GROUP"
+      ],
+      "correta": 0,
       "provisorio": true
     },
     {
@@ -231,7 +1412,8 @@
       "opcoes": [
         "Do ângulo entre a normal e a direção da luz",
         "Da posição do observador",
-        "Da resolução da textura"
+        "Da resolução da textura",
+        "Da quantidade de vértices"
       ],
       "correta": 0,
       "provisorio": true
@@ -243,9 +1425,140 @@
       "opcoes": [
         "Ambiente",
         "Difusa",
-        "Especular"
+        "Especular",
+        "Emissiva"
       ],
       "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q10_3",
+      "dia": 10,
+      "pergunta": "O que significa a sigla USB?",
+      "opcoes": [
+        "United System Base",
+        "Universal Serial Bus",
+        "Ultra Speed Board",
+        "User Storage Box"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q10_4",
+      "dia": 10,
+      "pergunta": "O que significa a sigla GPU?",
+      "opcoes": [
+        "Unidade de processamento gráfico",
+        "Unidade geral de energia",
+        "Gerenciador de programas úteis",
+        "Grupo de portas USB"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q10_5",
+      "dia": 10,
+      "pergunta": "Qual peça interliga os componentes do computador?",
+      "opcoes": [
+        "Cooler",
+        "Monitor",
+        "Webcam",
+        "Placa-mãe"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q10_6",
+      "dia": 10,
+      "pergunta": "Para que serve o cooler do processador?",
+      "opcoes": [
+        "Guardar arquivos",
+        "Fornecer internet",
+        "Resfriar o processador",
+        "Aumentar a memória"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q10_7",
+      "dia": 10,
+      "pergunta": "Qual componente fornece energia às peças do computador?",
+      "opcoes": [
+        "Placa de som",
+        "Memória RAM",
+        "Webcam",
+        "Fonte de alimentação"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q10_8",
+      "dia": 10,
+      "pergunta": "Qual destas marcas é conhecida por fabricar processadores?",
+      "opcoes": [
+        "Spotify",
+        "Netflix",
+        "Intel",
+        "Adobe"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q10_9",
+      "dia": 10,
+      "pergunta": "Em geral, o que mais memória RAM permite?",
+      "opcoes": [
+        "Aumentar o tamanho da tela",
+        "Acelerar o sinal da internet",
+        "Manter mais programas abertos",
+        "Mudar o formato do teclado"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q10_10",
+      "dia": 10,
+      "pergunta": "Para que serve a porta HDMI?",
+      "opcoes": [
+        "Receber sinal de telefone",
+        "Transmitir vídeo e áudio",
+        "Resfriar o processador",
+        "Ligar a fonte na tomada"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q10_11",
+      "dia": 10,
+      "pergunta": "Qual tecnologia sem fio liga fones ao celular?",
+      "opcoes": [
+        "Bluetooth",
+        "HDMI",
+        "Ethernet",
+        "VGA"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q10_12",
+      "dia": 10,
+      "pergunta": "Qual destes é um dispositivo de armazenamento?",
+      "opcoes": [
+        "Mouse",
+        "Microfone",
+        "Monitor",
+        "Pen drive"
+      ],
+      "correta": 3,
       "provisorio": true
     },
     {
@@ -255,7 +1568,8 @@
       "opcoes": [
         "Gouraud",
         "Flat",
-        "Phong"
+        "Phong",
+        "Ray tracing"
       ],
       "correta": 1,
       "provisorio": true
@@ -267,9 +1581,140 @@
       "opcoes": [
         "As normais em cada pixel",
         "As posições das luzes",
-        "As cores calculadas nos vértices"
+        "As cores calculadas nos vértices",
+        "As texturas entre objetos"
       ],
       "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q11_3",
+      "dia": 11,
+      "pergunta": "Como se chama a rede de uma área pequena, como uma casa?",
+      "opcoes": [
+        "WAN",
+        "CPU",
+        "LAN",
+        "SSD"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q11_4",
+      "dia": 11,
+      "pergunta": "Qual equipamento distribui a internet sem fio em casa?",
+      "opcoes": [
+        "Scanner",
+        "Roteador",
+        "Placa de som",
+        "Nobreak"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q11_5",
+      "dia": 11,
+      "pergunta": "O que identifica um dispositivo em uma rede?",
+      "opcoes": [
+        "Endereço IP",
+        "Resolução da tela",
+        "Nome de um arquivo",
+        "Modelo do teclado"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q11_6",
+      "dia": 11,
+      "pergunta": "O que é armazenamento em nuvem?",
+      "opcoes": [
+        "Salvar só na memória RAM",
+        "Imprimir os arquivos",
+        "Gravar dados no monitor",
+        "Guardar dados pela internet"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q11_7",
+      "dia": 11,
+      "pergunta": "O que é o Wi-Fi?",
+      "opcoes": [
+        "Um cabo de vídeo",
+        "Uma fonte de energia",
+        "Um tipo de memória",
+        "Uma tecnologia de rede sem fio"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q11_8",
+      "dia": 11,
+      "pergunta": "Qual cabo é muito usado em redes locais?",
+      "opcoes": [
+        "Cabo HDMI",
+        "Cabo de força",
+        "Cabo Ethernet",
+        "Cabo de áudio"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q11_9",
+      "dia": 11,
+      "pergunta": "O que é a internet?",
+      "opcoes": [
+        "Um programa de desenho",
+        "Uma rede mundial de redes",
+        "Um único computador",
+        "Uma peça do monitor"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q11_10",
+      "dia": 11,
+      "pergunta": "O que é fazer um download?",
+      "opcoes": [
+        "Baixar dados para o aparelho",
+        "Enviar dados para a internet",
+        "Desligar o roteador",
+        "Apagar o histórico"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q11_11",
+      "dia": 11,
+      "pergunta": "O que é fazer um upload?",
+      "opcoes": [
+        "Enviar dados do aparelho para a rede",
+        "Baixar um arquivo",
+        "Formatar o disco",
+        "Imprimir um texto"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q11_12",
+      "dia": 11,
+      "pergunta": "Qual unidade costuma medir a velocidade da internet?",
+      "opcoes": [
+        "GHz",
+        "DPI",
+        "Watts",
+        "Mbps"
+      ],
+      "correta": 3,
       "provisorio": true
     },
     {
@@ -279,7 +1724,8 @@
       "opcoes": [
         "Definir a posição da câmera",
         "Mapear a textura na superfície",
-        "Calcular a profundidade"
+        "Calcular a profundidade",
+        "Guardar a cor do fundo"
       ],
       "correta": 1,
       "provisorio": true
@@ -291,9 +1737,140 @@
       "opcoes": [
         "Versões reduzidas da textura para objetos distantes",
         "Várias luzes por pixel",
-        "Um segundo buffer de profundidade"
+        "Um segundo buffer de profundidade",
+        "Câmeras extras para objetos distantes"
       ],
       "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q12_3",
+      "dia": 12,
+      "pergunta": "Em programação, qual é o resultado de 7 % 2?",
+      "opcoes": [
+        "0",
+        "2",
+        "3",
+        "1"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q12_4",
+      "dia": 12,
+      "pergunta": "O que é uma variável?",
+      "opcoes": [
+        "Um tipo de impressora",
+        "Um erro do sistema",
+        "Um espaço que guarda um valor",
+        "Um cabo de dados"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q12_5",
+      "dia": 12,
+      "pergunta": "Qual operador lógico exige as duas condições verdadeiras?",
+      "opcoes": [
+        "OU (OR)",
+        "E (AND)",
+        "NÃO (NOT)",
+        "OU exclusivo (XOR)"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q12_6",
+      "dia": 12,
+      "pergunta": "Para que serve uma função em um programa?",
+      "opcoes": [
+        "Reutilizar um trecho de código",
+        "Aumentar o brilho da tela",
+        "Desligar a rede",
+        "Formatar o disco"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q12_7",
+      "dia": 12,
+      "pergunta": "Se x = 3 e depois x = x + 2, quanto vale x?",
+      "opcoes": [
+        "3",
+        "2",
+        "5",
+        "32"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q12_8",
+      "dia": 12,
+      "pergunta": "Qual operador lógico inverte verdadeiro e falso?",
+      "opcoes": [
+        "E (AND)",
+        "NÃO (NOT)",
+        "OU (OR)",
+        "SOMA"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q12_9",
+      "dia": 12,
+      "pergunta": "Quando a expressão A OU B é falsa?",
+      "opcoes": [
+        "Quando só A é verdadeiro",
+        "Quando A e B são falsos",
+        "Quando só B é verdadeiro",
+        "Quando ambos são verdadeiros"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q12_10",
+      "dia": 12,
+      "pergunta": "Para que serve um parâmetro de função?",
+      "opcoes": [
+        "Passar um valor para a função",
+        "Apagar a função",
+        "Repetir o programa",
+        "Mudar a cor da tela"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q12_11",
+      "dia": 12,
+      "pergunta": "Qual comando devolve o resultado de uma função?",
+      "opcoes": [
+        "break",
+        "if",
+        "class",
+        "return"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q12_12",
+      "dia": 12,
+      "pergunta": "Na orientação a objetos, o que é uma classe?",
+      "opcoes": [
+        "Um tipo de cabo",
+        "Um erro do compilador",
+        "Um molde para criar objetos",
+        "Uma pasta de imagens"
+      ],
+      "correta": 2,
       "provisorio": true
     },
     {
@@ -303,7 +1880,8 @@
       "opcoes": [
         "Fragment shader",
         "Vertex shader",
-        "Compute shader"
+        "Compute shader",
+        "Geometry shader"
       ],
       "correta": 1,
       "provisorio": true
@@ -315,9 +1893,140 @@
       "opcoes": [
         "A conectividade da malha",
         "A cor de cada fragmento",
-        "A ordem das cenas"
+        "A ordem das cenas",
+        "A posição da câmera"
       ],
       "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q13_3",
+      "dia": 13,
+      "pergunta": "O que significa um programa ser de código aberto?",
+      "opcoes": [
+        "O código pode ser visto e alterado",
+        "O programa não tem código",
+        "O computador fica sem senha",
+        "O site fica fora do ar"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q13_4",
+      "dia": 13,
+      "pergunta": "Qual ferramenta controla versões de código?",
+      "opcoes": [
+        "Paint",
+        "Bluetooth",
+        "Calculadora",
+        "Git"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q13_5",
+      "dia": 13,
+      "pergunta": "Qual destes formatos é usado para compactar arquivos?",
+      "opcoes": [
+        "MP4",
+        "TXT",
+        "ZIP",
+        "EXE"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q13_6",
+      "dia": 13,
+      "pergunta": "Qual linguagem roda direto nos navegadores da web?",
+      "opcoes": [
+        "C#",
+        "JavaScript",
+        "Pascal",
+        "Assembly"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q13_7",
+      "dia": 13,
+      "pergunta": "No Git, o que é um commit?",
+      "opcoes": [
+        "Um tipo de vírus",
+        "Uma linguagem de programação",
+        "Um registro das alterações",
+        "Um cabo de rede"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q13_8",
+      "dia": 13,
+      "pergunta": "O que é o GitHub?",
+      "opcoes": [
+        "Um editor de fotos",
+        "Um site que hospeda repositórios Git",
+        "Um antivírus",
+        "Um sistema operacional"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q13_9",
+      "dia": 13,
+      "pergunta": "Para que serve um editor de código?",
+      "opcoes": [
+        "Ajudar a escrever programas",
+        "Aumentar a memória",
+        "Imprimir fotos",
+        "Controlar a energia"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q13_10",
+      "dia": 13,
+      "pergunta": "O que é uma atualização de software?",
+      "opcoes": [
+        "A troca do monitor",
+        "A limpeza do teclado",
+        "A perda dos arquivos",
+        "Uma versão com correções ou novidades"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q13_11",
+      "dia": 13,
+      "pergunta": "O que é um aplicativo (app)?",
+      "opcoes": [
+        "Uma peça do roteador",
+        "Um tipo de bateria",
+        "Um cabo de áudio",
+        "Um programa feito para uma tarefa"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q13_12",
+      "dia": 13,
+      "pergunta": "Qual destes é um programa de planilhas?",
+      "opcoes": [
+        "Photoshop",
+        "Chrome",
+        "Excel",
+        "Discord"
+      ],
+      "correta": 2,
       "provisorio": true
     },
     {
@@ -327,7 +2036,8 @@
       "opcoes": [
         "Dobrar a resolução da tela",
         "Evitar exibir uma imagem desenhada pela metade",
-        "Guardar duas câmeras"
+        "Guardar duas câmeras",
+        "Aumentar o número de cores"
       ],
       "correta": 1,
       "provisorio": true
@@ -343,6 +2053,136 @@
         "Seis"
       ],
       "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q14_3",
+      "dia": 14,
+      "pergunta": "Qual motor de jogos usa a linguagem C#?",
+      "opcoes": [
+        "Photoshop",
+        "Unity",
+        "Excel",
+        "Blender"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q14_4",
+      "dia": 14,
+      "pergunta": "O que é a resolução de uma tela?",
+      "opcoes": [
+        "A quantidade de pixels exibidos",
+        "O volume do som",
+        "A velocidade da internet",
+        "O tamanho do disco"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q14_5",
+      "dia": 14,
+      "pergunta": "Nos jogos, o que a medida FPS indica?",
+      "opcoes": [
+        "Pixels por polegada",
+        "Bits por segundo",
+        "Arquivos por pasta",
+        "Quadros por segundo"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q14_6",
+      "dia": 14,
+      "pergunta": "Qual formato é de um arquivo de áudio?",
+      "opcoes": [
+        "PNG",
+        "PDF",
+        "MP3",
+        "HTML"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q14_7",
+      "dia": 14,
+      "pergunta": "Qual destes é um motor de jogos?",
+      "opcoes": [
+        "Word",
+        "Godot",
+        "Outlook",
+        "WinRAR"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q14_8",
+      "dia": 14,
+      "pergunta": "Em um jogo, o que é um sprite?",
+      "opcoes": [
+        "Uma imagem 2D usada na cena",
+        "Um som de fundo",
+        "Um tipo de memória",
+        "Uma conexão de rede"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q14_9",
+      "dia": 14,
+      "pergunta": "O que significa a sigla 3D?",
+      "opcoes": [
+        "Três dimensões",
+        "Três discos",
+        "Três dispositivos",
+        "Três dados"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q14_10",
+      "dia": 14,
+      "pergunta": "Qual destes programas é usado para modelagem 3D?",
+      "opcoes": [
+        "Excel",
+        "Bloco de Notas",
+        "Outlook",
+        "Blender"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q14_11",
+      "dia": 14,
+      "pergunta": "Qual formato de imagem permite animações simples?",
+      "opcoes": [
+        "TXT",
+        "MP3",
+        "GIF",
+        "DOC"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q14_12",
+      "dia": 14,
+      "pergunta": "O que é inteligência artificial?",
+      "opcoes": [
+        "Um tipo de monitor",
+        "Sistemas que imitam tarefas humanas",
+        "Um cabo especial",
+        "Uma memória portátil"
+      ],
+      "correta": 1,
       "provisorio": true
     }
   ]

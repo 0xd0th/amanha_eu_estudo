@@ -21,7 +21,7 @@ namespace AmanhaEuEstudo.Core.Simulation
     public sealed class Performance
     {
         public bool playsMinigames = true;
-        public int correctAnswers = 1;
+        public int correctAnswers = 2;
         public bool gymCompleted = true;
 
         public static Performance WithoutBonus => new Performance { playsMinigames = false };

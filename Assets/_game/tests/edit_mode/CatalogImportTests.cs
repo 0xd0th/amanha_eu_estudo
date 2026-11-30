@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using AmanhaEuEstudo.Core;
 using NUnit.Framework;
 
@@ -137,9 +138,22 @@ namespace AmanhaEuEstudo.Tests
             Assert.IsFalse(CoreTestData.Choose(rules, "estudar"));
         }
 
+        [Test]
+        public void DayWithoutEnoughQuestions_IsRejected()
+        {
+            var questions = Regex.Replace(Questions, "\"dia\": 2,", "\"dia\": 1,");
+            AssertError(Import(Catalog, questions), "Day 2: expected at least 4 questions");
+        }
+
+        [Test]
+        public void QuestionWithThreeOptions_IsRejected()
+        {
+            var questions = ChangeFirst(Questions, ",\\s*\"Recorte\"", "");
+            AssertError(Import(Catalog, questions), "q01_1: use exactly 4 options");
+        }
+
         [TestCase("(\"correta\": )\\d", "${1}9", "points to no option")]
         [TestCase("\"q01_2\"", "\"q01_1\"", "Repeated question id")]
-        [TestCase("(\"id\": \"q02_1\",\\s*\"dia\": )2", "${1}1", "expected 2 questions")]
         public void WrongQuestions_AreRejected(string pattern, string replacement, string expected)
         {
             AssertError(Import(Catalog, ChangeFirst(Questions, pattern, replacement)), expected);

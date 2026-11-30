@@ -39,6 +39,9 @@ namespace AmanhaEuEstudo.Core
     [Serializable]
     public class QuizQuestion
     {
+        // Every question of the quiz has exactly this many options.
+        public const int OptionCount = 4;
+
         public string id;
         public int day = 1;
         [UnityEngine.TextArea] public string prompt;

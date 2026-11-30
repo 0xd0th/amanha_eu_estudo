@@ -32,8 +32,8 @@ MonoBehaviour:
         physical: 0
         psychological: 0
         social: 0
-        study: 2
-      maxCorrectAnswers: 2
+        study: 1
+      maxCorrectAnswers: 4
       onCompletion:
         physical: 0
         psychological: 0

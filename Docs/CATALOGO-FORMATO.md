@@ -91,4 +91,4 @@ O jogo e o simulador dependem delas. Se o seu catálogo usar outras, avise.
 }
 ```
 
-Duas perguntas por dia, três ou quatro opções diferentes, `correta` contando a partir de 0.
+Pelo menos quatro perguntas por dia (o provisório tem doze), sempre quatro opções diferentes, `correta` contando a partir de 0. Cada aula mostra quatro: primeiro as inéditas do dia, depois qualquer inédita e, só quando não houver inédita, as vistas há mais tempo. O registro do que já apareceu fica em `quiz_history.json`, fora do save.

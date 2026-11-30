@@ -27,7 +27,7 @@ namespace AmanhaEuEstudo.EditorTools
         private Mode mode;
         private int routes = Section12.RandomRoutes;
         private long seed = (long)Section12.Seed;
-        private int correctAnswers = 1;
+        private int correctAnswers = 2;
         private bool gymCompleted = true;
         private string ids = "aula, estudar, dormir";
         private string morningTag = "aula";
@@ -83,7 +83,7 @@ namespace AmanhaEuEstudo.EditorTools
         private void OnGUI()
         {
             mode = (Mode)EditorGUILayout.EnumPopup("Modo", mode);
-            correctAnswers = EditorGUILayout.IntSlider("Acertos por aula", correctAnswers, 0, 2);
+            correctAnswers = EditorGUILayout.IntSlider("Acertos por aula", correctAnswers, 0, 4);
             gymCompleted = EditorGUILayout.Toggle("Academia concluída", gymCompleted);
             switch (mode)
             {

@@ -157,11 +157,12 @@ namespace AmanhaEuEstudo.Tests
         }
 
         [Test]
-        public void Quiz_HasTwoQuestionsPerDayWithThreeOrFourOptions()
+        public void Quiz_HasTwelveDifferentQuestionsPerDayWithFourOptions()
         {
-            Assert.AreEqual(28, Catalog.questions.Length);
-            for (int day = 1; day <= 14; day++) Assert.AreEqual(2, Catalog.QuestionsOf(day).Count);
-            Assert.IsTrue(Catalog.questions.All(q => q.options.Length == 3 || q.options.Length == 4));
+            Assert.AreEqual(168, Catalog.questions.Length);
+            for (int day = 1; day <= 14; day++) Assert.AreEqual(12, Catalog.QuestionsOf(day).Count);
+            Assert.IsTrue(Catalog.questions.All(q => q.options.Length == 4));
+            CollectionAssert.AllItemsAreUnique(Catalog.questions.Select(q => q.prompt).ToArray());
         }
 
         private static IEnumerable<string> ShownBeforeOrAfterChoosing()

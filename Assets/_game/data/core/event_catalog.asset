@@ -2073,7 +2073,108 @@ MonoBehaviour:
       - Raster, Grid, Bitmap
       - Red, Green, Blue
       - Render, Geometry, Buffer
+      - Rotate, Grid, Blend
       correct: 1
+      provisional: 1
+    - id: q01_3
+      day: 1
+      prompt: "Qual estrutura de dados segue o princ\xEDpio LIFO?"
+      options:
+      - Pilha (Stack)
+      - Fila (Queue)
+      - Lista (List)
+      - "\xC1rvore (Tree)"
+      correct: 0
+      provisional: 1
+    - id: q01_4
+      day: 1
+      prompt: "Qual componente executa as instru\xE7\xF5es de um programa?"
+      options:
+      - "Mem\xF3ria RAM"
+      - "Disco r\xEDgido"
+      - "Placa de v\xEDdeo"
+      - Processador (CPU)
+      correct: 3
+      provisional: 1
+    - id: q01_5
+      day: 1
+      prompt: "Qual protocolo atribui endere\xE7os IP automaticamente?"
+      options:
+      - DNS
+      - HTTP
+      - DHCP
+      - FTP
+      correct: 2
+      provisional: 1
+    - id: q01_6
+      day: 1
+      prompt: "Qual destes \xE9 um dispositivo de entrada?"
+      options:
+      - Monitor
+      - Teclado
+      - Impressora
+      - Caixa de som
+      correct: 1
+      provisional: 1
+    - id: q01_7
+      day: 1
+      prompt: "Qual dispositivo \xE9 usado para apontar e clicar na tela?"
+      options:
+      - Mouse
+      - Impressora
+      - Caixa de som
+      - Projetor
+      correct: 0
+      provisional: 1
+    - id: q01_8
+      day: 1
+      prompt: "Qual destes \xE9 um editor de texto?"
+      options:
+      - Calculadora
+      - Gerenciador de Tarefas
+      - Paint
+      - Bloco de Notas
+      correct: 3
+      provisional: 1
+    - id: q01_9
+      day: 1
+      prompt: "O que \xE9 hardware?"
+      options:
+      - Os programas instalados
+      - Os arquivos salvos
+      - "As pe\xE7as f\xEDsicas do computador"
+      - "As p\xE1ginas da internet"
+      correct: 2
+      provisional: 1
+    - id: q01_10
+      day: 1
+      prompt: "O que \xE9 software?"
+      options:
+      - "As pe\xE7as de metal"
+      - Os programas do computador
+      - A tela do monitor
+      - O cabo de energia
+      correct: 1
+      provisional: 1
+    - id: q01_11
+      day: 1
+      prompt: "Qual tecla apaga o caractere \xE0 esquerda do cursor?"
+      options:
+      - Shift
+      - Backspace
+      - Caps Lock
+      - Tab
+      correct: 1
+      provisional: 1
+    - id: q01_12
+      day: 1
+      prompt: Para que serve a tecla Caps Lock?
+      options:
+      - "Fixar as letras mai\xFAsculas"
+      - Apagar um arquivo
+      - Desligar o computador
+      - Abrir o navegador
+      correct: 0
       provisional: 1
     - id: q02_1
       day: 2
@@ -2095,6 +2196,106 @@ MonoBehaviour:
       - "Armazenar a cor dos v\xE9rtices"
       correct: 1
       provisional: 1
+    - id: q02_3
+      day: 2
+      prompt: Quantos bits formam um byte?
+      options:
+      - 4
+      - 8
+      - 16
+      - 32
+      correct: 1
+      provisional: 1
+    - id: q02_4
+      day: 2
+      prompt: "Qual sistema de numera\xE7\xE3o usa apenas 0 e 1?"
+      options:
+      - "Bin\xE1rio"
+      - Decimal
+      - Octal
+      - Hexadecimal
+      correct: 0
+      provisional: 1
+    - id: q02_5
+      day: 2
+      prompt: "Qual mem\xF3ria perde o conte\xFAdo quando o computador \xE9 desligado?"
+      options:
+      - SSD
+      - "Disco r\xEDgido"
+      - Pen drive
+      - "Mem\xF3ria RAM"
+      correct: 3
+      provisional: 1
+    - id: q02_6
+      day: 2
+      prompt: "Qual destes \xE9 um sistema operacional?"
+      options:
+      - HTML
+      - Google Chrome
+      - Linux
+      - Wi-Fi
+      correct: 2
+      provisional: 1
+    - id: q02_7
+      day: 2
+      prompt: Aproximadamente, 1 KB corresponde a quantos bytes?
+      options:
+      - Dez
+      - Oito
+      - "Um milh\xE3o"
+      - Mil
+      correct: 3
+      provisional: 1
+    - id: q02_8
+      day: 2
+      prompt: Quantos valores diferentes um bit pode representar?
+      options:
+      - 1
+      - 8
+      - 2
+      - 10
+      correct: 2
+      provisional: 1
+    - id: q02_9
+      day: 2
+      prompt: "Qual destes sistemas \xE9 usado principalmente em celulares?"
+      options:
+      - MS-DOS
+      - BIOS
+      - Android
+      - Excel
+      correct: 2
+      provisional: 1
+    - id: q02_10
+      day: 2
+      prompt: "O que \xE9 um arquivo?"
+      options:
+      - "Uma pe\xE7a do processador"
+      - Um conjunto de dados com um nome
+      - Um tipo de cabo
+      - Uma tecla do teclado
+      correct: 1
+      provisional: 1
+    - id: q02_11
+      day: 2
+      prompt: Para que serve uma pasta no computador?
+      options:
+      - Organizar arquivos
+      - "Resfriar pe\xE7as"
+      - Aumentar a internet
+      - Desenhar na tela
+      correct: 0
+      provisional: 1
+    - id: q02_12
+      day: 2
+      prompt: Qual destas empresas criou o Windows?
+      options:
+      - Apple
+      - Google
+      - Intel
+      - Microsoft
+      correct: 3
+      provisional: 1
     - id: q03_1
       day: 3
       prompt: "Em 2D com coordenadas homog\xEAneas, qual \xE9 o tamanho da matriz de transforma\xE7\xE3o?"
@@ -2102,6 +2303,7 @@ MonoBehaviour:
       - 2x2
       - 4x4
       - 3x3
+      - 3x4
       correct: 2
       provisional: 1
     - id: q03_2
@@ -2111,7 +2313,108 @@ MonoBehaviour:
       - "N\xE3o, a ordem nunca importa"
       - "S\xF3 quando o \xE2ngulo \xE9 zero"
       - "Sim, em geral matrizes n\xE3o comutam"
+      - "S\xF3 quando a escala \xE9 negativa"
       correct: 2
+      provisional: 1
+    - id: q03_3
+      day: 3
+      prompt: "O n\xFAmero bin\xE1rio 101 equivale a qual n\xFAmero decimal?"
+      options:
+      - 3
+      - 4
+      - 5
+      - 6
+      correct: 2
+      provisional: 1
+    - id: q03_4
+      day: 3
+      prompt: "Qual estrutura de dados segue o princ\xEDpio FIFO?"
+      options:
+      - Pilha
+      - Fila
+      - "\xC1rvore"
+      - Grafo
+      correct: 1
+      provisional: 1
+    - id: q03_5
+      day: 3
+      prompt: "Qual linguagem \xE9 usada para estruturar p\xE1ginas da web?"
+      options:
+      - HTML
+      - SQL
+      - Assembly
+      - Pascal
+      correct: 0
+      provisional: 1
+    - id: q03_6
+      day: 3
+      prompt: "Qual destes \xE9 um dispositivo de sa\xEDda?"
+      options:
+      - Mouse
+      - Microfone
+      - Scanner
+      - Monitor
+      correct: 3
+      provisional: 1
+    - id: q03_7
+      day: 3
+      prompt: "O n\xFAmero bin\xE1rio 10 equivale a qual n\xFAmero decimal?"
+      options:
+      - 10
+      - 1
+      - 3
+      - 2
+      correct: 3
+      provisional: 1
+    - id: q03_8
+      day: 3
+      prompt: "Al\xE9m de 0 a 9, o que o sistema hexadecimal usa?"
+      options:
+      - Letras de X a Z
+      - Apenas o sinal de menos
+      - Letras de A a F
+      - "N\xFAmeros romanos"
+      correct: 2
+      provisional: 1
+    - id: q03_9
+      day: 3
+      prompt: "Qual estrutura guarda v\xE1rios valores acessados por posi\xE7\xE3o?"
+      options:
+      - "Vari\xE1vel booleana"
+      - Vetor (array)
+      - "Coment\xE1rio"
+      - Operador
+      correct: 1
+      provisional: 1
+    - id: q03_10
+      day: 3
+      prompt: "O que \xE9 um coment\xE1rio no c\xF3digo?"
+      options:
+      - Um texto ignorado pelo programa
+      - "Um erro de compila\xE7\xE3o"
+      - "Uma vari\xE1vel especial"
+      - "Um comando de repeti\xE7\xE3o"
+      correct: 0
+      provisional: 1
+    - id: q03_11
+      day: 3
+      prompt: Qual aparelho digitaliza um documento em papel?
+      options:
+      - Scanner
+      - Impressora
+      - Projetor
+      - Teclado
+      correct: 0
+      provisional: 1
+    - id: q03_12
+      day: 3
+      prompt: "Qual destes funciona como entrada e sa\xEDda?"
+      options:
+      - Caixa de som
+      - Mouse
+      - Microfone
+      - "Tela sens\xEDvel ao toque"
+      correct: 3
       provisional: 1
     - id: q04_1
       day: 4
@@ -2133,6 +2436,106 @@ MonoBehaviour:
       - Aliasing
       correct: 3
       provisional: 1
+    - id: q04_3
+      day: 4
+      prompt: "O que \xE9 um algoritmo?"
+      options:
+      - "Um tipo de mem\xF3ria"
+      - "Uma pe\xE7a do processador"
+      - Um cabo de rede
+      - Passos para resolver um problema
+      correct: 3
+      provisional: 1
+    - id: q04_4
+      day: 4
+      prompt: "Para que serve um la\xE7o de repeti\xE7\xE3o?"
+      options:
+      - Apagar o programa
+      - Desligar o computador
+      - "Executar um trecho v\xE1rias vezes"
+      - Criar uma pasta
+      correct: 2
+      provisional: 1
+    - id: q04_5
+      day: 4
+      prompt: "Qual comando \xE9 usado para tomar uma decis\xE3o no c\xF3digo?"
+      options:
+      - print
+      - if
+      - import
+      - return
+      correct: 1
+      provisional: 1
+    - id: q04_6
+      day: 4
+      prompt: "Qual destas \xE9 a maior quantidade de dados?"
+      options:
+      - 1 TB
+      - 1 KB
+      - 1 MB
+      - 1 GB
+      correct: 0
+      provisional: 1
+    - id: q04_7
+      day: 4
+      prompt: "O que \xE9 um fluxograma?"
+      options:
+      - "Um tipo de mem\xF3ria"
+      - Um cabo de rede
+      - Um desenho dos passos de um processo
+      - "Um programa antiv\xEDrus"
+      correct: 2
+      provisional: 1
+    - id: q04_8
+      day: 4
+      prompt: "O que \xE9 um la\xE7o infinito?"
+      options:
+      - Um arquivo muito grande
+      - "Uma repeti\xE7\xE3o que nunca termina"
+      - Uma rede sem senha
+      - Um monitor sem bordas
+      correct: 1
+      provisional: 1
+    - id: q04_9
+      day: 4
+      prompt: "Qual palavra indica o caminho quando o if \xE9 falso?"
+      options:
+      - for
+      - else
+      - int
+      - var
+      correct: 1
+      provisional: 1
+    - id: q04_10
+      day: 4
+      prompt: "Qual operador costuma testar se dois valores s\xE3o iguais?"
+      options:
+      - ==
+      - =
+      - +=
+      - '!='
+      correct: 0
+      provisional: 1
+    - id: q04_11
+      day: 4
+      prompt: "Quanto \xE9 2 + 3 * 4 na maioria das linguagens?"
+      options:
+      - 20
+      - 24
+      - 9
+      - 14
+      correct: 3
+      provisional: 1
+    - id: q04_12
+      day: 4
+      prompt: O que significa ordenar uma lista?
+      options:
+      - Apagar os itens repetidos
+      - Copiar a lista inteira
+      - Colocar os itens em uma ordem
+      - Esconder os itens
+      correct: 2
+      provisional: 1
     - id: q05_1
       day: 5
       prompt: "Qual t\xE9cnica reduz o serrilhado?"
@@ -2140,6 +2543,7 @@ MonoBehaviour:
       - Back-face culling
       - Teste de profundidade
       - Antialiasing
+      - Recorte de linhas
       correct: 2
       provisional: 1
     - id: q05_2
@@ -2149,7 +2553,108 @@ MonoBehaviour:
       - Um vetor normal
       - O menor elemento de uma imagem matricial
       - "Uma matriz de proje\xE7\xE3o"
+      - Um arquivo de textura
       correct: 1
+      provisional: 1
+    - id: q05_3
+      day: 5
+      prompt: O que significa a sigla HTTP?
+      options:
+      - HyperText Transfer Protocol
+      - High Transfer Text Program
+      - Hyper Tool Transport Process
+      - Home Text Transfer Page
+      correct: 0
+      provisional: 1
+    - id: q05_4
+      day: 5
+      prompt: "Qual servi\xE7o traduz nomes de sites em endere\xE7os IP?"
+      options:
+      - FTP
+      - SMTP
+      - SSH
+      - DNS
+      correct: 3
+      provisional: 1
+    - id: q05_5
+      day: 5
+      prompt: "O que \xE9 um navegador?"
+      options:
+      - Um cabo de internet
+      - "Uma pe\xE7a do computador"
+      - Um programa para acessar sites
+      - "Um tipo de v\xEDrus"
+      correct: 2
+      provisional: 1
+    - id: q05_6
+      day: 5
+      prompt: "Qual destas \xE9 uma linguagem de programa\xE7\xE3o?"
+      options:
+      - HDMI
+      - Python
+      - USB
+      - JPEG
+      correct: 1
+      provisional: 1
+    - id: q05_7
+      day: 5
+      prompt: O que significa a sigla WWW?
+      options:
+      - World Web Window
+      - Wide Word Web
+      - World Wide Web
+      - Web World Wire
+      correct: 2
+      provisional: 1
+    - id: q05_8
+      day: 5
+      prompt: O que o S de HTTPS indica?
+      options:
+      - Site simples
+      - "Conex\xE3o segura"
+      - Servidor lento
+      - Sistema salvo
+      correct: 1
+      provisional: 1
+    - id: q05_9
+      day: 5
+      prompt: "O que \xE9 uma URL?"
+      options:
+      - "O endere\xE7o de um recurso na web"
+      - Um tipo de processador
+      - Uma senha de rede
+      - "Um arquivo de v\xEDdeo"
+      correct: 0
+      provisional: 1
+    - id: q05_10
+      day: 5
+      prompt: "O que \xE9 um servidor?"
+      options:
+      - Um cabo de energia
+      - Um tipo de teclado
+      - Um programa de desenho
+      - "Um computador que oferece servi\xE7os"
+      correct: 3
+      provisional: 1
+    - id: q05_11
+      day: 5
+      prompt: "Qual destes \xE9 um buscador na internet?"
+      options:
+      - Photoshop
+      - Windows
+      - Bluetooth
+      - Google
+      correct: 3
+      provisional: 1
+    - id: q05_12
+      day: 5
+      prompt: "Qual s\xEDmbolo aparece em todo endere\xE7o de e-mail?"
+      options:
+      - '#'
+      - '%'
+      - '@'
+      - '&'
+      correct: 2
       provisional: 1
     - id: q06_1
       day: 6
@@ -2171,6 +2676,106 @@ MonoBehaviour:
       - Pixels transparentes
       correct: 0
       provisional: 1
+    - id: q06_3
+      day: 6
+      prompt: Qual destes guarda arquivos mesmo com o computador desligado?
+      options:
+      - "Mem\xF3ria cache"
+      - SSD
+      - Registrador
+      - "Mem\xF3ria RAM"
+      correct: 1
+      provisional: 1
+    - id: q06_4
+      day: 6
+      prompt: Qual atalho costuma copiar um texto selecionado?
+      options:
+      - Ctrl+C
+      - Ctrl+V
+      - Ctrl+X
+      - Ctrl+Z
+      correct: 0
+      provisional: 1
+    - id: q06_5
+      day: 6
+      prompt: "Qual extens\xE3o \xE9 de um arquivo de imagem?"
+      options:
+      - .mp3
+      - .txt
+      - .exe
+      - .png
+      correct: 3
+      provisional: 1
+    - id: q06_6
+      day: 6
+      prompt: O que faz um compilador?
+      options:
+      - "Conecta o PC \xE0 internet"
+      - "Aumenta a mem\xF3ria RAM"
+      - "Traduz o c\xF3digo para a m\xE1quina"
+      - Limpa a tela do monitor
+      correct: 2
+      provisional: 1
+    - id: q06_7
+      day: 6
+      prompt: Qual atalho costuma colar o que foi copiado?
+      options:
+      - Ctrl+C
+      - Ctrl+V
+      - Ctrl+S
+      - Ctrl+P
+      correct: 1
+      provisional: 1
+    - id: q06_8
+      day: 6
+      prompt: Qual atalho costuma salvar um arquivo?
+      options:
+      - Ctrl+S
+      - Ctrl+A
+      - Ctrl+N
+      - Ctrl+F
+      correct: 0
+      provisional: 1
+    - id: q06_9
+      day: 6
+      prompt: "Qual atalho costuma desfazer a \xFAltima a\xE7\xE3o?"
+      options:
+      - Ctrl+Z
+      - Ctrl+S
+      - Ctrl+O
+      - Ctrl+P
+      correct: 0
+      provisional: 1
+    - id: q06_10
+      day: 6
+      prompt: "Qual extens\xE3o \xE9 comum em documentos para leitura e impress\xE3o?"
+      options:
+      - .mp4
+      - .exe
+      - .wav
+      - .pdf
+      correct: 3
+      provisional: 1
+    - id: q06_11
+      day: 6
+      prompt: Para onde costumam ir os arquivos apagados no computador?
+      options:
+      - "\xC1rea de notifica\xE7\xE3o"
+      - Barra de tarefas
+      - Lixeira
+      - "Mem\xF3ria cache"
+      correct: 2
+      provisional: 1
+    - id: q06_12
+      day: 6
+      prompt: O que significa instalar um programa?
+      options:
+      - Apagar o programa
+      - "Prepar\xE1-lo para uso no computador"
+      - Enviar o programa por e-mail
+      - "Imprimir o c\xF3digo"
+      correct: 1
+      provisional: 1
     - id: q07_1
       day: 7
       prompt: "O algoritmo de Cohen-Sutherland \xE9 usado para:"
@@ -2178,6 +2783,7 @@ MonoBehaviour:
       - Sombreamento de faces
       - Filtragem de texturas
       - Recorte de linhas
+      - "Proje\xE7\xE3o em perspectiva"
       correct: 2
       provisional: 1
     - id: q07_2
@@ -2187,7 +2793,108 @@ MonoBehaviour:
       - "\xC9 descartada"
       - "\xC9 espelhada para dentro"
       - "\xC9 pintada de preto"
+      - "\xC9 ampliada na tela"
       correct: 0
+      provisional: 1
+    - id: q07_3
+      day: 7
+      prompt: "O que \xE9 um bug em um programa?"
+      options:
+      - "Um tipo de vari\xE1vel"
+      - "Um comando de repeti\xE7\xE3o"
+      - Um erro no funcionamento
+      - "Uma pe\xE7a do teclado"
+      correct: 2
+      provisional: 1
+    - id: q07_4
+      day: 7
+      prompt: "Como se chama o ato de encontrar e corrigir erros no c\xF3digo?"
+      options:
+      - "Compacta\xE7\xE3o"
+      - "Depura\xE7\xE3o (debug)"
+      - "Formata\xE7\xE3o"
+      - Criptografia
+      correct: 1
+      provisional: 1
+    - id: q07_5
+      day: 7
+      prompt: Qual tipo de dado representa verdadeiro ou falso?
+      options:
+      - Booleano
+      - Inteiro
+      - Texto (string)
+      - Decimal
+      correct: 0
+      provisional: 1
+    - id: q07_6
+      day: 7
+      prompt: "Em C, C# e Java, qual \xE9 o primeiro \xEDndice de um vetor?"
+      options:
+      - 1
+      - -1
+      - 10
+      - 0
+      correct: 3
+      provisional: 1
+    - id: q07_7
+      day: 7
+      prompt: "O que \xE9 um erro de sintaxe?"
+      options:
+      - Falta de energia
+      - "C\xF3digo fora das regras da linguagem"
+      - Um monitor quebrado
+      - Internet lenta
+      correct: 1
+      provisional: 1
+    - id: q07_8
+      day: 7
+      prompt: "Qual tipo de dado \xE9 usado para n\xFAmeros inteiros?"
+      options:
+      - int
+      - bool
+      - string
+      - char
+      correct: 0
+      provisional: 1
+    - id: q07_9
+      day: 7
+      prompt: "Qual tipo de dado \xE9 mais indicado para guardar um nome?"
+      options:
+      - int
+      - bool
+      - float
+      - string
+      correct: 3
+      provisional: 1
+    - id: q07_10
+      day: 7
+      prompt: "Qual tipo de dado guarda n\xFAmeros com casas decimais?"
+      options:
+      - bool
+      - char
+      - float
+      - int
+      correct: 2
+      provisional: 1
+    - id: q07_11
+      day: 7
+      prompt: "Um vetor de 5 itens come\xE7a no \xEDndice 0. Qual \xE9 o \xFAltimo \xEDndice?"
+      options:
+      - 5
+      - 6
+      - 4
+      - 3
+      correct: 2
+      provisional: 1
+    - id: q07_12
+      day: 7
+      prompt: "O que \xE9 a linguagem de m\xE1quina?"
+      options:
+      - "Uma l\xEDngua falada por rob\xF4s"
+      - "Instru\xE7\xF5es que o processador executa"
+      - Um tipo de planilha
+      - Um programa de e-mail
+      correct: 1
       provisional: 1
     - id: q08_1
       day: 8
@@ -2196,6 +2903,7 @@ MonoBehaviour:
       - Aparecem menores
       - Aparecem maiores
       - "Mant\xEAm o mesmo tamanho na tela"
+      - Mudam de cor
       correct: 0
       provisional: 1
     - id: q08_2
@@ -2205,7 +2913,108 @@ MonoBehaviour:
       - Perspectiva com um ponto de fuga
       - "Ortogr\xE1fica"
       - Perspectiva com dois pontos de fuga
+      - "Proje\xE7\xE3o olho de peixe"
       correct: 1
+      provisional: 1
+    - id: q08_3
+      day: 8
+      prompt: "Qual \xE9 uma boa pr\xE1tica para criar senhas?"
+      options:
+      - "Usar a data de anivers\xE1rio"
+      - Repetir a mesma senha em tudo
+      - Usar 123456
+      - "Usar uma senha longa e \xFAnica"
+      correct: 3
+      provisional: 1
+    - id: q08_4
+      day: 8
+      prompt: "O que \xE9 phishing?"
+      options:
+      - Uma limpeza do disco
+      - "Uma atualiza\xE7\xE3o do sistema"
+      - Um golpe para roubar dados
+      - "Um backup autom\xE1tico"
+      correct: 2
+      provisional: 1
+    - id: q08_5
+      day: 8
+      prompt: Para que serve um backup?
+      options:
+      - Aumentar a velocidade da rede
+      - "Guardar uma c\xF3pia dos dados"
+      - Apagar arquivos antigos
+      - Instalar programas
+      correct: 1
+      provisional: 1
+    - id: q08_6
+      day: 8
+      prompt: "Qual programa ajuda a proteger o computador contra v\xEDrus?"
+      options:
+      - "Antiv\xEDrus"
+      - Editor de texto
+      - Calculadora
+      - "Reprodutor de v\xEDdeo"
+      correct: 0
+      provisional: 1
+    - id: q08_7
+      day: 8
+      prompt: "O que \xE9 um v\xEDrus de computador?"
+      options:
+      - Um programa malicioso
+      - "Uma pe\xE7a com defeito"
+      - Um cabo quebrado
+      - "Um arquivo de m\xFAsica"
+      correct: 0
+      provisional: 1
+    - id: q08_8
+      day: 8
+      prompt: Para que serve um firewall?
+      options:
+      - Resfriar o computador
+      - Aumentar o armazenamento
+      - Editar fotos
+      - "Filtrar o tr\xE1fego da rede"
+      correct: 3
+      provisional: 1
+    - id: q08_9
+      day: 8
+      prompt: "O que \xE9 a verifica\xE7\xE3o em duas etapas?"
+      options:
+      - Usar dois monitores
+      - Salvar o arquivo duas vezes
+      - Ter duas contas iguais
+      - Confirmar o acesso de duas formas
+      correct: 3
+      provisional: 1
+    - id: q08_10
+      day: 8
+      prompt: O que fazer ao receber um link suspeito?
+      options:
+      - Clicar para testar
+      - Repassar aos amigos
+      - "N\xE3o clicar e conferir a origem"
+      - Digitar a senha no site
+      correct: 2
+      provisional: 1
+    - id: q08_11
+      day: 8
+      prompt: O que significa criptografar um dado?
+      options:
+      - Apagar o dado para sempre
+      - "Codificar para proteger o conte\xFAdo"
+      - Diminuir o brilho
+      - Copiar para outra pasta
+      correct: 1
+      provisional: 1
+    - id: q08_12
+      day: 8
+      prompt: "Qual destas senhas \xE9 a mais forte?"
+      options:
+      - T7#pq9!Lm2@x
+      - 123456
+      - senha
+      - aaaaaaaa
+      correct: 0
       provisional: 1
     - id: q09_1
       day: 9
@@ -2214,6 +3023,7 @@ MonoBehaviour:
       - "O cosseno do \xE2ngulo entre eles"
       - Um vetor perpendicular aos dois
       - "A \xE1rea de um tri\xE2ngulo"
+      - A soma dos comprimentos
       correct: 0
       provisional: 1
     - id: q09_2
@@ -2223,7 +3033,108 @@ MonoBehaviour:
       - "A cor do v\xE9rtice"
       - A normal da face
       - A profundidade do pixel
+      - "A \xE1rea da textura"
       correct: 1
+      provisional: 1
+    - id: q09_3
+      day: 9
+      prompt: "O que \xE9 um banco de dados?"
+      options:
+      - "Informa\xE7\xF5es organizadas"
+      - Um tipo de monitor
+      - Uma fonte de energia
+      - "Um cabo de v\xEDdeo"
+      correct: 0
+      provisional: 1
+    - id: q09_4
+      day: 9
+      prompt: Qual linguagem consulta bancos de dados relacionais?
+      options:
+      - CSS
+      - HTML
+      - XML
+      - SQL
+      correct: 3
+      provisional: 1
+    - id: q09_5
+      day: 9
+      prompt: Qual comando SQL busca dados em uma tabela?
+      options:
+      - DELETE
+      - DROP
+      - SELECT
+      - INSERT
+      correct: 2
+      provisional: 1
+    - id: q09_6
+      day: 9
+      prompt: Para que serve a linguagem CSS?
+      options:
+      - Armazenar senhas
+      - "Definir o estilo das p\xE1ginas"
+      - Compilar programas
+      - Criar bancos de dados
+      correct: 1
+      provisional: 1
+    - id: q09_7
+      day: 9
+      prompt: "Em um banco relacional, onde os registros s\xE3o organizados?"
+      options:
+      - Em tabelas
+      - "Em faixas de \xE1udio"
+      - Em cabos
+      - Em pixels
+      correct: 0
+      provisional: 1
+    - id: q09_8
+      day: 9
+      prompt: Em uma tabela, como se chama cada linha de dados?
+      options:
+      - Coluna
+      - Esquema
+      - Consulta
+      - Registro
+      correct: 3
+      provisional: 1
+    - id: q09_9
+      day: 9
+      prompt: "O que \xE9 uma chave prim\xE1ria?"
+      options:
+      - A senha do computador
+      - A primeira tecla do teclado
+      - Um campo que identifica cada registro
+      - O nome do banco
+      correct: 2
+      provisional: 1
+    - id: q09_10
+      day: 9
+      prompt: Qual comando SQL insere novos dados?
+      options:
+      - SELECT
+      - INSERT
+      - ORDER
+      - WHERE
+      correct: 1
+      provisional: 1
+    - id: q09_11
+      day: 9
+      prompt: Qual comando SQL apaga linhas de uma tabela?
+      options:
+      - SELECT
+      - DELETE
+      - INSERT
+      - UPDATE
+      correct: 1
+      provisional: 1
+    - id: q09_12
+      day: 9
+      prompt: "Qual comando SQL altera dados j\xE1 existentes?"
+      options:
+      - UPDATE
+      - CREATE
+      - SELECT
+      - GROUP
+      correct: 0
       provisional: 1
     - id: q10_1
       day: 10
@@ -2232,6 +3143,7 @@ MonoBehaviour:
       - "Do \xE2ngulo entre a normal e a dire\xE7\xE3o da luz"
       - "Da posi\xE7\xE3o do observador"
       - "Da resolu\xE7\xE3o da textura"
+      - "Da quantidade de v\xE9rtices"
       correct: 0
       provisional: 1
     - id: q10_2
@@ -2241,7 +3153,108 @@ MonoBehaviour:
       - Ambiente
       - Difusa
       - Especular
+      - Emissiva
       correct: 2
+      provisional: 1
+    - id: q10_3
+      day: 10
+      prompt: O que significa a sigla USB?
+      options:
+      - United System Base
+      - Universal Serial Bus
+      - Ultra Speed Board
+      - User Storage Box
+      correct: 1
+      provisional: 1
+    - id: q10_4
+      day: 10
+      prompt: O que significa a sigla GPU?
+      options:
+      - "Unidade de processamento gr\xE1fico"
+      - Unidade geral de energia
+      - "Gerenciador de programas \xFAteis"
+      - Grupo de portas USB
+      correct: 0
+      provisional: 1
+    - id: q10_5
+      day: 10
+      prompt: "Qual pe\xE7a interliga os componentes do computador?"
+      options:
+      - Cooler
+      - Monitor
+      - Webcam
+      - "Placa-m\xE3e"
+      correct: 3
+      provisional: 1
+    - id: q10_6
+      day: 10
+      prompt: Para que serve o cooler do processador?
+      options:
+      - Guardar arquivos
+      - Fornecer internet
+      - Resfriar o processador
+      - "Aumentar a mem\xF3ria"
+      correct: 2
+      provisional: 1
+    - id: q10_7
+      day: 10
+      prompt: "Qual componente fornece energia \xE0s pe\xE7as do computador?"
+      options:
+      - Placa de som
+      - "Mem\xF3ria RAM"
+      - Webcam
+      - "Fonte de alimenta\xE7\xE3o"
+      correct: 3
+      provisional: 1
+    - id: q10_8
+      day: 10
+      prompt: "Qual destas marcas \xE9 conhecida por fabricar processadores?"
+      options:
+      - Spotify
+      - Netflix
+      - Intel
+      - Adobe
+      correct: 2
+      provisional: 1
+    - id: q10_9
+      day: 10
+      prompt: "Em geral, o que mais mem\xF3ria RAM permite?"
+      options:
+      - Aumentar o tamanho da tela
+      - Acelerar o sinal da internet
+      - Manter mais programas abertos
+      - Mudar o formato do teclado
+      correct: 2
+      provisional: 1
+    - id: q10_10
+      day: 10
+      prompt: Para que serve a porta HDMI?
+      options:
+      - Receber sinal de telefone
+      - "Transmitir v\xEDdeo e \xE1udio"
+      - Resfriar o processador
+      - Ligar a fonte na tomada
+      correct: 1
+      provisional: 1
+    - id: q10_11
+      day: 10
+      prompt: Qual tecnologia sem fio liga fones ao celular?
+      options:
+      - Bluetooth
+      - HDMI
+      - Ethernet
+      - VGA
+      correct: 0
+      provisional: 1
+    - id: q10_12
+      day: 10
+      prompt: "Qual destes \xE9 um dispositivo de armazenamento?"
+      options:
+      - Mouse
+      - Microfone
+      - Monitor
+      - Pen drive
+      correct: 3
       provisional: 1
     - id: q11_1
       day: 11
@@ -2250,6 +3263,7 @@ MonoBehaviour:
       - Gouraud
       - Flat
       - Phong
+      - Ray tracing
       correct: 1
       provisional: 1
     - id: q11_2
@@ -2259,7 +3273,108 @@ MonoBehaviour:
       - As normais em cada pixel
       - "As posi\xE7\xF5es das luzes"
       - "As cores calculadas nos v\xE9rtices"
+      - As texturas entre objetos
       correct: 2
+      provisional: 1
+    - id: q11_3
+      day: 11
+      prompt: "Como se chama a rede de uma \xE1rea pequena, como uma casa?"
+      options:
+      - WAN
+      - CPU
+      - LAN
+      - SSD
+      correct: 2
+      provisional: 1
+    - id: q11_4
+      day: 11
+      prompt: Qual equipamento distribui a internet sem fio em casa?
+      options:
+      - Scanner
+      - Roteador
+      - Placa de som
+      - Nobreak
+      correct: 1
+      provisional: 1
+    - id: q11_5
+      day: 11
+      prompt: O que identifica um dispositivo em uma rede?
+      options:
+      - "Endere\xE7o IP"
+      - "Resolu\xE7\xE3o da tela"
+      - Nome de um arquivo
+      - Modelo do teclado
+      correct: 0
+      provisional: 1
+    - id: q11_6
+      day: 11
+      prompt: "O que \xE9 armazenamento em nuvem?"
+      options:
+      - "Salvar s\xF3 na mem\xF3ria RAM"
+      - Imprimir os arquivos
+      - Gravar dados no monitor
+      - Guardar dados pela internet
+      correct: 3
+      provisional: 1
+    - id: q11_7
+      day: 11
+      prompt: "O que \xE9 o Wi-Fi?"
+      options:
+      - "Um cabo de v\xEDdeo"
+      - Uma fonte de energia
+      - "Um tipo de mem\xF3ria"
+      - Uma tecnologia de rede sem fio
+      correct: 3
+      provisional: 1
+    - id: q11_8
+      day: 11
+      prompt: "Qual cabo \xE9 muito usado em redes locais?"
+      options:
+      - Cabo HDMI
+      - "Cabo de for\xE7a"
+      - Cabo Ethernet
+      - "Cabo de \xE1udio"
+      correct: 2
+      provisional: 1
+    - id: q11_9
+      day: 11
+      prompt: "O que \xE9 a internet?"
+      options:
+      - Um programa de desenho
+      - Uma rede mundial de redes
+      - "Um \xFAnico computador"
+      - "Uma pe\xE7a do monitor"
+      correct: 1
+      provisional: 1
+    - id: q11_10
+      day: 11
+      prompt: "O que \xE9 fazer um download?"
+      options:
+      - Baixar dados para o aparelho
+      - Enviar dados para a internet
+      - Desligar o roteador
+      - "Apagar o hist\xF3rico"
+      correct: 0
+      provisional: 1
+    - id: q11_11
+      day: 11
+      prompt: "O que \xE9 fazer um upload?"
+      options:
+      - Enviar dados do aparelho para a rede
+      - Baixar um arquivo
+      - Formatar o disco
+      - Imprimir um texto
+      correct: 0
+      provisional: 1
+    - id: q11_12
+      day: 11
+      prompt: Qual unidade costuma medir a velocidade da internet?
+      options:
+      - GHz
+      - DPI
+      - Watts
+      - Mbps
+      correct: 3
       provisional: 1
     - id: q12_1
       day: 12
@@ -2268,6 +3383,7 @@ MonoBehaviour:
       - "Definir a posi\xE7\xE3o da c\xE2mera"
       - "Mapear a textura na superf\xEDcie"
       - Calcular a profundidade
+      - Guardar a cor do fundo
       correct: 1
       provisional: 1
     - id: q12_2
@@ -2277,7 +3393,108 @@ MonoBehaviour:
       - "Vers\xF5es reduzidas da textura para objetos distantes"
       - "V\xE1rias luzes por pixel"
       - Um segundo buffer de profundidade
+      - "C\xE2meras extras para objetos distantes"
       correct: 0
+      provisional: 1
+    - id: q12_3
+      day: 12
+      prompt: "Em programa\xE7\xE3o, qual \xE9 o resultado de 7 % 2?"
+      options:
+      - 0
+      - 2
+      - 3
+      - 1
+      correct: 3
+      provisional: 1
+    - id: q12_4
+      day: 12
+      prompt: "O que \xE9 uma vari\xE1vel?"
+      options:
+      - Um tipo de impressora
+      - Um erro do sistema
+      - "Um espa\xE7o que guarda um valor"
+      - Um cabo de dados
+      correct: 2
+      provisional: 1
+    - id: q12_5
+      day: 12
+      prompt: "Qual operador l\xF3gico exige as duas condi\xE7\xF5es verdadeiras?"
+      options:
+      - OU (OR)
+      - E (AND)
+      - "N\xC3O (NOT)"
+      - OU exclusivo (XOR)
+      correct: 1
+      provisional: 1
+    - id: q12_6
+      day: 12
+      prompt: "Para que serve uma fun\xE7\xE3o em um programa?"
+      options:
+      - "Reutilizar um trecho de c\xF3digo"
+      - Aumentar o brilho da tela
+      - Desligar a rede
+      - Formatar o disco
+      correct: 0
+      provisional: 1
+    - id: q12_7
+      day: 12
+      prompt: Se x = 3 e depois x = x + 2, quanto vale x?
+      options:
+      - 3
+      - 2
+      - 5
+      - 32
+      correct: 2
+      provisional: 1
+    - id: q12_8
+      day: 12
+      prompt: "Qual operador l\xF3gico inverte verdadeiro e falso?"
+      options:
+      - E (AND)
+      - "N\xC3O (NOT)"
+      - OU (OR)
+      - SOMA
+      correct: 1
+      provisional: 1
+    - id: q12_9
+      day: 12
+      prompt: "Quando a express\xE3o A OU B \xE9 falsa?"
+      options:
+      - "Quando s\xF3 A \xE9 verdadeiro"
+      - "Quando A e B s\xE3o falsos"
+      - "Quando s\xF3 B \xE9 verdadeiro"
+      - "Quando ambos s\xE3o verdadeiros"
+      correct: 1
+      provisional: 1
+    - id: q12_10
+      day: 12
+      prompt: "Para que serve um par\xE2metro de fun\xE7\xE3o?"
+      options:
+      - "Passar um valor para a fun\xE7\xE3o"
+      - "Apagar a fun\xE7\xE3o"
+      - Repetir o programa
+      - Mudar a cor da tela
+      correct: 0
+      provisional: 1
+    - id: q12_11
+      day: 12
+      prompt: "Qual comando devolve o resultado de uma fun\xE7\xE3o?"
+      options:
+      - break
+      - if
+      - class
+      - return
+      correct: 3
+      provisional: 1
+    - id: q12_12
+      day: 12
+      prompt: "Na orienta\xE7\xE3o a objetos, o que \xE9 uma classe?"
+      options:
+      - Um tipo de cabo
+      - Um erro do compilador
+      - Um molde para criar objetos
+      - Uma pasta de imagens
+      correct: 2
       provisional: 1
     - id: q13_1
       day: 13
@@ -2286,6 +3503,7 @@ MonoBehaviour:
       - Fragment shader
       - Vertex shader
       - Compute shader
+      - Geometry shader
       correct: 1
       provisional: 1
     - id: q13_2
@@ -2295,7 +3513,108 @@ MonoBehaviour:
       - A conectividade da malha
       - A cor de cada fragmento
       - A ordem das cenas
+      - "A posi\xE7\xE3o da c\xE2mera"
       correct: 1
+      provisional: 1
+    - id: q13_3
+      day: 13
+      prompt: "O que significa um programa ser de c\xF3digo aberto?"
+      options:
+      - "O c\xF3digo pode ser visto e alterado"
+      - "O programa n\xE3o tem c\xF3digo"
+      - O computador fica sem senha
+      - O site fica fora do ar
+      correct: 0
+      provisional: 1
+    - id: q13_4
+      day: 13
+      prompt: "Qual ferramenta controla vers\xF5es de c\xF3digo?"
+      options:
+      - Paint
+      - Bluetooth
+      - Calculadora
+      - Git
+      correct: 3
+      provisional: 1
+    - id: q13_5
+      day: 13
+      prompt: "Qual destes formatos \xE9 usado para compactar arquivos?"
+      options:
+      - MP4
+      - TXT
+      - ZIP
+      - EXE
+      correct: 2
+      provisional: 1
+    - id: q13_6
+      day: 13
+      prompt: Qual linguagem roda direto nos navegadores da web?
+      options:
+      - C#
+      - JavaScript
+      - Pascal
+      - Assembly
+      correct: 1
+      provisional: 1
+    - id: q13_7
+      day: 13
+      prompt: "No Git, o que \xE9 um commit?"
+      options:
+      - "Um tipo de v\xEDrus"
+      - "Uma linguagem de programa\xE7\xE3o"
+      - "Um registro das altera\xE7\xF5es"
+      - Um cabo de rede
+      correct: 2
+      provisional: 1
+    - id: q13_8
+      day: 13
+      prompt: "O que \xE9 o GitHub?"
+      options:
+      - Um editor de fotos
+      - "Um site que hospeda reposit\xF3rios Git"
+      - "Um antiv\xEDrus"
+      - Um sistema operacional
+      correct: 1
+      provisional: 1
+    - id: q13_9
+      day: 13
+      prompt: "Para que serve um editor de c\xF3digo?"
+      options:
+      - Ajudar a escrever programas
+      - "Aumentar a mem\xF3ria"
+      - Imprimir fotos
+      - Controlar a energia
+      correct: 0
+      provisional: 1
+    - id: q13_10
+      day: 13
+      prompt: "O que \xE9 uma atualiza\xE7\xE3o de software?"
+      options:
+      - A troca do monitor
+      - A limpeza do teclado
+      - A perda dos arquivos
+      - "Uma vers\xE3o com corre\xE7\xF5es ou novidades"
+      correct: 3
+      provisional: 1
+    - id: q13_11
+      day: 13
+      prompt: "O que \xE9 um aplicativo (app)?"
+      options:
+      - "Uma pe\xE7a do roteador"
+      - Um tipo de bateria
+      - "Um cabo de \xE1udio"
+      - Um programa feito para uma tarefa
+      correct: 3
+      provisional: 1
+    - id: q13_12
+      day: 13
+      prompt: "Qual destes \xE9 um programa de planilhas?"
+      options:
+      - Photoshop
+      - Chrome
+      - Excel
+      - Discord
+      correct: 2
       provisional: 1
     - id: q14_1
       day: 14
@@ -2304,6 +3623,7 @@ MonoBehaviour:
       - "Dobrar a resolu\xE7\xE3o da tela"
       - Evitar exibir uma imagem desenhada pela metade
       - "Guardar duas c\xE2meras"
+      - "Aumentar o n\xFAmero de cores"
       correct: 1
       provisional: 1
     - id: q14_2
@@ -2315,4 +3635,104 @@ MonoBehaviour:
       - Quatro
       - Seis
       correct: 2
+      provisional: 1
+    - id: q14_3
+      day: 14
+      prompt: Qual motor de jogos usa a linguagem C#?
+      options:
+      - Photoshop
+      - Unity
+      - Excel
+      - Blender
+      correct: 1
+      provisional: 1
+    - id: q14_4
+      day: 14
+      prompt: "O que \xE9 a resolu\xE7\xE3o de uma tela?"
+      options:
+      - A quantidade de pixels exibidos
+      - O volume do som
+      - A velocidade da internet
+      - O tamanho do disco
+      correct: 0
+      provisional: 1
+    - id: q14_5
+      day: 14
+      prompt: Nos jogos, o que a medida FPS indica?
+      options:
+      - Pixels por polegada
+      - Bits por segundo
+      - Arquivos por pasta
+      - Quadros por segundo
+      correct: 3
+      provisional: 1
+    - id: q14_6
+      day: 14
+      prompt: "Qual formato \xE9 de um arquivo de \xE1udio?"
+      options:
+      - PNG
+      - PDF
+      - MP3
+      - HTML
+      correct: 2
+      provisional: 1
+    - id: q14_7
+      day: 14
+      prompt: "Qual destes \xE9 um motor de jogos?"
+      options:
+      - Word
+      - Godot
+      - Outlook
+      - WinRAR
+      correct: 1
+      provisional: 1
+    - id: q14_8
+      day: 14
+      prompt: "Em um jogo, o que \xE9 um sprite?"
+      options:
+      - Uma imagem 2D usada na cena
+      - Um som de fundo
+      - "Um tipo de mem\xF3ria"
+      - "Uma conex\xE3o de rede"
+      correct: 0
+      provisional: 1
+    - id: q14_9
+      day: 14
+      prompt: O que significa a sigla 3D?
+      options:
+      - "Tr\xEAs dimens\xF5es"
+      - "Tr\xEAs discos"
+      - "Tr\xEAs dispositivos"
+      - "Tr\xEAs dados"
+      correct: 0
+      provisional: 1
+    - id: q14_10
+      day: 14
+      prompt: "Qual destes programas \xE9 usado para modelagem 3D?"
+      options:
+      - Excel
+      - Bloco de Notas
+      - Outlook
+      - Blender
+      correct: 3
+      provisional: 1
+    - id: q14_11
+      day: 14
+      prompt: "Qual formato de imagem permite anima\xE7\xF5es simples?"
+      options:
+      - TXT
+      - MP3
+      - GIF
+      - DOC
+      correct: 2
+      provisional: 1
+    - id: q14_12
+      day: 14
+      prompt: "O que \xE9 intelig\xEAncia artificial?"
+      options:
+      - Um tipo de monitor
+      - Sistemas que imitam tarefas humanas
+      - Um cabo especial
+      - "Uma mem\xF3ria port\xE1til"
+      correct: 1
       provisional: 1

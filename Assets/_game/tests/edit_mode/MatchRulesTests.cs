@@ -54,7 +54,7 @@ namespace AmanhaEuEstudo.Tests
             SetUpDayOneOfTheDocument();
             var rules = Start();
 
-            Assert.IsTrue(CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(1)));
+            Assert.IsTrue(CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(2)));
             AssertValues(rules, 47, 53, 48, 35);
             Assert.IsTrue(CoreTestData.Choose(rules, "estudar"));
             AssertValues(rules, 45, 58, 45, 43);
@@ -248,11 +248,11 @@ namespace AmanhaEuEstudo.Tests
         // ------------------------------------------------------------ (e) bonuses
 
         [TestCase(0, 30)]
-        [TestCase(1, 32)]
-        [TestCase(2, 34)]
-        [TestCase(3, 34)]
+        [TestCase(2, 32)]
+        [TestCase(4, 34)]
+        [TestCase(5, 34)]
         [TestCase(-1, 30)]
-        public void Lesson_AddsTwoStudyPerCorrectAnswer(int correct, int study)
+        public void Lesson_AddsOneStudyPerCorrectAnswer(int correct, int study)
         {
             var rules = Start();
             CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(correct));
@@ -294,7 +294,7 @@ namespace AmanhaEuEstudo.Tests
         {
             SetUpDayOneOfTheDocument();
             var rules = Start();
-            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(1));
+            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(2));
             CoreTestData.Choose(rules, "estudar");
             CoreTestData.Choose(rules, "dormir");
 
@@ -304,7 +304,7 @@ namespace AmanhaEuEstudo.Tests
             Assert.AreEqual(DayStage.Morning, morning.stage);
             Assert.AreEqual(CoreTestData.Id(1, DayStage.Morning), morning.eventId);
             Assert.AreEqual("aula", morning.alternativeId);
-            Assert.AreEqual(1, morning.outcome.correctAnswers);
+            Assert.AreEqual(2, morning.outcome.correctAnswers);
             Assert.AreEqual(2, morning.parts.Length);
             Assert.AreEqual(EffectSource.Event, morning.parts[0].source);
             Assert.AreEqual(new EffectVector(-3, 3, -2, 3), morning.parts[0].effect);
@@ -320,7 +320,7 @@ namespace AmanhaEuEstudo.Tests
         {
             SetUpDayOneOfTheDocument();
             var rules = Start();
-            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(1));
+            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(2));
             CoreTestData.Choose(rules, "estudar");
             CoreTestData.Choose(rules, "sair");
             CoreTestData.Choose(rules, "faltar");

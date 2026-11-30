@@ -19,8 +19,6 @@ namespace AmanhaEuEstudo.Core
         public const int Format = 1;
         public const string PlayerToken = "[JOGADOR]";
         private const string PlayerSpeaker = "JOGADOR";
-        private const int MinOptions = 3;
-        private const int MaxOptions = 4;
         private static readonly Regex Token = new Regex(@"\{([^{}]*)\}");
 
         private static readonly Dictionary<string, DayStage> Stages = new Dictionary<string, DayStage>
@@ -250,7 +248,8 @@ namespace AmanhaEuEstudo.Core
                     errors.Add($"Day {day}: the conversation needs lines and at least one response.");
 
                 int count = data.QuestionsOf(day).Count;
-                if (count != perLesson) errors.Add($"Day {day}: expected {perLesson} questions, found {count}.");
+                if (count < perLesson)
+                    errors.Add($"Day {day}: expected at least {perLesson} questions, found {count}.");
             }
 
             var ids = new HashSet<string>();
@@ -259,8 +258,8 @@ namespace AmanhaEuEstudo.Core
                 if (!ids.Add(question.id)) errors.Add($"Repeated question id '{question.id}'.");
                 if (question.day < 1 || question.day > balance.totalDays)
                     errors.Add($"{question.id}: day out of range.");
-                if (question.options.Length < MinOptions || question.options.Length > MaxOptions)
-                    errors.Add($"{question.id}: use {MinOptions} or {MaxOptions} options.");
+                if (question.options.Length != QuizQuestion.OptionCount)
+                    errors.Add($"{question.id}: use exactly {QuizQuestion.OptionCount} options.");
                 if (question.correct < 0 || question.correct >= question.options.Length)
                     errors.Add($"{question.id}: 'correta' points to no option.");
                 if (question.options.Distinct().Count() != question.options.Length)

@@ -40,8 +40,8 @@ namespace AmanhaEuEstudo.Tests
         public void Summary_CountsTheHistory()
         {
             var (rules, catalog, balance) = Match();
-            // Day 1: lesson with three hits (two count), study, night out (combo).
-            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(3));
+            // Day 1: lesson with five hits (four count), study, night out (combo).
+            CoreTestData.Choose(rules, "aula", MinigameOutcome.Lesson(5));
             CoreTestData.Choose(rules, "estudar");
             CoreTestData.Choose(rules, "sair");
             // Day 2: skip, completed workout, sleep.
@@ -58,8 +58,8 @@ namespace AmanhaEuEstudo.Tests
 
             Assert.AreEqual(2, summary.lessons);
             Assert.AreEqual(1, summary.skippedLessons);
-            Assert.AreEqual(3, summary.rightAnswers);
-            Assert.AreEqual(4, summary.possibleAnswers);
+            Assert.AreEqual(5, summary.rightAnswers);
+            Assert.AreEqual(8, summary.possibleAnswers);
             Assert.AreEqual(1, summary.studySessions);
             Assert.AreEqual(2, summary.workouts);
             Assert.AreEqual(1, summary.completedWorkouts);

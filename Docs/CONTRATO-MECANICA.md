@@ -36,7 +36,7 @@ Manhã → tarde → (evento extra nos dias 3, 6, 9 e 12, sem consumir turno) �
 
 | regra | efeito |
 |---|---|
-| aula | +2 E por resposta correta, 2 perguntas |
+| aula | +1 E por resposta correta, 4 perguntas de 4 alternativas, máximo +4 (G03: pedido de José; a mecânica v0.1 previa 2 perguntas de +2) |
 | academia concluída | −2 P além do efeito do evento |
 | minigame não realizado | nada |
 | combo experimental: tag `estudo` à tarde + tag `sair` à noite, no mesmo dia | +3 P e −3 E na decisão da noite |
@@ -64,6 +64,7 @@ Guarda a foto do início do estágio, e o arquivo só muda quando o jogador conf
 
 - O catálogo (`data/core/event_catalog.asset`, importado de JSON: ver `CATALOGO-FORMATO.md`) é a única fonte de verdade de eventos, valores, textos, conversas e perguntas. `ChoiceData` e `ChoiceDefinition` estão fora do fluxo.
 - O catálogo atual é **provisório**: valores calibrados para os critérios (a)–(e) do §12 (ver `SIMULACAO.md`), não aprovados como balanceamento.
+- Perguntas do quiz: banco provisório de 168 (doze por dia), quatro por aula. Não repete enquanto houver inédita: primeiro as do dia, depois qualquer uma; esgotado o banco, voltam as vistas há mais tempo. O registro (`quiz_history.json`) fica fora do save e sobrevive a burnout, prova e NOVO JOGO (G03: pedido de José).
 - Conversa do dia 1: só os textos dos quadros 32-34, com uma resposta (G03). Quadros 35 (Flávio) e 61 (Thais) não usados (G03).
 - Estados sem saída existem (cerca de 1,8% dos estados alcançáveis) e todos têm um medidor a no máximo 7 pontos de um extremo (G03: aceito como consequência de escolhas anteriores).
 
@@ -71,8 +72,9 @@ Guarda a foto do início do estágio, e o arquivo só muda quando o jogador conf
 
 1. Nomes definitivos de F e P e o significado dos extremos. O quadro 09 do storyboard usa "saúde física / psicológica / social"; chamar F de "saúde" exige explicar por que 100 é ruim.
 2. HUD: coração = F, cérebro = P, pessoas = S; E no lugar da pilha de livros.
-3. **Academia concluída = terminou sem cair no vermelho.** Está certo?
+3. **Academia concluída = atingir a meta da máquina em 30 s** (puxador: 8 repetições sem bater no topo; esteira: 15 s na faixa; halteres: 8 acertos antes de 3 erros). Substitui a regra anterior do vermelho (G03: pedido de José). Está certo?
 4. Catálogo real (46 eventos, 105 alternativas, textos e perguntas) no formato de `CATALOGO-FORMATO.md`. Revisar também `QUIZ-REVISAO.md`.
 5. Quais noites contam como "sair" e se estudo em grupo conta como "estudar".
 6. Fórmula do boss.
 7. No catálogo provisório a derrota mais comum em escolhas aleatórias é por F baixo: é a intenção?
+8. O quiz passou a ter 4 perguntas valendo +1 (antes 2 valendo +2), com o mesmo máximo de +4. Confirmar e atualizar a mecânica.

@@ -19,6 +19,29 @@ namespace AmanhaEuEstudo.EditorTools
         private const string QuizDocument = "Docs/QUIZ-REVISAO.md";
         private const string MermaidDocument = "Docs/GRAFO-ROTEIRO.md";
 
+        // Four questions per lesson, +1 study per right answer: writes the rule of the code into the
+        // balance asset and imports the questions.
+        [MenuItem("Tools/Amanhã eu estudo/Quiz de 4 perguntas (atualizar e importar)", priority = 142)]
+        public static void ApplyQuizPattern()
+        {
+            if (!UiBuild.CanRun()) return;
+            var balance = UiBuild.Load<BalanceConfig>(BalancePath);
+            if (balance == null) return;
+            var standard = new BalanceRules().minigameBonuses.First(rule => rule.kind == MinigameKind.Lesson);
+            var bonuses = balance.rules.minigameBonuses;
+            for (int i = 0; i < bonuses.Length; i++)
+            {
+                if (bonuses[i].kind != MinigameKind.Lesson) continue;
+                bonuses[i].perCorrectAnswer = standard.perCorrectAnswer;
+                bonuses[i].maxCorrectAnswers = standard.maxCorrectAnswers;
+            }
+            EditorUtility.SetDirty(balance);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Quiz] {standard.maxCorrectAnswers} perguntas por aula, "
+                + $"+{standard.perCorrectAnswer.study} de estudo por acerto.", balance);
+            Import();
+        }
+
         [MenuItem("Tools/Amanhã eu estudo/Importar catálogo", priority = 143)]
         public static void Import()
         {

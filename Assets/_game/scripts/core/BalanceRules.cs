@@ -32,7 +32,7 @@ namespace AmanhaEuEstudo.Core
             new MinigameBonusRule
             {
                 id = "lesson_quiz", kind = MinigameKind.Lesson,
-                perCorrectAnswer = new EffectVector(0, 0, 0, 2), maxCorrectAnswers = 2,
+                perCorrectAnswer = new EffectVector(0, 0, 0, 1), maxCorrectAnswers = 4,
             },
             new MinigameBonusRule
             {

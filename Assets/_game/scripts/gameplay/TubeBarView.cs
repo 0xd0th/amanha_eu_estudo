@@ -21,9 +21,14 @@ namespace AmanhaEuEstudo.Gameplay
         [SerializeField] private Color belowTargetColor;
         [SerializeField] private Color aboveTargetColor;
 
+        private static readonly Color32 ZoneColor = new Color32(0x2E, 0xCC, 0x40, 0xC0);
+        private const float MarkerHeight = 12f;
+
         private Slider source;
         private float red;
         private float target;
+        private bool zoneMode;
+        private Vector2 zone;
 
         public void Apply(TubeStyle style, Slider newSource, float redThreshold, float targetThreshold)
         {
@@ -43,7 +48,31 @@ namespace AmanhaEuEstudo.Gameplay
             Place(inner, style.inner.min, style.inner.max);
             Place(redZone, Vector2.zero, new Vector2(1f, red));
             Place(targetLine, new Vector2(0f, target), new Vector2(1f, target));
+            PlaceSegments();
+            Render();
+        }
 
+        // Gym exercises: a green zone instead of the red one, and the line follows the level.
+        public void ShowZone(float min, float max)
+        {
+            if (!zoneMode)
+            {
+                zoneMode = true;
+                red = 0f;
+                PlaceSegments();
+                var zoneImage = redZone.GetComponent<Image>();
+                if (zoneImage != null) zoneImage.color = ZoneColor;
+                foreach (var dash in targetLine.GetComponentsInChildren<Image>(true)) dash.color = Color.white;
+                targetLine.sizeDelta = new Vector2(0f, MarkerHeight);
+                targetLine.SetAsLastSibling();
+            }
+            zone = new Vector2(min, max);
+            Place(redZone, new Vector2(0f, min), new Vector2(1f, max));
+            Render();
+        }
+
+        private void PlaceSegments()
+        {
             float step = (1f - red) / segments.Length;
             for (int i = 0; i < segments.Length; i++)
             {
@@ -51,7 +80,6 @@ namespace AmanhaEuEstudo.Gameplay
                 Place(segments[i].rectTransform, new Vector2(0.2f, bottom + step * (1f - segmentFill)),
                     new Vector2(0.8f, bottom + step));
             }
-            Render();
         }
 
         private void Update()
@@ -63,7 +91,9 @@ namespace AmanhaEuEstudo.Gameplay
         {
             if (source == null) return;
             float level = source.value;
-            var color = level >= target ? aboveTargetColor : belowTargetColor;
+            bool good = zoneMode ? level >= zone.x && level <= zone.y : level >= target;
+            var color = good ? aboveTargetColor : belowTargetColor;
+            if (zoneMode) Place(targetLine, new Vector2(0f, level), new Vector2(1f, level));
             float step = (1f - red) / segments.Length;
             for (int i = 0; i < segments.Length; i++)
             {
