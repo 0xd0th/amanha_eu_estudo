@@ -33,6 +33,7 @@ namespace AmanhaEuEstudo.Gameplay
                 wired = true;
                 continueButton.onClick.AddListener(HandleContinue);
             }
+            SoundEffects.Play(report.Score >= .5f ? "result" : "failure");
             onContinue = continued;
             scoreText.text = string.Format(catalog.scoreFormat, ScoreMath.Percent(report.Score));
             continueLabel.text = catalog.continueLabel;

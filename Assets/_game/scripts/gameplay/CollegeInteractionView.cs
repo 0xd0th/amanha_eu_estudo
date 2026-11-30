@@ -83,6 +83,7 @@ namespace AmanhaEuEstudo.Gameplay
         }
         private void SetLine(string name,string text,bool characterSpeech)
         {
+            if (characterSpeech) SoundEffects.Play("dialogue");
             this.characterSpeech=characterSpeech;
             speechBubble.gameObject.SetActive(characterSpeech);
             speaker.gameObject.SetActive(characterSpeech);

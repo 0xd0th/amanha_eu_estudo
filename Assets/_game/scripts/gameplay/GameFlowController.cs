@@ -375,6 +375,7 @@ namespace AmanhaEuEstudo.Gameplay
         // Defeat: the match is over and the save file stays as it was.
         private void HandleImbalance(Meter meter, MeterSide side)
         {
+            SoundEffects.Play("failure");
             if (!session.IsActive) return;
             session.End();
             ShowEnd(texts.burnoutTitle, texts.burnoutBody, ReturnToMenu);

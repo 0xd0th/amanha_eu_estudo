@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f5a327ea1ca48378a2f34fbd1fb7e7d, type: 3}
+  m_Name: sound_effects
+  m_EditorClassIdentifier: Assembly-CSharp::AmanhaEuEstudo.Gameplay.SoundEffectsConfig
+  masterVolume: 0.6
+  muted: 0
+  sounds:
+  - id: click
+    clip: {fileID: 8300000, guid: e61b04d874a14bcda58d896ca9a256cd, type: 3}
+    volume: 0.35
+    cooldown: 0.04
+  - id: correct
+    clip: {fileID: 8300000, guid: c0252292c66448e090bfe827e8827040, type: 3}
+    volume: 0.45
+    cooldown: 0.1
+  - id: wrong
+    clip: {fileID: 8300000, guid: 3b63275f907d4ed09465a398b8b0d667, type: 3}
+    volume: 0.35
+    cooldown: 0.1
+  - id: timeout
+    clip: {fileID: 8300000, guid: 3b244705a5004635bd437c0bbe7eb183, type: 3}
+    volume: 0.3
+    cooldown: 0.5
+  - id: dialogue
+    clip: {fileID: 8300000, guid: 99001b1218704e12b38c80d0bf596968, type: 3}
+    volume: 0.18
+    cooldown: 0.1
+  - id: exercise
+    clip: {fileID: 8300000, guid: e61b04d874a14bcda58d896ca9a256cd, type: 3}
+    volume: 0.16
+    cooldown: 0.08
+  - id: success
+    clip: {fileID: 8300000, guid: a29c06e22fb04aa19ac1458e05bdf0b0, type: 3}
+    volume: 0.4
+    cooldown: 0.5
+  - id: result
+    clip: {fileID: 8300000, guid: 4649d34ff94e46d19f0883ce30249522, type: 3}
+    volume: 0.3
+    cooldown: 1
+  - id: failure
+    clip: {fileID: 8300000, guid: 3b244705a5004635bd437c0bbe7eb183, type: 3}
+    volume: 0.3
+    cooldown: 0.8

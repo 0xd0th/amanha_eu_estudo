@@ -36,6 +36,7 @@ namespace AmanhaEuEstudo.Gameplay
         public void Step(float deltaTime,bool pressed)
         {
             if(!playing)return;
+            if (pressed) SoundEffects.Play("exercise");
             rules.Tick(deltaTime,pressed);
             Render();if(rules.IsOver)FinalizarMinigame();
         }
@@ -48,6 +49,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             if(!playing||published)return;playing=false;published=true;rules.Finish();
             float score=rules.Failed?0:rules.Level;
+            SoundEffects.Play(CompletedWorkout ? "success" : "failure");
             if(scoreText!=null){scoreText.gameObject.SetActive(true);scoreText.text=$"Fim! Nota: {score*100:F0}%";}
             OnMinigameCompleted?.Invoke(new MinigameResult{NormalizedScore=score,Recompensa=Mathf.RoundToInt(score*10)});
         }

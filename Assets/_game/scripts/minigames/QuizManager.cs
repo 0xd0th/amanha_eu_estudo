@@ -116,6 +116,7 @@ public class QuizManager : MonoBehaviour
             tempoRestante = 0;
             perguntaRespondida = true;
 
+            AmanhaEuEstudo.Gameplay.SoundEffects.Play("timeout");
             Debug.Log("Tempo esgotado!");
 
             ProximaPergunta();
@@ -167,10 +168,12 @@ public class QuizManager : MonoBehaviour
         if (alternativa == atual.respostaCorreta)
         {
             pontuacao++;
+            AmanhaEuEstudo.Gameplay.SoundEffects.Play("correct");
             Debug.Log("Resposta correta!");
         }
         else
         {
+            AmanhaEuEstudo.Gameplay.SoundEffects.Play("wrong");
             Debug.Log("Resposta incorreta!");
         }
 
