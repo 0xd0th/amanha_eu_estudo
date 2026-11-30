@@ -30,8 +30,9 @@ public class PauseManager : MonoBehaviour
     public Color corTextoDaltonico = Color.yellow; // Amarelo de alto contraste
 
     [Header("Elementos de UI para Alterar Paleta")]
-    public Image[] imagensUI;          // Fundo do menu e painéis
-    public TextMeshProUGUI[] textosUI; // Texto do Dia/Status, Botões, etc.
+    public Image[] imagensUI;                 // Fundo do menu e painéis
+    public TextMeshProUGUI[] textosUI;        // Apenas os textos dentro dos botões (Continuar, Opções, Sair)
+    public TextMeshProUGUI textoDiaEStatus;   // Texto separado que fica direto sobre o fundo azul
 
     public static bool isPaused = false;
     public static bool modoDaltonicoAtivo = false;
@@ -138,12 +139,19 @@ public class PauseManager : MonoBehaviour
             }
         }
 
+        // Aplica a cor configurada no Inspector para os textos dos botões
         if (textosUI != null)
         {
             foreach (TextMeshProUGUI txt in textosUI)
             {
                 if (txt != null) txt.color = corTexto;
             }
+        }
+
+        // Mantém o TextoDiaEStatus branco no modo normal e usa a cor de alto contraste no modo daltônico
+        if (textoDiaEStatus != null)
+        {
+            textoDiaEStatus.color = modoDaltonicoAtivo ? corTextoDaltonico : Color.white;
         }
     }
 
