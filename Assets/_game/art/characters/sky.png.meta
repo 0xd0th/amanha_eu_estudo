@@ -3,8 +3,8 @@ guid: 230505501087b4170ba761bbee17ab72
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5199089633647748472
-    second: menina_1_0
+      213: 3836954968553550457
+    second: sky_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: menina_1_0
+      name: sky_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 2
         y: 0
-        width: 348
-        height: 565
+        width: 342
+        height: 562
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8756df0d970e62840800000000000000
-      internalID: 5199089633647748472
+      spriteID: 972fdcff63a9f3530800000000000000
+      internalID: 3836954968553550457
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      menina_1_0: 5199089633647748472
+      sky_0: 3836954968553550457
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
