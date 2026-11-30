@@ -28,7 +28,7 @@ Dois arquivos JSON em UTF-8. Para usar o catálogo de autor, coloque-os em `Docs
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-3, 3, -2, 3],
           "minigame": "aula",
           "tags": ["aula"],
@@ -91,4 +91,10 @@ O jogo e o simulador dependem delas. Se o seu catálogo usar outras, avise.
 }
 ```
 
-Duas perguntas por dia, três ou quatro opções diferentes, `correta` contando a partir de 0.
+O banco deve ter pelo menos seis perguntas. Cada uma contém três ou quatro opções diferentes, com `correta` contando a partir de 0.
+
+## Dificuldade e sorteio do quiz
+
+Cada pergunta aceita `"dificuldade": "facil"`, `"medio"` ou `"dificil"`. O campo é opcional para arquivos anteriores; sem ele, a pergunta é considerada média. Valores desconhecidos são rejeitados na importação.
+
+`dia` permanece como metadado editorial. O sorteio usa o banco completo: não fica limitado às perguntas associadas ao dia atual. O banco deve ter pelo menos a quantidade configurada em `balance_config > rules > quiz > questionsPerRound` (seis por padrão). O índice `correta` continua se referindo à ordem original de `opcoes`; o jogo ajusta esse índice ao embaralhar as respostas.

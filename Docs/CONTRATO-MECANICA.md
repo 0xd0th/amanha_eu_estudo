@@ -36,7 +36,7 @@ Manhã → tarde → (evento extra nos dias 3, 6, 9 e 12, sem consumir turno) �
 
 | regra | efeito |
 |---|---|
-| aula | +2 E por resposta correta, 2 perguntas |
+| aula | 6 perguntas sorteadas; bônus proporcional aos acertos, até +4 E por rodada |
 | academia concluída | −2 P além do efeito do evento |
 | minigame não realizado | nada |
 | combo experimental: tag `estudo` à tarde + tag `sair` à noite, no mesmo dia | +3 P e −3 E na decisão da noite |
@@ -50,7 +50,7 @@ Combos usam só tags, listadas no catálogo. `estudo`: apenas a alternativa Estu
 
 ## retirados do fluxo
 
-Débito de Estudo, Exausto, estados críticos, desgaste diário, doomscrolling e o minigame de Procrastinação. O código antigo fica em pastas `legacy`.
+Exausto, estados críticos, desgaste diário, doomscrolling e o minigame de Procrastinação. O código antigo fica em pastas `legacy`. O débito de estudo foi reintroduzido no quiz adaptativo: matar aula acumula débito e estudar o reduz; o débito aumenta a dificuldade e reduz o tempo das perguntas (ver `QUIZ-ADAPTATIVO.md`).
 
 ## estudo e boss
 

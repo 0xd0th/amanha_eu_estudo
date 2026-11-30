@@ -2,7 +2,7 @@
 
 ## Fluxo
 
-`02_home` → contexto da manhã → ir para faculdade → `03_college_interaction` → chegada com `cenario_facul_1` → conversa com `cenario_facul_2` → respostas abaixo do balão → fechamento comum → escolher a atividade da manhã → aula/atividade → consequência → `02_home` no próximo turno.
+`02_home` → contexto da manhã → ir ao campus → `03_college_interaction` → chegada com `cenario_facul_1` → conversa com `cenario_facul_2` → respostas abaixo do balão → fechamento comum → escolher a atividade da manhã → aula/atividade → consequência → `02_home` no próximo turno.
 
 No primeiro dia, a aula continua obrigatória. Nos demais, as alternativas do catálogo, incluindo matar aula, são oferecidas depois da conversa no campus. Chegar e conversar não consomem turnos nem mudam barras. O efeito da atividade é aplicado pelo núcleo, uma única vez; em caso de minigame, aguarda seu resultado.
 
@@ -18,7 +18,7 @@ O retrato é encontrado pelo nome do personagem (`RONALDO`, `FLÁVIO`, `SKY`). `
 
 Ronaldo usa `ronaldo_1` e `ronaldo_2`. Flávio usa `flavio`. SKY usa o antigo `menina_1`, renomeado para `sky.png` com o mesmo `.meta` e GUID. Os demais assets disponíveis são `nakara`, `cara_academia` e `npc_academia`; não foram atribuídos a personagens diferentes automaticamente.
 
-`flavio`, `sky`, `nakara`, `cara_academia` e `npc_academia` têm fundo branco opaco no arquivo original. Para apresentação recortada como Ronaldo, substitua-os futuramente por PNGs com transparência. Nenhum arquivo de imagem foi editado nesta implementação.
+Sky usa o sub-sprite `sky_0` da imagem atual, com a referência do retrato corrigida para seu identificador importado. O PNG e o recorte manual foram preservados.
 
 ## Progresso
 
@@ -26,7 +26,7 @@ As conversas concluídas continuam registradas por dia em `PresentationProgress`
 
 ## Testar
 
-Abra `02_home`, dê Play, avance o contexto e escolha IR PARA FACULDADE. Para testar os ramos, use dias cuja conversa tenha respostas: o primeiro dia do roteiro atual tem apenas falas. Os sprites e o prefab do telefone, os valores do catálogo e as regras de derrota foram preservados.
+Abra `02_home`, dê Play, avance o contexto e escolha IR AO CAMPUS. Para testar os ramos, use dias cuja conversa tenha respostas: o primeiro dia do roteiro atual tem apenas falas. Os sprites e o prefab do telefone, os valores do catálogo e as regras de derrota foram preservados.
 
 ## Validação realizada
 
@@ -73,3 +73,15 @@ A HUD é uma instância completa de `Assets/_game/prefabs/ui/HUD.prefab` na cena
 Os ajustes salvos na instância de HUD de `02_home` foram incorporados ao prefab compartilhado. As sobrescritas já aplicadas foram removidas dessa instância, mantendo seu visual e permitindo herdar futuras mudanças no prefab. Somente o bloco dessa instância foi atualizado no arquivo de home; os demais objetos foram preservados.
 
 A comparação verificou hierarquia, posições, tamanhos, escalas, sprites e cores entre a HUD de referência e o prefab. Em execução, a faculdade tem apenas uma HUD ativa e íntegra nos caminhos de aula e atividade sem minigame.
+
+## Prefab de diálogos
+
+O balão, retrato, nome, texto digitado e botões de resposta agora pertencem a `Assets/_game/prefabs/Resources/dialogue_panel.prefab`. O controlador não recria o layout em código. Consulte `DIALOGOS-PREFAB.md` para editar o visual compartilhado. Os dados do roteiro e a seleção de retratos continuam no catálogo e no asset college_interaction; fontes e arte do balão são configuradas no novo prefab.
+
+## Escolhas dentro do campus
+
+O telefone oferece **IR AO CAMPUS**. Depois da chegada e da conversa do dia, o jogador escolhe **ASSISTIR À AULA** ou uma alternativa de matar aula dentro do campus. No primeiro dia, a aula continua obrigatória.
+
+Os quatorze contextos matinais e as consequências das alternativas foram revisados. As opções passam pela cantina, biblioteca, pista, estande no pátio, cineclube, laboratório e jardins. As ações de dormir mais, arrumar o quarto, ajudar em casa e sair pela cidade foram substituídas por atividades no campus. Pausas e trabalho individual também deixam claro que a aula foi perdida.
+
+As alterações estão no JSON de origem e no catálogo ativo. IDs, efeitos nos status, tags, minigames, conversas e atividades dos outros turnos foram preservados. Dormir à noite continua disponível.
