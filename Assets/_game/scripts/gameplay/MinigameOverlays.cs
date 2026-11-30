@@ -6,13 +6,24 @@ namespace AmanhaEuEstudo.Gameplay
     public class MinigameOverlays : MonoBehaviour
     {
         [SerializeField] private MinigameInstructionView instruction;
-        [SerializeField] private GymIntroView gym;
-        [SerializeField] private DoomResultView doom;
         [SerializeField] private MinigameResultView result;
 
+        private void Awake()
+        {
+            if(instruction!=null)instruction.gameObject.SetActive(false);
+            if(result!=null)result.gameObject.SetActive(false);
+        }
+        // The prefab may be saved inactive while its design is being edited.
+        // Activate its canvas before any child starts a coroutine.
+        public void Initialize()
+        {
+            if (instruction != null) instruction.gameObject.SetActive(false);
+            if (result != null) result.gameObject.SetActive(false);
+            transform.localScale = Vector3.one;
+            gameObject.SetActive(true);
+        }
+
         public MinigameInstructionView Instruction => instruction;
-        public GymIntroView Gym => gym;
-        public DoomResultView Doom => doom;
         public MinigameResultView Result => result;
     }
 }

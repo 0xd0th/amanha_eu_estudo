@@ -987,6 +987,12 @@ MonoBehaviour:
   textoTempo: {fileID: 1343291100}
   textoScore: {fileID: 1200826732}
   sliderProgresso: {fileID: 640229750}
+  config: {fileID: 11400000, guid: d73041855f568401497384a434aefa78, type: 2}
+  introductionPrefab: {fileID: 6411332733965474229, guid: e5a798f5817334c51a2e3a074094fe9b, type: 3}
+  exercisePrefabs:
+  - {fileID: 6559396525349870020, guid: c08ac52f8938e4006b46ec62f5c151eb, type: 3}
+  - {fileID: 135565033872351071, guid: d1e58b887349e4b20b29c988eea0bcb7, type: 3}
+  - {fileID: 7504835174182655406, guid: 2adb8cb9b3e5a42dcb2d6724fbc447ad, type: 3}
 --- !u!4 &1814177228
 Transform:
   m_ObjectHideFlags: 0

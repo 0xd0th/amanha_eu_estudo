@@ -390,10 +390,10 @@ namespace AmanhaEuEstudo.EditorTools
 
             var slider = BuildSlider(root.transform, Vector2.zero, new Vector2(10, 10), null, null);
             WireSkin(root, slider, new Vector2(0, 495));
-            var skin = root.GetComponent<MinigameSkin>();
-            UiBuild.Set(skin, "introLayer", intro.gameObject);
-            UiBuild.Set(skin, "machineLayer", machine.gameObject);
-            UiBuild.Set(skin, "tube", tube);
+            var view = root.AddComponent<GymMachineView>();
+            UiBuild.Set(view, "introLayer", intro.gameObject);
+            UiBuild.Set(view, "machineLayer", machine.gameObject);
+            UiBuild.Set(view, "tube", tube);
             return Save(root, "skin_academia");
         }
 
@@ -444,12 +444,8 @@ namespace AmanhaEuEstudo.EditorTools
             UiBuild.ScreenCanvas(root, 500, true);
             var overlays = root.AddComponent<MinigameOverlays>();
             var instruction = BuildInstruction(root.transform);
-            var gym = BuildGymIntro(root.transform);
-            var doom = BuildDoomResult(root.transform);
             var result = BuildResult(root.transform);
             UiBuild.Set(overlays, "instruction", instruction);
-            UiBuild.Set(overlays, "gym", gym);
-            UiBuild.Set(overlays, "doom", doom);
             UiBuild.Set(overlays, "result", result);
             return Save(root, "minigame_overlays");
         }

@@ -1064,6 +1064,7 @@ GameObject:
   - component: {fileID: 2689558866643684787}
   - component: {fileID: 6370989258252277539}
   - component: {fileID: 704573083311313122}
+  - component: {fileID: 2557615280064774943}
   m_Layer: 0
   m_Name: skin_academia
   m_TagString: Untagged
@@ -1157,6 +1158,18 @@ MonoBehaviour:
   slider: {fileID: 4599713571701802256}
   timeText: {fileID: 553418382514849851}
   scoreText: {fileID: 7759214953608831105}
+--- !u!114 &2557615280064774943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3072040638874534027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee77090a084f4bb9bc0262df0e6a95a6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::AmanhaEuEstudo.Gameplay.GymMachineView
   introLayer: {fileID: 8616817917130672675}
   machineLayer: {fileID: 7220140555514357966}
   tube: {fileID: 1897006613594517282}

@@ -17,13 +17,10 @@ namespace AmanhaEuEstudo.Gameplay
         private PendingMinigame pending;
         private MinigameCatalog catalog;
         private MinigameInfo info;
-        private MinigameBase game;
-        private QuizManager quiz;
+        private MinigameDriver driver;
         private MinigameSkin skin;
         private MinigameOverlays screens;
-        private RedZoneRule redZone;
         private bool completed;
-        private bool failed;
 
         // Called right after the scene loads, before the Start of its scripts.
         public static void TryAttach(Scene scene, GameRoot root)
@@ -41,30 +38,27 @@ namespace AmanhaEuEstudo.Gameplay
             pending = minigame;
             catalog = flow.Minigames;
             info = catalog.InfoFor(scene.name);
-            game = SceneSearch.First<MinigameBase>(scene);
-            quiz = SceneSearch.First<QuizManager>(scene);
-            if (game == null && quiz == null)
+            driver = MinigameDriver.Attach(scene, transform);
+            try
             {
-                Debug.LogError($"No minigame found in {scene.name}; going back home.", this);
-                StartCoroutine(AbortWhenReady());
-                return;
-            }
-
-            if (quiz != null && pending.Kind == MinigameKind.Lesson)
-            {
-                try { quiz.ConfigureLesson(flow.Manager.Catalog.QuestionsOf(flow.Manager.Match.day)); }
-                catch (System.ArgumentException e)
+                if (driver == null || !driver.Initialize(flow, scene, pending))
                 {
-                    Debug.LogError("Aula sem perguntas válidas no catálogo: " + e.Message, this);
+                    Debug.LogError($"No minigame driver in {scene.name}; returning home.", this);
                     StartCoroutine(AbortWhenReady());
                     return;
                 }
             }
-            if (game != null) game.OnMinigameCompleted += HandleResult;
-            else quiz.OnQuizCompleted += HandleQuizResult;
+            catch (System.ArgumentException error)
+            {
+                Debug.LogError("Invalid minigame data: " + error.Message, this);
+                StartCoroutine(AbortWhenReady());
+                return;
+            }
+            driver.Completed += Complete;
 
             if (info != null) Present(scene);
             screens = Instantiate(catalog.overlayPrefab, transform).GetComponent<MinigameOverlays>();
+            screens.Initialize();
             // Frozen until the intro screens end.
             Time.timeScale = 0f;
         }
@@ -83,16 +77,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void OnDestroy()
         {
-            if (game != null) game.OnMinigameCompleted -= HandleResult;
-            if (quiz != null) quiz.OnQuizCompleted -= HandleQuizResult;
-        }
-
-        private void Update()
-        {
-            if (redZone == null || completed || skin == null || skin.Slider == null) return;
-            if (!redZone.Update(skin.Slider.value)) return;
-            failed = true;
-            game.FinalizarMinigame();
+            if(driver!=null)driver.Completed-=Complete;
         }
 
         private void Present(Scene scene)
@@ -116,7 +101,6 @@ namespace AmanhaEuEstudo.Gameplay
                 if (info.hud == MinigameHud.Bars) KeepOnlyBars(hud);
             }
 
-            if (info.failsInRed && game != null) redZone = new RedZoneRule(info.redThreshold);
         }
 
         // The script keeps running the game; only the widgets it writes to are replaced.
@@ -127,25 +111,10 @@ namespace AmanhaEuEstudo.Gameplay
             SceneManager.MoveGameObjectToScene(instance, scene);
             skin = instance.GetComponent<MinigameSkin>();
 
-            switch (game)
+            if (!driver.ApplySkin(skin))
             {
-                case MinigameAula lesson:
-                    lesson.textoInstrucao = null;
-                    lesson.textoTempo = skin.TimeText;
-                    lesson.textoScore = skin.ScoreText;
-                    lesson.barraFoco = skin.Slider;
-                    break;
-                case MinigameAcademia gym:
-                    gym.textoInstrucao = null;
-                    gym.textoTempo = skin.TimeText;
-                    gym.textoScore = skin.ScoreText;
-                    gym.sliderProgresso = skin.Slider;
-                    break;
-                default:
-                    Debug.LogWarning($"No skin wiring for {scene.name}; keeping the original screen.", this);
-                    Destroy(instance);
-                    skin = null;
-                    return;
+                Debug.LogWarning($"No skin wiring for {scene.name}; keeping its original canvas.",this);
+                Destroy(instance);skin=null;return;
             }
             foreach (var canvas in sceneCanvases) canvas.enabled = false;
         }
@@ -158,19 +127,12 @@ namespace AmanhaEuEstudo.Gameplay
 
         private IEnumerator Intro()
         {
-            if (info != null && info.gym != null)
-            {
-                int machine = -1;
-                screens.Gym.Show(info.gym, flow.PlayerName, picked => machine = picked);
-                yield return new WaitUntil(() => machine >= 0);
-                if (skin != null && machine < info.gym.machines.Length)
-                    skin.ShowMachine(info.gym.machines[machine].tube, info);
-            }
+            yield return driver.Prepare();
 
             if (info != null && !string.IsNullOrEmpty(info.firstLine))
             {
                 screens.Instruction.Show(info);
-                if (info.sceneWaitsDuringInstruction) Time.timeScale = 1f;
+                if (info.sceneWaitsDuringInstruction && driver.RunsDuringInstruction) Time.timeScale = 1f;
                 // The countdown stops while the pause or a question is open.
                 for (float elapsed = 0f; elapsed < info.instructionDuration;)
                 {
@@ -180,26 +142,8 @@ namespace AmanhaEuEstudo.Gameplay
                 screens.Instruction.Hide();
             }
             yield return new WaitUntil(() => !flow.IsBlocked);
+            driver.BeginPlay();
             Time.timeScale = 1f;
-        }
-
-        private void HandleResult(MinigameResult result)
-        {
-            float score = failed ? 0f : ScoreMath.Clamp(result.NormalizedScore);
-            // Only the gym turns a finished exercise into an outcome; a lesson needs quiz answers.
-            var outcome = pending.Kind == MinigameKind.Gym
-                ? MinigameOutcome.Gym(WorkoutRule.IsCompleted(redZone != null,
-                    redZone != null && redZone.Armed, failed))
-                : MinigameOutcome.None;
-            Complete(outcome, score);
-        }
-
-        private void HandleQuizResult(int hits, int total)
-        {
-            var outcome = pending.Kind == MinigameKind.Lesson
-                ? MinigameOutcome.Lesson(hits)
-                : MinigameOutcome.None;
-            Complete(outcome, ScoreMath.Ratio(hits, total));
         }
 
         // Only the first result counts (ending the exercise early makes the script finish twice).
@@ -207,7 +151,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             if (completed) return;
             completed = true;
-            StartCoroutine(Resolve(outcome, score));
+            StartCoroutine(Resolve(outcome, ScoreMath.Clamp(score)));
         }
 
         private IEnumerator Resolve(MinigameOutcome outcome, float score)
