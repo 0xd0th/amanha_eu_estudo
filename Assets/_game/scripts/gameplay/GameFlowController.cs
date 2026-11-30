@@ -10,7 +10,7 @@ namespace AmanhaEuEstudo.Gameplay
 {
     // Orchestrates the match: new game / continue, stages, minigames, saving, pause and match end.
     // Rules stay in the Core; this class only decides when to call them and which screen comes next.
-    // The save file changes only when the player confirms "salvar?".
+    // The save file is written only when the player confirms "salvar?"; a burnout or the exam result erases it.
     [DefaultExecutionOrder(-50)]
     public class GameFlowController : MonoBehaviour
     {
@@ -249,10 +249,11 @@ namespace AmanhaEuEstudo.Gameplay
 
         // ---------------------------------------------------------------- match end
 
-        // Defeat: the match is over and the save file stays as it was.
+        // Burnout: the match is over for good. The save is erased, so only a new game is possible.
         private void HandleImbalance(Meter meter, MeterSide side)
         {
             if (!session.IsActive) return;
+            Store.Delete();
             session.End();
             ShowEnd(texts.burnoutTitle, texts.burnoutBody, ReturnToMenu);
         }

@@ -58,7 +58,7 @@ Só E altera a dificuldade, por função linear em ScriptableObject. F, P e S n�
 
 ## save (formato 2)
 
-Guarda a foto do início do estágio, e o arquivo só muda quando o jogador confirma "salvar?". Derrota e NOVO JOGO não apagam o save. O fim do dia 14 é salvável. Save do formato 1 conta como "sem save".
+Guarda a foto do início do estágio, e o arquivo só muda quando o jogador confirma "salvar?". O burnout e o resultado da prova apagam o save: depois deles só há NOVO JOGO. Começar um NOVO JOGO não apaga o save. O fim do dia 14 é salvável. Save do formato 1 conta como "sem save".
 
 ## catálogo e conteúdo
 

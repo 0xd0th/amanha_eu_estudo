@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AmanhaEuEstudo.Flow
 {
     // File access for the save slot. The path is injected so tests can use a temporary folder.
-    // Losing during the preparation does not touch the file; the result of the exam erases it.
+    // The end of a match (burnout or exam result) erases the file.
     public sealed class MatchSaveStore
     {
         private readonly string path;
@@ -31,7 +31,7 @@ namespace AmanhaEuEstudo.Flow
             }
         }
 
-        // After the exam the match is over.
+        // The match is over.
         public void Delete()
         {
             try

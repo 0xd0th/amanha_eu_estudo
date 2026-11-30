@@ -3,6 +3,7 @@ using AmanhaEuEstudo.Flow;
 using AmanhaEuEstudo.UI;
 using NUnit.Framework;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace AmanhaEuEstudo.Tests
 {
@@ -73,6 +74,43 @@ namespace AmanhaEuEstudo.Tests
             finally
             {
                 Time.timeScale = before;
+            }
+        }
+
+        // The controller lives in Assembly-CSharp and is reached by reflection.
+        [Test]
+        public void Burnout_ErasesTheSave()
+        {
+            var type = System.Type.GetType("AmanhaEuEstudo.Gameplay.GameFlowController, Assembly-CSharp");
+            Assert.IsNotNull(type, "GameFlowController not found");
+            var config = ScriptableObject.CreateInstance<FlowConfig>();
+            config.saveFileName = "test_burnout_" + System.Guid.NewGuid().ToString("N") + ".json";
+            var texts = ScriptableObject.CreateInstance<FlowTexts>();
+            string path = System.IO.Path.Combine(Application.persistentDataPath, config.saveFileName);
+            var host = new GameObject("flow");
+            try
+            {
+                var flow = host.AddComponent(type);
+                const System.Reflection.BindingFlags Hidden =
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                type.GetField("config", Hidden).SetValue(flow, config);
+                type.GetField("texts", Hidden).SetValue(flow, texts);
+                // As during a minigame: the end screen waits, so no UI is needed here.
+                type.GetField("resolving", Hidden).SetValue(flow, true);
+                ((MatchSession)type.GetField("session", Hidden).GetValue(flow)).Begin();
+                System.IO.File.WriteAllText(path, "save");
+
+                type.GetMethod("HandleImbalance", Hidden)
+                    .Invoke(flow, new object[] { Meter.Social, default(MeterSide) });
+
+                Assert.IsFalse(System.IO.File.Exists(path));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+                Object.DestroyImmediate(host);
+                Object.DestroyImmediate(config);
+                Object.DestroyImmediate(texts);
             }
         }
 
