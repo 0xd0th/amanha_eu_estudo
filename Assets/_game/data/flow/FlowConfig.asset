@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.FlowConfig
   menuScene: 00_opening
   homeScene: 02_home
+  tutorialScene: 01_tutorial
   collegeScene: 03_college_interaction
   saveFileName: save_slot_1.json
   playerNameMaxLength: 12

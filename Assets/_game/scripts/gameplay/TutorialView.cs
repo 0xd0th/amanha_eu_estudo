@@ -31,6 +31,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private readonly List<Image> dots = new List<Image>();
         private TutorialConfig config;
+        private HudView highlightedHud;
         private TMP_FontAsset font;
         private RectTransform root;
         private CanvasGroup group;
@@ -45,10 +46,12 @@ namespace AmanhaEuEstudo.Gameplay
         private int hudOrder;
         private int page;
 
-        public static TutorialView Show(TutorialConfig config, TMP_FontAsset font)
+        public static TutorialView Show(TutorialConfig config, TMP_FontAsset font, Transform sceneParent = null, HudView hud = null)
         {
             var host = new GameObject("Tutorial", typeof(RectTransform));
+            if (sceneParent != null) host.transform.SetParent(sceneParent, false);
             var view = host.AddComponent<TutorialView>();
+            view.highlightedHud = hud;
             view.Build(config, font);
             return view;
         }
@@ -164,7 +167,7 @@ namespace AmanhaEuEstudo.Gameplay
         // One caption beside each bar and the calendar, on a layer above the lit HUD.
         private void BuildCaptions()
         {
-            var hud = FindAnyObjectByType<HudView>();
+            var hud = highlightedHud != null ? highlightedHud : FindAnyObjectByType<HudView>();
             if (hud == null) return;
             var canvas = hud.GetComponentInParent<Canvas>();
             if (canvas == null) return;

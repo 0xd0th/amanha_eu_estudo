@@ -49,8 +49,7 @@ namespace AmanhaEuEstudo.Gameplay
             {
                 if (narrative == null)
                 {
-                    var definition = Resources.Load<TutorialDefinition>("opening_tutorial");
-                    narrative = NarrativePanel.Create(transform, definition != null ? definition.font : null);
+                    narrative = NarrativePanel.Create(transform);
                 }
                 return narrative;
             }
@@ -194,7 +193,9 @@ namespace AmanhaEuEstudo.Gameplay
             return true;
         }
 
-        // Tutorial from esqueleto-jogo: once in the first home of each new game, never on continue.
+        public bool NeedsTutorial => tutorialPending && TutorialRule.AppliesTo(manager.Match);
+
+        // Tutorial from esqueleto-jogo: consumed only by its scene, never by Continue.
         public bool ConsumeTutorial()
         {
             bool show = tutorialPending && TutorialRule.AppliesTo(manager.Match);
@@ -215,7 +216,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         public void GoHome()
         {
-            sceneFlow.Load(config.homeScene);
+            sceneFlow.Load(NeedsTutorial ? config.tutorialScene : config.homeScene);
         }
 
         // Leftovers of a previous match: pause, time scale, overlays and pending minigame.
@@ -497,7 +498,7 @@ namespace AmanhaEuEstudo.Gameplay
         private bool CanPauseHere()
         {
             string scene = SceneManager.GetActiveScene().name;
-            if (scene == config.homeScene) return true;
+            if (scene == config.homeScene || scene == config.tutorialScene) return true;
             if (exam.IsRunning && scene == Boss.examScene) return true;
             return pending != null && scene == minigameScene && FindAnyObjectByType<PauseManager>() == null;
         }

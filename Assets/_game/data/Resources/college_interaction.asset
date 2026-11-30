@@ -27,5 +27,5 @@ MonoBehaviour:
   - speaker: SKY
     portrait: {fileID: 3836954968553550457, guid: 230505501087b4170ba761bbee17ab72, type: 3}
     responsePortrait: {fileID: 0}
-  arrivalDuration: 1.2
+  arrivalDuration: 2.5
   charactersPerSecond: 32

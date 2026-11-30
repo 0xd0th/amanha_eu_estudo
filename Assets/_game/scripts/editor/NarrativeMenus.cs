@@ -13,6 +13,20 @@ namespace AmanhaEuEstudo.EditorTools
             Selection.activeObject = Resources.Load<TutorialConfig>(TutorialConfig.ResourceName);
             if (Selection.activeObject != null) EditorGUIUtility.PingObject(Selection.activeObject);
         }
+        [MenuItem("Tools/Amanhã eu estudo/Apresentação/Editar painel narrativo compartilhado")]
+        public static void EditNarrativePanel()
+        {
+            var prefab = Resources.Load<GameObject>(AmanhaEuEstudo.Gameplay.NarrativePanel.ResourceName);
+            if (prefab == null) { Debug.LogError("Prefab narrative_panel ausente."); return; }
+            AssetDatabase.OpenAsset(prefab);
+        }
+        [MenuItem("Tools/Amanhã eu estudo/Apresentação/Editar diálogos compartilhados")]
+        public static void EditDialoguePanel()
+        {
+            var prefab = Resources.Load<GameObject>(AmanhaEuEstudo.Gameplay.CollegeInteractionView.ResourceName);
+            if (prefab == null) { Debug.LogError("Prefab dialogue_panel ausente."); return; }
+            AssetDatabase.OpenAsset(prefab);
+        }
         [MenuItem("Tools/Amanhã eu estudo/Apresentação/Validar conteúdo da partida")]
         public static void Review()
         {

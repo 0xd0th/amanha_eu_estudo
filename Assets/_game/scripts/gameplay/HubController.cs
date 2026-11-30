@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
@@ -38,25 +37,15 @@ namespace AmanhaEuEstudo.Gameplay
             }
             flow = GameRoot.Instance.Flow;
             flow.EnsureSession();
+            if (flow.NeedsTutorial) { flow.GoHome(); return; }
             narrative = gameObject.AddComponent<HubNarrativePresenter>();
             narrative.Bind(flow);
             flow.PresentationEnded += HandlePresentationEnded;
             phone.AppClicked += HandleApp;
             moreButton.onClick.AddListener(HandleMore);
             moreLabel.text = config.moreLabel;
-            if (flow.ConsumeTutorial()) StartCoroutine(ShowTutorial());
             Refresh();
             flow.ShowPeriodCard();
-        }
-
-        private IEnumerator ShowTutorial()
-        {
-            yield return null;
-            yield return new WaitUntil(() => !flow.IsBlocked);
-            if (!flow.BeginTutorial()) yield break;
-            var view = TutorialView.Show(TutorialConfig.LoadOrDefault(), moreLabel.font);
-            yield return new WaitUntil(() => view == null);
-            flow.EndTutorial();
         }
 
         private void OnDestroy()
@@ -100,7 +89,7 @@ namespace AmanhaEuEstudo.Gameplay
             {
                 var arrival = alternatives.Find(a => a.minigame == MinigameKind.Lesson) ?? alternatives[0];
                 options.Clear();
-                options.Add(new HubBubble(arrival.id, "IR PARA FACULDADE", ""));
+                options.Add(new HubBubble(arrival.id, "IR AO CAMPUS", ""));
                 available.Clear();
                 available.Add(arrival.id);
             }
