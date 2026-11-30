@@ -17,7 +17,7 @@ namespace AmanhaEuEstudo.Flow
         [Range(0f, 100f)] public float intelligence = 100f;
 
         [Header("Cenas")]
-        public string examScene = "Chefe";
+        public string examScene = "chefe";
         public string endingScene = "09_ending";
 
         [Header("Apresentação")]

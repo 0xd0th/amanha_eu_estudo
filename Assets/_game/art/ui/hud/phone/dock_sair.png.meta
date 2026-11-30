@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f60a432fb03394f1599353432d894ee8
+guid: fc4cbd71cb4994b8384d39698ebcf43d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1287282928304490773
-    second: opt_sair_0
+      213: -2886902787604998416
+    second: dock_sair_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: opt_sair_0
+      name: dock_sair_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: be67cfc3ff6a22ee0800000000000000
-      internalID: -1287282928304490773
+      spriteID: 0f618bbc539afe7d0800000000000000
+      internalID: -2886902787604998416
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      opt_sair_0: -1287282928304490773
+      dock_sair_0: -2886902787604998416
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -7,15 +7,15 @@ namespace AmanhaEuEstudo.Tests
     {
         private static readonly MinigameRoute[] Routes =
         {
-            new MinigameRoute("go_to_college", "MinigameAula", "MinigameQuiz"),
-            new MinigameRoute("study", "MinigameQuiz"),
-            new MinigameRoute("gym", "MinigameAcademia"),
-            new MinigameRoute("memes", "MinigameDoomscroll"),
+            new MinigameRoute("go_to_college", "minigame_aula", "minigame_quiz"),
+            new MinigameRoute("study", "minigame_quiz"),
+            new MinigameRoute("gym", "minigame_academia"),
+            new MinigameRoute("memes", "minigame_doomscroll"),
         };
 
-        [TestCase("study", "MinigameQuiz")]
-        [TestCase("gym", "MinigameAcademia")]
-        [TestCase("memes", "MinigameDoomscroll")]
+        [TestCase("study", "minigame_quiz")]
+        [TestCase("gym", "minigame_academia")]
+        [TestCase("memes", "minigame_doomscroll")]
         [Category("Legacy")]
         public void Route_MapsChoiceToScene(string choice, string expected)
         {
@@ -23,10 +23,10 @@ namespace AmanhaEuEstudo.Tests
             Assert.AreEqual(expected, scene);
         }
 
-        [TestCase(1, "MinigameAula")]
-        [TestCase(2, "MinigameQuiz")]
-        [TestCase(13, "MinigameAula")]
-        [TestCase(14, "MinigameQuiz")]
+        [TestCase(1, "minigame_aula")]
+        [TestCase(2, "minigame_quiz")]
+        [TestCase(13, "minigame_aula")]
+        [TestCase(14, "minigame_quiz")]
         [Category("Legacy")]
         public void Route_MorningAlternatesByDayParity(int day, string expected)
         {

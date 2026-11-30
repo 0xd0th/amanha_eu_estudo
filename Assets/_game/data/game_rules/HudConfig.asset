@@ -22,22 +22,61 @@ MonoBehaviour:
   bars:
   - stat: 0
     icon: {fileID: 21300000, guid: 1eca167deac1e4ac09c5943dd8f02c2c, type: 3}
-    fillColor: {r: 1, g: 1, b: 1, a: 1}
-    pixelSteps: 32
-    barArt: {fileID: -7262079919194153023, guid: a9d5f383de67243c085db30cd4d72054, type: 3}
-    fillStart: 0.24
+    fillColor: {r: 0.28627452, g: 0.003921569, b: 0, a: 1}
+    pixelSteps: 0
+    barArt: {fileID: 21300000, guid: 3612f6f404a3542d783c495f3ffcd66a, type: 3}
+    fillStart: 0
+    segmented: 1
+    segmentArea:
+      serializedVersion: 2
+      x: 0.30674848
+      y: 0.32592592
+      width: 0.63394684
+      height: 0.28148147
+    iconSlot:
+      catalog: {fileID: 0}
+      slotId: 
+    barSlot:
+      catalog: {fileID: 0}
+      slotId: 
   - stat: 1
     icon: {fileID: 21300000, guid: e4faccec3ded54c10bd852196133659d, type: 3}
-    fillColor: {r: 1, g: 1, b: 1, a: 1}
-    pixelSteps: 32
-    barArt: {fileID: 7570203884730816011, guid: d64d86fe95cd944da95b2527664bf633, type: 3}
-    fillStart: 0.26
+    fillColor: {r: 0.0627451, g: 0.16862746, b: 0.25882354, a: 1}
+    pixelSteps: 0
+    barArt: {fileID: 21300000, guid: 8b7e593051f5940fea974d61132309ed, type: 3}
+    fillStart: 0
+    segmented: 1
+    segmentArea:
+      serializedVersion: 2
+      x: 0.28601694
+      y: 0.32592592
+      width: 0.65677965
+      height: 0.28148147
+    iconSlot:
+      catalog: {fileID: 0}
+      slotId: 
+    barSlot:
+      catalog: {fileID: 0}
+      slotId: 
   - stat: 2
     icon: {fileID: 21300000, guid: ab1067680063840149497d84e9223564, type: 3}
-    fillColor: {r: 1, g: 1, b: 1, a: 1}
-    pixelSteps: 32
-    barArt: {fileID: 5741818842736497334, guid: 2d489892ba5eb4882af42f6edfc4c084, type: 3}
-    fillStart: 0.32
+    fillColor: {r: 0.9529412, g: 0.5372549, b: 0.54509807, a: 1}
+    pixelSteps: 0
+    barArt: {fileID: 21300000, guid: 42bb4d5494445441eac0e5290048bd23, type: 3}
+    fillStart: 0
+    segmented: 1
+    segmentArea:
+      serializedVersion: 2
+      x: 0.3598485
+      y: 0.32352942
+      width: 0.5871212
+      height: 0.27941176
+    iconSlot:
+      catalog: {fileID: 0}
+      slotId: 
+    barSlot:
+      catalog: {fileID: 0}
+      slotId: 
   maxDebt: 14
   emptyAlpha: 0.3
   debtPixelSteps: 32
@@ -47,9 +86,18 @@ MonoBehaviour:
   - minValue: 50
     sprite: {fileID: 1027581695944072176, guid: 774c005cba0094e4b808d81dc40285c1, type: 3}
     tint: {r: 1, g: 1, b: 1, a: 1}
+    slot:
+      catalog: {fileID: 0}
+      slotId: 
   - minValue: 25
     sprite: {fileID: 1027581695944072176, guid: 774c005cba0094e4b808d81dc40285c1, type: 3}
     tint: {r: 1, g: 1, b: 1, a: 1}
+    slot:
+      catalog: {fileID: 0}
+      slotId: 
   - minValue: 0
     sprite: {fileID: 1027581695944072176, guid: 774c005cba0094e4b808d81dc40285c1, type: 3}
     tint: {r: 1, g: 1, b: 1, a: 1}
+    slot:
+      catalog: {fileID: 0}
+      slotId: 

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: core_data
   m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.CoreData
   balance: {fileID: 11400000, guid: 47afba5824060436f8001c871d4bfd32, type: 2}
-  catalog: {fileID: 11400000, guid: 7d247871bccd84acb890e2cbad62c908, type: 2}
+  catalog: {fileID: 11400000, guid: f1f30bc462ff340a39b32bae969c9955, type: 2}

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dd2579e92fcb94e1eaef4e210e65ae3b
+guid: 8fe8b2964d937447cb24960bad158f3e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7457075098629951777
-    second: opt_config_0
+      213: 9075783804200832747
+    second: dock_acess_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: opt_config_0
+      name: dock_acess_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 95
-        height: 90
+        width: 97
+        height: 91
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fde20c205b5238890800000000000000
-      internalID: -7457075098629951777
+      spriteID: bee42abc849a3fd70800000000000000
+      internalID: 9075783804200832747
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      opt_config_0: -7457075098629951777
+      dock_acess_0: 9075783804200832747
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

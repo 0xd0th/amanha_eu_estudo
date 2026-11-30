@@ -24,17 +24,17 @@ namespace AmanhaEuEstudo.Flow
         }
 
         // Call on OnStageChanged and on OnFinalDayReached. A lost match is never captured.
-        public void Capture(string playerName, string catalogId, MatchState state)
+        public void Capture(string playerName, string catalogId, MatchState state, PresentationProgress presentation = null)
         {
             if (!IsActive || state == null || state.phase == MatchPhase.Imbalance) return;
-            stageStart = MatchSave.Capture(playerName, catalogId, state);
+            stageStart = MatchSave.Capture(playerName, catalogId, state, presentation);
         }
 
         // A copy of the snapshot, or null when there is nothing to save.
         public MatchSave GetSnapshot()
         {
             return CanSave
-                ? MatchSave.Capture(stageStart.playerName, stageStart.catalogId, stageStart.state)
+                ? MatchSave.Capture(stageStart.playerName, stageStart.catalogId, stageStart.state, stageStart.presentation)
                 : null;
         }
     }

@@ -12,22 +12,25 @@ EditorBuildSettings:
     path: Assets/_game/scenes/02_home.unity
     guid: 501823fd783544742ae85e9550db95df
   - enabled: 1
-    path: Assets/_game/scenes/MinigameAula.unity
+    path: Assets/_game/scenes/03_college_interaction.unity
+    guid: 5dfe44ee9a1a047588990a3852e2284f
+  - enabled: 1
+    path: Assets/_game/scenes/minigame_aula.unity
     guid: 6502fb4b225b9584795191828a2bdf76
   - enabled: 1
-    path: Assets/_game/scenes/MinigameQuiz.unity
+    path: Assets/_game/scenes/minigame_quiz.unity
     guid: 570e2d19205c3aa4fb5e7eaefa7cc4fd
   - enabled: 1
-    path: Assets/_game/scenes/MinigameAcademia.unity
+    path: Assets/_game/scenes/minigame_academia.unity
     guid: 89348fe6f8e89e975bdd4a1f3a222ba4
   - enabled: 1
-    path: Assets/_game/scenes/MinigameProcrastinacao.unity
+    path: Assets/_game/scenes/minigame_procrastinacao.unity
     guid: 12af9d6f79c77844c9e21f431520b3a7
   - enabled: 1
-    path: Assets/_game/scenes/MinigameDoomscroll.unity
+    path: Assets/_game/scenes/minigame_doomscroll.unity
     guid: 1331a09dbb85a448793d41b4322097d6
   - enabled: 1
-    path: Assets/_game/scenes/Chefe.unity
+    path: Assets/_game/scenes/chefe.unity
     guid: 6f091617292409046a3e1e3cea7b0787
   - enabled: 1
     path: Assets/_game/scenes/01_init_screen.unity

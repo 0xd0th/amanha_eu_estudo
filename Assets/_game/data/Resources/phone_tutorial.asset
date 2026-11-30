@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea71f2de527f402eb53163ff257bd923, type: 3}
+  m_Name: phone_tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::AmanhaEuEstudo.Gameplay.PhoneTutorialDefinition
+  phonePrefab: {fileID: 4409447167824840706, guid: 7823eae0151e14d7faf54f6565028825, type: 3}
+  background: {fileID: -7374289841699006443, guid: 6f3198e07e3bc48a8a2e174ddec72ea6, type: 3}
+  font: {fileID: 11400000, guid: ed0a7bd4b2d5c4115a8e52ecc9c016b8, type: 2}
+  indicatorSprites:
+  - {fileID: 5741818842736497334, guid: 2d489892ba5eb4882af42f6edfc4c084, type: 3}
+  - {fileID: 7570203884730816011, guid: d64d86fe95cd944da95b2527664bf633, type: 3}
+  - {fileID: -7262079919194153023, guid: a9d5f383de67243c085db30cd4d72054, type: 3}
+  - {fileID: 21300000, guid: 6f692b64d98064556aa171b66663b2ef, type: 3}
+  - {fileID: 637686786427275523, guid: 888df2e7c287a495f94daab4e24c3b63, type: 3}
+  - {fileID: 1027581695944072176, guid: 774c005cba0094e4b808d81dc40285c1, type: 3}
+  indicatorLabels:
+  - "SA\xDADE PSICOL\xD3GICA"
+  - "SA\xDADE SOCIAL"
+  - "SA\xDADE F\xCDSICA"
+  - 'DIAS
+
+    RESTANTES'
+  - "CONTE\xDADO\nACUMULADO"
+  - 'ESTADO DO
+
+    PERSONAGEM'
+  pages:
+  - "SEU TELEFONE \xC9 O CENTRO DO JOGO.\n\nPOR ELE VOC\xCA ESCOLHE AS ATIVIDADES E ACOMPANHA SEU ESTADO."
+  - "EQUILIBRE SUA SA\xDADE PSICOL\xD3GICA, SOCIAL E F\xCDSICA.\n\nSE QUALQUER UMA CHEGAR A 0 OU 100, A PARTIDA TERMINA."
+  - "VOC\xCA TEM 14 DIAS AT\xC9 A PROVA.\n\nCADA DIA TEM MANH\xC3, TARDE E NOITE. UMA ATIVIDADE PRINCIPAL OCUPA UM TURNO."
+  - "ESTUDAR AUMENTA O CONTE\xDADO ACUMULADO E AJUDA NA PROVA FINAL.\n\nESTUDO PODE CHEGAR A 100. MAS N\xC3O DESCUIDE DAS OUTRAS BARRAS!"
+  - "OS APLICATIVOS LEVAM \xC0S ATIVIDADES DISPON\xCDVEIS.\n\nLEIA O CONTEXTO: OS EFEITOS S\xD3 APARECEM DEPOIS DA ESCOLHA. A MESMA ATIVIDADE PODE TER OUTRO RESULTADO EM OUTRO DIA."
+  - "O RETRATO AJUDA A ACOMPANHAR O ESTADO DO PERSONAGEM.\n\nDURANTE A PARTIDA, ESC ABRE A PAUSA, COM A OP\xC7\xC3O DE VOLTAR AO MENU PRINCIPAL.\n\nVAMOS COME\xC7AR?"
+  charactersPerSecond: 35

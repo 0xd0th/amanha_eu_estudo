@@ -81,10 +81,10 @@ O `B02Menu` (`Criar dados de exemplo`) já cria projeto limpo com esses mesmos v
 
 ## Como testar nas cenas de debug
 
-O `DebugHud` (cenas `B02_DebugScene` e `B08_HudTestScene`) mostra o débito e "Exausto: hoje sim/não · amanhã sim/não". Cada escolha tem dois botões: **nota normal (1.0)** e **nota baixa (0.3)**. Escolhas com `forceMaxDifficulty` mostram `[dificuldade máxima]`.
+O `DebugHud` (cenas `b02_debug_scene` e `b08_hud_test_scene`) mostra o débito e "Exausto: hoje sim/não · amanhã sim/não". Cada escolha tem dois botões: **nota normal (1.0)** e **nota baixa (0.3)**. Escolhas com `forceMaxDifficulty` mostram `[dificuldade máxima]`.
 
 1. `Atualizar dados (B12)`.
-2. Se a `B08_HudTestScene` foi criada antes do B12, rode `Criar cena de teste do HUD` e confirme "Recriar" (a cena é refeita no mesmo caminho, mantendo o GUID).
+2. Se a `b08_hud_test_scene` foi criada antes do B12, rode `Criar cena de teste do HUD` e confirme "Recriar" (a cena é refeita no mesmo caminho, mantendo o GUID).
 3. Play. Em uma noite, "Ver memes" com nota baixa: a pilha sobe, aparece "amanhã sim". Na manhã seguinte só há "Ir mesmo cansado" e "Faltar e dormir". "Faltar e dormir" dá +15 de Saúde e +1 de débito.
 4. Débito alto → "Reiniciar": a pilha vai a 0 sem animar.
 

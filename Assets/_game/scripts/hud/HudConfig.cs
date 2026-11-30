@@ -18,6 +18,10 @@ namespace AmanhaEuEstudo.UI
         [Range(0f, 0.9f)]
         [Tooltip("Fraction of barArt taken by the icon: an empty bar still shows this part.")]
         public float fillStart;
+        [Tooltip("Render ten separately filled cells over the empty artwork.")]
+        public bool segmented;
+        [Tooltip("Safe track area in normalized sprite coordinates, from bottom left.")]
+        public Rect segmentArea;
         [Tooltip("Art slots. When set they replace icon and barArt.")]
         public ArtRef iconSlot;
         public ArtRef barSlot;
@@ -30,6 +34,8 @@ namespace AmanhaEuEstudo.UI
             this.pixelSteps = pixelSteps;
             barArt = null;
             fillStart = 0f;
+            segmented = false;
+            segmentArea = new Rect(.35f,.32f,.59f,.28f);
             iconSlot = default;
             barSlot = default;
         }

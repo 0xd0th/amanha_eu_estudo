@@ -25,6 +25,8 @@ namespace AmanhaEuEstudo.UI
         [Tooltip("Optional. When assigned it shows DisplayNames.Of(stat).")]
         [SerializeField] private TMP_Text nameText;
 
+        [SerializeField] private SegmentedBarFill segments;
+        private bool segmented;
         private BarFillAnimation animation;
         private Color fillColor = Color.white;
         private int pixelSteps;
@@ -69,6 +71,7 @@ namespace AmanhaEuEstudo.UI
         private void ApplyConfig()
         {
             ApplyName();
+            segmented = false;
             if (config == null) return;
 
             Anim.Duration = config.FillDuration;
@@ -77,6 +80,19 @@ namespace AmanhaEuEstudo.UI
             if (frame != null) frame.color = config.BarFrameColor;
             if (config.TryGetBar(stat, out var visual))
             {
+                segmented = visual.segmented;
+                if (segmented && background != null)
+                {
+                    if (segments == null)
+                    {
+                        var host = new GameObject("Segments",typeof(RectTransform),typeof(SegmentedBarFill));
+                        host.transform.SetParent(background.transform,false);
+                        var rt = (RectTransform)host.transform;rt.anchorMin=Vector2.zero;rt.anchorMax=Vector2.one;rt.offsetMin=rt.offsetMax=Vector2.zero;
+                        segments=host.GetComponent<SegmentedBarFill>();segments.BuildCells();
+                    }
+                    segments.Configure(visual.segmentArea,visual.fillColor);
+                    background.color=Color.white;
+                }
                 fillColor = visual.fillColor;
                 pixelSteps = visual.pixelSteps;
                 // A placeholder has no icon drawn in it: an empty bar must look empty.
@@ -96,8 +112,10 @@ namespace AmanhaEuEstudo.UI
             {
                 Debug.LogWarning($"HudConfig has no visual for {stat}.", this);
             }
+            if (segments != null) segments.gameObject.SetActive(segmented);
             if (fill != null)
             {
+                fill.enabled = !segmented;
                 fill.type = Image.Type.Filled;
                 fill.fillMethod = Image.FillMethod.Horizontal;
                 fill.fillOrigin = (int)Image.OriginHorizontal.Left;
@@ -118,13 +136,13 @@ namespace AmanhaEuEstudo.UI
 
         public void SetInstant(int value)
         {
-            Anim.Snap(value);
+            Anim.Snap(Mathf.Clamp(value,minValue,maxValue));
             Render();
         }
 
         public void AnimateTo(int value)
         {
-            Anim.SetTarget(value);
+            Anim.SetTarget(Mathf.Clamp(value,minValue,maxValue));
             Render();
             if (!Anim.IsAnimating) OnFillAnimationCompleted?.Invoke();
         }
@@ -141,7 +159,8 @@ namespace AmanhaEuEstudo.UI
         {
             int shown = Mathf.RoundToInt(Anim.Current);
             float range = Mathf.Max(1, maxValue - minValue);
-            float amount = PixelSnap.Quantize((Anim.Current - minValue) / range, pixelSteps);
+            float normalized = Mathf.Clamp01((Anim.Current - minValue) / range);
+            float amount = segmented ? normalized : PixelSnap.Quantize(normalized, pixelSteps);
 
             low = config != null && shown < config.LowThreshold;
             Color color = fillColor;
@@ -152,7 +171,8 @@ namespace AmanhaEuEstudo.UI
                 color = new Color(fillColor.r * brightness, fillColor.g * brightness, fillColor.b * brightness, fillColor.a);
             }
 
-            if (fill != null)
+            if (segmented && segments != null) segments.SetAmount(amount);
+            if (fill != null && !segmented)
             {
                 fill.fillAmount = BarFill.Remap(amount, fillStart);
                 fill.color = color;

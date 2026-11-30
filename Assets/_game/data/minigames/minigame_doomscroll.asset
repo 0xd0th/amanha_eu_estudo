@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9d4b784735b640ac8ec0f47814d3509, type: 3}
   m_Name: minigame_doomscroll
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
-  sceneName: MinigameDoomscroll
+  sceneName: minigame_doomscroll
   firstLine: "APERTE <color=#FFD21F>ESPA\xC7O</color> QUANDO AVISTAR O\nS\xCDMBOLO"
   secondLine: "CASO PERCA 3 SEGUIDOS, VOC\xCA\nPERDER\xC1 O JOGO"
   icon: {fileID: 21300000, guid: 375b0a02151e94239b43c86da5103b39, type: 3}

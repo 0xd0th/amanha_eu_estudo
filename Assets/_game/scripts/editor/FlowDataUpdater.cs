@@ -32,8 +32,8 @@ namespace AmanhaEuEstudo.EditorTools
 
             minigames.activityRoutes = new[]
             {
-                new ActivityRoute(MinigameKind.Lesson, "MinigameQuiz"),
-                new ActivityRoute(MinigameKind.Gym, "MinigameAcademia"),
+                new ActivityRoute(MinigameKind.Lesson, "minigame_quiz"),
+                new ActivityRoute(MinigameKind.Gym, "minigame_academia"),
             };
             minigames.morningAutoStart = false;
             EditorUtility.SetDirty(minigames);

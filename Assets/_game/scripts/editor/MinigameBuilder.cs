@@ -51,7 +51,7 @@ namespace AmanhaEuEstudo.EditorTools
             AssetDatabase.SaveAssets();
 
             LinkToGameRoot(catalog);
-            Debug.Log("[Minigames] Dados e telas prontos. Agora: '2 - Criar cena MinigameDoomscroll'.");
+            Debug.Log("[Minigames] Dados e telas prontos. Agora: '2 - Criar cena minigame_doomscroll'.");
         }
 
         private static bool HasPrerequisites()
@@ -228,7 +228,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static void FillLesson(MinigameInfo i, GameObject skin)
         {
-            Base(i, "MinigameAula");
+            Base(i, "minigame_aula");
             i.firstLine = $"APERTE {Yellow}ESPAÇO{End} PARA MANTER O\nFOCO NA AULA";
             SpaceBar(i);
             i.sceneWaitsDuringInstruction = true;
@@ -238,7 +238,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static void FillQuiz(MinigameInfo i)
         {
-            Base(i, "MinigameQuiz");
+            Base(i, "minigame_quiz");
             i.firstLine = $"CLIQUE NA {Yellow}RESPOSTA CERTA{End}";
             i.firstLinePosition = new Vector2(0, 60);
             i.hud = MinigameHud.Full;
@@ -247,7 +247,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static void FillGym(MinigameInfo i, GameObject skin, GymConfig gym)
         {
-            Base(i, "MinigameAcademia");
+            Base(i, "minigame_academia");
             i.firstLine = $"APERTE {Yellow}ESPAÇO{End} PARA MANTER A\nBARRA CHEIA";
             i.secondLine = $"CASO O NÍVEL CHEGUE NO {Red}VERMELHO{End},\nO EXERCÍCIO FALHA";
             SpaceBar(i);
@@ -260,7 +260,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         private static void FillDoom(MinigameInfo i)
         {
-            Base(i, "MinigameDoomscroll");
+            Base(i, "minigame_doomscroll");
             i.firstLine = $"APERTE {Yellow}ESPAÇO{End} QUANDO AVISTAR O\nSÍMBOLO";
             i.secondLine = "CASO PERCA 3 SEGUIDOS, VOCÊ\nPERDERÁ O JOGO";
             i.icon = Art("minigames/procrastinacao/simbolo_zz");
@@ -278,11 +278,11 @@ namespace AmanhaEuEstudo.EditorTools
         {
             c.routes = new[]
             {
-                new MinigameRoute("go_to_college", "MinigameAula", "MinigameQuiz"),
-                new MinigameRoute("go_tired", "MinigameAula", "MinigameQuiz"),
-                new MinigameRoute("study", "MinigameQuiz"),
-                new MinigameRoute("gym", "MinigameAcademia"),
-                new MinigameRoute("memes", "MinigameDoomscroll"),
+                new MinigameRoute("go_to_college", "minigame_aula", "minigame_quiz"),
+                new MinigameRoute("go_tired", "minigame_aula", "minigame_quiz"),
+                new MinigameRoute("study", "minigame_quiz"),
+                new MinigameRoute("gym", "minigame_academia"),
+                new MinigameRoute("memes", "minigame_doomscroll"),
             };
             c.minigames = infos;
             c.morningAutoStart = true;

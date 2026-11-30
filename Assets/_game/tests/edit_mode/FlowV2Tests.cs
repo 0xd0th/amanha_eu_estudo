@@ -11,12 +11,12 @@ namespace AmanhaEuEstudo.Tests
     {
         private static readonly ActivityRoute[] Routes =
         {
-            new ActivityRoute(MinigameKind.Lesson, "MinigameQuiz"),
-            new ActivityRoute(MinigameKind.Gym, "MinigameAcademia"),
+            new ActivityRoute(MinigameKind.Lesson, "minigame_quiz"),
+            new ActivityRoute(MinigameKind.Gym, "minigame_academia"),
         };
 
-        [TestCase(MinigameKind.Lesson, "MinigameQuiz")]
-        [TestCase(MinigameKind.Gym, "MinigameAcademia")]
+        [TestCase(MinigameKind.Lesson, "minigame_quiz")]
+        [TestCase(MinigameKind.Gym, "minigame_academia")]
         public void Activity_OpensItsScene(MinigameKind kind, string expected)
         {
             Assert.IsTrue(ActivityRoutes.TryGetScene(Routes, kind, out var scene));

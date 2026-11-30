@@ -25,6 +25,24 @@ public class QuizManager : MonoBehaviour
     private bool perguntaRespondida = false;
 
     private Button[] botoes;
+    private bool configuredForLesson;
+
+    // Called by the scene bridge before Start. Standalone previews keep their old sample questions.
+    public void ConfigureLesson(System.Collections.Generic.IReadOnlyList<AmanhaEuEstudo.Core.QuizQuestion> source)
+    {
+        if (botoes != null) throw new System.InvalidOperationException("Configure the lesson before Start.");
+        if (source == null || source.Count != 2) throw new System.ArgumentException("A lesson needs two questions.");
+        var configured = new List<PerguntaQuiz>();
+        foreach (var q in source)
+        {
+            if (q == null || q.options == null || q.options.Length < 3 || q.options.Length > 4
+                || q.correct < 0 || q.correct >= q.options.Length)
+                throw new System.ArgumentException("Invalid lesson question.");
+            configured.Add(new PerguntaQuiz {enunciado=q.prompt, alternativas=(string[])q.options.Clone(), respostaCorreta=q.correct});
+        }
+        perguntas = configured;
+        configuredForLesson = true;
+    }
     public event System.Action<int, int> OnQuizCompleted; // (acertos, total), lido pelo fluxo do jogo
 
     [System.Serializable]
@@ -39,7 +57,7 @@ public class QuizManager : MonoBehaviour
 
     private void Start()
     {
-        perguntas = new List<PerguntaQuiz>
+        if (!configuredForLesson) perguntas = new List<PerguntaQuiz>
         {
             new PerguntaQuiz
             {
@@ -142,6 +160,8 @@ public class QuizManager : MonoBehaviour
 
         for (int i = 0; i < botoes.Length; i++)
         {
+            botoes[i].gameObject.SetActive(i < atual.alternativas.Length);
+            if (i >= atual.alternativas.Length) continue;
             TMP_Text texto =
                 botoes[i].GetComponentInChildren<TMP_Text>();
 

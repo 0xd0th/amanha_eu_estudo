@@ -26,6 +26,7 @@ namespace AmanhaEuEstudo.Gameplay
         private readonly HashSet<string> available = new HashSet<string>();
         private string shownEventId;
         private int page;
+        private HubNarrativePresenter narrative;
 
         private void Start()
         {
@@ -36,6 +37,9 @@ namespace AmanhaEuEstudo.Gameplay
             }
             flow = GameRoot.Instance.Flow;
             flow.EnsureSession();
+            narrative = gameObject.AddComponent<HubNarrativePresenter>();
+            narrative.Bind(flow);
+            flow.PresentationEnded += HandlePresentationEnded;
             phone.AppClicked += HandleApp;
             moreButton.onClick.AddListener(HandleMore);
             moreLabel.text = config.moreLabel;
@@ -46,6 +50,7 @@ namespace AmanhaEuEstudo.Gameplay
         private void OnDestroy()
         {
             if (phone != null) phone.AppClicked -= HandleApp;
+            if (flow != null) flow.PresentationEnded -= HandlePresentationEnded;
         }
 
         private void Refresh()
@@ -79,6 +84,15 @@ namespace AmanhaEuEstudo.Gameplay
                 options.Add(new HubBubble(alternative.id, alternative.text, alternative.subtext));
             }
 
+            if (state.stage == DayStage.Morning && alternatives.Count > 0)
+            {
+                var arrival = alternatives.Find(a => a.minigame == MinigameKind.Lesson) ?? alternatives[0];
+                options.Clear();
+                options.Add(new HubBubble(arrival.id, "IR PARA FACULDADE", ""));
+                available.Clear();
+                available.Add(arrival.id);
+            }
+
             int perPage = Mathf.Min(bubbles.Length, layout.bubblePositions.Length);
             var visible = HubOptions.Page(options, page, perPage);
             for (int i = 0; i < bubbles.Length; i++)
@@ -98,8 +112,17 @@ namespace AmanhaEuEstudo.Gameplay
             moreButton.gameObject.SetActive(HubOptions.PageCount(options.Count, perPage) > 1);
 
             phone.Apply(layout, config, available, state, manager.Balance);
+            narrative.Schedule();
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (state.phase == MatchPhase.Playing && options.Count == 0) flow.ShowCatalogEnd();
+        }
+
+        private void HandlePresentationEnded()
+        {
+            if (!flow.HasSession || flow.HasPendingMinigame || flow.Manager.Match.phase != MatchPhase.Playing) return;
+            page = 0;
+            Refresh();
+            flow.ShowPeriodCard();
         }
 
         private void HandleMore()

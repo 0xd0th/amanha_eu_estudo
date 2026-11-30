@@ -14,27 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameCatalog
   activityRoutes:
   - kind: 1
-    scene: MinigameQuiz
+    scene: minigame_quiz
   - kind: 2
-    scene: MinigameAcademia
+    scene: minigame_academia
   routes:
   - choiceId: go_to_college
     scenes:
-    - MinigameAula
-    - MinigameQuiz
+    - minigame_aula
+    - minigame_quiz
   - choiceId: go_tired
     scenes:
-    - MinigameAula
-    - MinigameQuiz
+    - minigame_aula
+    - minigame_quiz
   - choiceId: study
     scenes:
-    - MinigameQuiz
+    - minigame_quiz
   - choiceId: gym
     scenes:
-    - MinigameAcademia
+    - minigame_academia
   - choiceId: memes
     scenes:
-    - MinigameDoomscroll
+    - minigame_doomscroll
   minigames:
   - {fileID: 11400000, guid: 2eeac7907ab58421b90da6b7358b0206, type: 2}
   - {fileID: 11400000, guid: a696a50f5ac834cf6ba5509241de8794, type: 2}

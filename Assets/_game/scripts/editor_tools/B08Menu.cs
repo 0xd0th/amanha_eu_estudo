@@ -22,7 +22,7 @@ namespace AmanhaEuEstudo.EditorTools
         private const string PrefabFolder = "Assets/_game/prefabs/ui";
         private const string StatBarPath = PrefabFolder + "/StatBar.prefab";
         private const string HudPath = PrefabFolder + "/HUD.prefab";
-        private const string ScenePath = "Assets/_game/scenes/B08_HudTestScene.unity";
+        private const string ScenePath = "Assets/_game/scenes/b08_hud_test_scene.unity";
         private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
 
         private static readonly string[] RequiredSprites =

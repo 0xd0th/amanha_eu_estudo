@@ -13,7 +13,7 @@ namespace AmanhaEuEstudo.EditorTools
         private const string DataFolder = "Assets/_game/data/game_rules";
         private const string ChoicesFolder = DataFolder + "/choices";
         private const string ConfigPath = DataFolder + "/GameConfig.asset";
-        private const string ScenePath = "Assets/_game/scenes/B02_DebugScene.unity";
+        private const string ScenePath = "Assets/_game/scenes/b02_debug_scene.unity";
 
         private struct ChoiceSpec
         {

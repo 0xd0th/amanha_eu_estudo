@@ -36,7 +36,7 @@ namespace AmanhaEuEstudo.EditorTools
 
         public const string Scenes = "Assets/_game/scenes";
         public const string HomeScene = Scenes + "/02_home.unity";
-        public const string DoomScene = Scenes + "/MinigameDoomscroll.unity";
+        public const string DoomScene = Scenes + "/minigame_doomscroll.unity";
 
         public const string MinigameData = "Assets/_game/data/minigames";
         public const string Catalog = MinigameData + "/MinigameCatalog.asset";

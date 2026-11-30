@@ -9,7 +9,7 @@ Assets/_game/
   art/ui/hud/placeholder/   PNGs placeholder + white_pixel.png (gerado pelo menu)
   data/game_rules/HudConfig.asset      (gerado pelo menu)
   prefabs/ui/HUD.prefab, StatBar.prefab   (gerados pelo menu)
-  scenes/B08_HudTestScene.unity           (gerada pelo menu)
+  scenes/b08_hud_test_scene.unity           (gerada pelo menu)
 ```
 
 Dependências: `Core` (sem referências) ← `UI` ← `DebugTools` ← `EditorTools`; `Tests.EditMode` → `Core`, `UI`. O Core não conhece o HUD.
@@ -52,7 +52,7 @@ Só trocar os sprites no `HudConfig` (ícones por barra, estados do retrato) e, 
 
 - **Configurar sprites do HUD**: gera `white_pixel.png` (se não existir) e ajusta a importação da pasta Placeholder: Sprite (Single), Point, sem compressão, sem mipmaps.
 - **Criar HUD**: checa os TMP Essentials e os 6 sprites antes de criar qualquer coisa (se faltar algo, loga erro e aborta). Cria `HudConfig.asset`, `StatBar.prefab` e `HUD.prefab`. Nunca sobrescreve: se já existir, loga e pula (apague o asset para regenerar).
-- **Criar cena de teste do HUD**: `B08_HudTestScene.unity` com GameManager, HUD, `DebugHud` (movido para centro/embaixo). O `HudDebugPanel` (botões de débito) saiu no B12: o débito agora nasce das escolhas. Se a cena já existia, o menu pede confirmação e a recria no mesmo caminho (mantém o GUID).
+- **Criar cena de teste do HUD**: `b08_hud_test_scene.unity` com GameManager, HUD, `DebugHud` (movido para centro/embaixo). O `HudDebugPanel` (botões de débito) saiu no B12: o débito agora nasce das escolhas. Se a cena já existia, o menu pede confirmação e a recria no mesmo caminho (mantém o GUID).
 
 Canvas: Screen Space - Overlay, Scale With Screen Size 1920x1080, match 0,5, `pixelPerfect` ligado, sem `GraphicRaycaster`, `raycastTarget = false` em tudo: o HUD nunca bloqueia clique.
 
@@ -60,7 +60,7 @@ Canvas: Screen Space - Overlay, Scale With Screen Size 1920x1080, match 0,5, `pi
 
 1. `Tools > Amanhã eu estudo > Criar dados de exemplo` (se ainda não rodou o B02).
 2. `Configurar sprites do HUD`, `Criar HUD`, `Criar cena de teste do HUD`.
-3. Abrir `B08_HudTestScene` e dar Play. Clicar nas escolhas e ver barras e números animando juntos, o retrato mudando de tint ao baixar a menor barra, o calendário (14 → 13 ...) e o período. Escolhas com débito (ver B12) enchem a pilha. "Reiniciar" volta tudo sem animar.
+3. Abrir `b08_hud_test_scene` e dar Play. Clicar nas escolhas e ver barras e números animando juntos, o retrato mudando de tint ao baixar a menor barra, o calendário (14 → 13 ...) e o período. Escolhas com débito (ver B12) enchem a pilha. "Reiniciar" volta tudo sem animar.
 4. Testes: `Window > General > Test Runner > EditMode > Run All`.
 
 ## Decisões pendentes (G03)

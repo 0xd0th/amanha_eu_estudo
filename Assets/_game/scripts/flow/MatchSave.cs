@@ -15,9 +15,11 @@ namespace AmanhaEuEstudo.Flow
         // Informative: which catalog was in use. A different catalog does not invalidate the save.
         public string catalogId = string.Empty;
         public MatchState state;
+        // Optional in old format-2 saves; missing progress means show the current introduction again.
+        public PresentationProgress presentation;
 
         // Deep copy of the given values, so later changes to the match never alter the snapshot.
-        public static MatchSave Capture(string playerName, string catalogId, MatchState state)
+        public static MatchSave Capture(string playerName, string catalogId, MatchState state, PresentationProgress presentation = null)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
             return new MatchSave
@@ -26,6 +28,7 @@ namespace AmanhaEuEstudo.Flow
                 playerName = playerName ?? string.Empty,
                 catalogId = catalogId ?? string.Empty,
                 state = state.Clone(),
+                presentation = (presentation ?? new PresentationProgress()).Clone(),
             };
         }
     }

@@ -114,6 +114,12 @@ namespace AmanhaEuEstudo.Gameplay
             if (!flow.ContinueGame()) ShowHome();
         }
 
+        private void StartCutscene()
+        {
+            cutscene.BeginNewGame();
+            if (cutscene.Stage == NewGameCutsceneController.CutsceneStage.Idle) flow.GoHome();
+        }
+
         private void HandleStart()
         {
             if (starting || flow.IsBlocked || !namePage.activeSelf) return;
@@ -121,9 +127,29 @@ namespace AmanhaEuEstudo.Gameplay
             if (Time.frameCount <= nameShownFrame + 1) return;
             starting = true;
             flow.StartNewGame(nameField.text);
-            cutscene.BeginNewGame();
-            // If the cutscene cannot play, go on without it.
-            if (cutscene.Stage == NewGameCutsceneController.CutsceneStage.Idle) flow.GoHome();
+            namePage.SetActive(false);
+            homePage.SetActive(false);
+            if (!flow.TryBeginPresentation()) { starting = false; ShowHome(); return; }
+            if (!PhoneTutorialView.Show(flow.transform, completed =>
+            {
+                flow.EndPresentation();
+                if (!completed)
+                {
+                    flow.CancelNewGameTutorial();
+                    starting = false;
+                    ShowHome();
+                    return;
+                }
+                flow.Presentation.CompleteTutorial("phone_opening");
+                flow.CapturePresentation();
+                StartCutscene();
+            }))
+            {
+                flow.EndPresentation();
+                flow.CancelNewGameTutorial();
+                starting = false;
+                ShowHome();
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ namespace AmanhaEuEstudo.Flow
     {
         public string menuScene;
         public string homeScene;
+        public string collegeScene = "03_college_interaction";
         public string saveFileName;
         [Min(1)] public int playerNameMaxLength;
         [Min(0f)] public float fadeDuration;

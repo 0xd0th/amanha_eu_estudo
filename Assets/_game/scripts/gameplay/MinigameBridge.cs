@@ -50,6 +50,16 @@ namespace AmanhaEuEstudo.Gameplay
                 return;
             }
 
+            if (quiz != null && pending.Kind == MinigameKind.Lesson)
+            {
+                try { quiz.ConfigureLesson(flow.Manager.Catalog.QuestionsOf(flow.Manager.Match.day)); }
+                catch (System.ArgumentException e)
+                {
+                    Debug.LogError("Aula sem perguntas válidas no catálogo: " + e.Message, this);
+                    StartCoroutine(AbortWhenReady());
+                    return;
+                }
+            }
             if (game != null) game.OnMinigameCompleted += HandleResult;
             else quiz.OnQuizCompleted += HandleQuizResult;
 

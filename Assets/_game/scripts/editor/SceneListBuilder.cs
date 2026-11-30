@@ -12,8 +12,8 @@ namespace AmanhaEuEstudo.EditorTools
         // Order of the build; 00_opening must stay first. 01_init_screen is out of the flow but kept.
         private static readonly string[] Scenes =
         {
-            "00_opening", "02_home", "MinigameAula", "MinigameQuiz", "MinigameAcademia",
-            "MinigameProcrastinacao", "MinigameDoomscroll", "Chefe", "09_ending", "01_init_screen",
+            "00_opening", "02_home", "03_college_interaction", "minigame_aula", "minigame_quiz", "minigame_academia",
+            "minigame_procrastinacao", "minigame_doomscroll", "chefe", "09_ending", "01_init_screen",
         };
 
         [MenuItem("Tools/Amanhã eu estudo/Registrar cenas na Scene List", priority = 105)]

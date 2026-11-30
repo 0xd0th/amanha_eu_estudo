@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9d4b784735b640ac8ec0f47814d3509, type: 3}
   m_Name: minigame_aula
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
-  sceneName: MinigameAula
+  sceneName: minigame_aula
   firstLine: "APERTE <color=#FFD21F>ESPA\xC7O</color> PARA MANTER O\nFOCO NA AULA"
   secondLine: 
   icon: {fileID: 0}

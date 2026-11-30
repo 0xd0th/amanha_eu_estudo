@@ -31,11 +31,11 @@ todas ficam em `Assets/_game/scenes`:
 
 - `00_opening`: splash, vídeo de introdução e menu principal
 - `choice_prototype`: escolhas pelo telefone
-- `MinigameAula`, `MinigameProcrastinacao`, `MinigameAcademia`, `MinigameQuiz`: minigames
-- `Chefe`, `jogatina`: boss e fase de turnos
-- `B02_DebugScene`, `B08_HudTestScene`: cenas de teste do núcleo de regras e do hud (geradas pelos menus de editor)
+- `minigame_aula`, `minigame_procrastinacao`, `minigame_academia`, `minigame_quiz`: minigames
+- `chefe`, `jogatina`: boss e fase de turnos
+- `b02_debug_scene`, `b08_hud_test_scene`: cenas de teste do núcleo de regras e do hud (geradas pelos menus de editor)
 
-alguns nomes de cena ainda não seguem snake_case porque são carregados por nome em cenas e scripts (por exemplo `PauseManager.VoltarAoMenuPrincipal`). renomeie somente depois de conferir esses usos.
+as cenas próprias do jogo seguem snake_case. ao renomear uma cena, preserve seu `.meta` e atualize as rotas, a Scene List, os geradores e os nomes usados em eventos serializados. scripts/classes e objetos da hierarquia mantêm PascalCase.
 
 ## responsabilidades
 
@@ -70,8 +70,8 @@ regra importante: uma pasta com `.asmdef` agrupa todos os scripts dentro dela nu
 
 os menus de editor gravam assets por caminho e nome. se mover ou renomear algo, atualize as constantes:
 
-- `editor_tools/B02Menu.cs`: dados, `choices`, cena `B02_DebugScene`
-- `editor_tools/B08Menu.cs`: `art/ui/hud/placeholder`, `HudConfig`, `GameConfig`, `prefabs/ui` e cena `B08_HudTestScene`
+- `editor_tools/B02Menu.cs`: dados, `choices`, cena `b02_debug_scene`
+- `editor_tools/B08Menu.cs`: `art/ui/hud/placeholder`, `HudConfig`, `GameConfig`, `prefabs/ui` e cena `b08_hud_test_scene`
 - `editor_tools/B12Menu.cs`: `data/game_rules/choices`
 - `editor/ChoiceSceneBuilder.cs`: cena `choice_prototype`, `prefabs/ui/choice_card` e `data/choices`
 
@@ -89,10 +89,10 @@ menus, nesta ordem (`Tools > Amanhã eu estudo`): `Importar sprites do storyboar
 
 - `data/minigames/MinigameCatalog` define qual escolha abre qual cena (com rodízio por dia: manhã alterna aula e quiz) e se a manhã descansada começa direto. há um `MinigameInfo` por minigame (instrução, hud, skin, regra do vermelho), além de `GymConfig` e `DoomscrollConfig`.
 - contrato único: o minigame termina com nota de 0 a 1. o `MinigameBridge`, criado em tempo de execução quando a cena carrega, assina o evento (`MinigameBase.OnMinigameCompleted` ou `QuizManager.OnQuizCompleted`), aplica a escolha no core e mostra o resultado. as cenas dos minigames não são editadas.
-- `memes` abre `MinigameDoomscroll` (quadros 53 a 56). `MinigameProcrastinacao` continua no projeto, fora do fluxo; para voltar a usá-la é preciso trocar a rota no catálogo e fazer o script dela emitir a nota.
+- `memes` abre `minigame_doomscroll` (quadros 53 a 56). `minigame_procrastinacao` continua no projeto, fora do fluxo; para voltar a usá-la é preciso trocar a rota no catálogo e fazer o script dela emitir a nota.
 - pendências para os donos dos minigames: aula e academia ignoram `Dificuldade`; o quiz não recebe dificuldade; aula e academia usam o input legado e contam espaço mesmo pausadas.
 
-menus da fase 2, depois dos da fase 1: `Importar sprites do storyboard`, `Fase 2 > 1 - Criar dados e telas dos minigames`, `Fase 2 > 2 - Criar cena MinigameDoomscroll`, `Registrar cenas na Scene List`.
+menus da fase 2, depois dos da fase 1: `Importar sprites do storyboard`, `Fase 2 > 1 - Criar dados e telas dos minigames`, `Fase 2 > 2 - Criar cena minigame_doomscroll`, `Registrar cenas na Scene List`.
 
 ## convenções de nomes
 

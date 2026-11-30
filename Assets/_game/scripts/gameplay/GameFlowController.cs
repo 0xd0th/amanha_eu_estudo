@@ -36,6 +36,75 @@ namespace AmanhaEuEstudo.Gameplay
         private bool resolving;
         private Action deferredEnd;
         private float timeScaleBeforePause = 1f;
+        private bool presentationOpen;
+        private bool choosingAtCollege;
+        private NarrativePanel narrative;
+        private string minigameConsequence;
+        public PresentationProgress Presentation { get; private set; } = new PresentationProgress();
+        public event Action PresentationEnded;
+        public NarrativePanel Narrative
+        {
+            get
+            {
+                if (narrative == null)
+                {
+                    var definition = Resources.Load<TutorialDefinition>("opening_tutorial");
+                    narrative = NarrativePanel.Create(transform, definition != null ? definition.font : null);
+                }
+                return narrative;
+            }
+        }
+        public bool TryBeginPresentation()
+        {
+            if (!HasSession || IsBlocked) return false;
+            presentationOpen = true;
+            return true;
+        }
+        public void EndPresentation()
+        {
+            if (!presentationOpen) return;
+            presentationOpen = false;
+            PresentationEnded?.Invoke();
+        }
+        public void CapturePresentation()
+        {
+            if (HasSession) session.Capture(profile.Name, CatalogId, manager.Match, Presentation);
+        }
+        public string FormatNarrative(string text)
+        {
+            string value = PlayerNameText.Apply(text, PlayerName);
+            foreach (var character in manager.Catalog.characters ?? new CharacterDefinition[0])
+                if (character != null && !string.IsNullOrEmpty(character.code))
+                    value = value.Replace("{" + character.code + "}", character.name ?? character.code);
+            return value;
+        }
+        public string NarrativeSpeaker(string speaker)
+        {
+            if (speaker == PlayerNameText.Token) return PlayerName;
+            foreach (var character in manager.Catalog.characters ?? new CharacterDefinition[0])
+                if (character != null && character.code == speaker) return character.name ?? speaker;
+            return FormatNarrative(speaker);
+        }
+        private void ShowConsequence(string text, Action next)
+        {
+            if (string.IsNullOrWhiteSpace(text)) { next(); return; }
+            presentationOpen = true;
+            Narrative.Show("consequência", FormatNarrative(text));
+            Narrative.AddButton("continuar", () =>
+            {
+                Narrative.Hide();
+                EndPresentation();
+                next();
+            });
+        }
+        private void FinishDirectDecision()
+        {
+            var end = deferredEnd;
+            deferredEnd = null;
+            if (end != null) end();
+            else if (SceneManager.GetActiveScene().name == config.collegeScene) GoHome();
+        }
+
 
         public GameManager Manager => manager;
         public FlowTexts Texts => texts;
@@ -45,7 +114,7 @@ namespace AmanhaEuEstudo.Gameplay
         public string PlayerName => profile.Name;
         public bool IsDialogOpen => overlays.Confirm.IsOpen;
         // True while the player must not act on the screen below.
-        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking || introOpen;
+        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking || introOpen || presentationOpen;
         // Null until the Phase 6 data is built.
         public BossConfig Boss => boss != null ? boss : boss = Resources.Load<BossConfig>(BossConfig.ResourceName);
         public bool IsExamRunning => exam.IsRunning;
@@ -111,6 +180,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (!Store.TryLoad(manager.Balance, out var data)) return false;
             profile.SetName(data.playerName, texts.defaultPlayerName, config.playerNameMaxLength);
             ResetScreens();
+            Presentation = (data.presentation ?? new PresentationProgress()).Clone();
             session.Begin();
             if (!manager.LoadGame(data.state))
             {
@@ -122,6 +192,13 @@ namespace AmanhaEuEstudo.Gameplay
             return true;
         }
 
+        // Cancel only the unplayed new-game presentation. Existing saves are untouched.
+        public void CancelNewGameTutorial()
+        {
+            ResetScreens();
+            session.End();
+        }
+
         public void GoHome()
         {
             sceneFlow.Load(config.homeScene);
@@ -131,6 +208,9 @@ namespace AmanhaEuEstudo.Gameplay
         private void ResetScreens()
         {
             overlays.CloseAll();
+            if (narrative != null) narrative.Hide();
+            presentationOpen = false;
+            Presentation = new PresentationProgress();
             SessionReset.Apply();
             // Static in the pause script: without this the next Esc would "resume" a closed pause.
             PauseManager.isPaused = false;
@@ -152,13 +232,21 @@ namespace AmanhaEuEstudo.Gameplay
             var alternative = manager.GetAvailableAlternatives().Find(item => item.id == alternativeId);
             if (alternative == null) return false;
 
+            if (manager.Match.stage == DayStage.Morning && !choosingAtCollege)
+                return sceneFlow.Load(config.collegeScene);
+
             if (!ActivityRoutes.TryGetScene(minigames != null ? minigames.activityRoutes : null,
                     alternative.minigame, out string scene))
             {
                 if (alternative.minigame != MinigameKind.None)
                     Debug.LogWarning($"No scene for the {alternative.minigame} minigame: run 'Fase 3 > " +
                         "3 - Atualizar dados do fluxo'. Applying without it.", this);
-                return manager.ApplyDecision(eventId, alternativeId);
+                resolving = true;
+                bool applied;
+                try { applied = manager.ApplyDecision(eventId, alternativeId); }
+                finally { resolving = false; }
+                if (applied) ShowConsequence(alternative.consequence, FinishDirectDecision);
+                return applied;
             }
 
             if (!sceneFlow.Load(scene)) return false;
@@ -167,12 +255,20 @@ namespace AmanhaEuEstudo.Gameplay
             return true;
         }
 
+        public bool ChooseCollegeActivity(string eventId, string alternativeId)
+        {
+            if (manager.Match == null || manager.Match.stage != DayStage.Morning) return false;
+            choosingAtCollege = true;
+            try { return Choose(eventId, alternativeId); }
+            finally { choosingAtCollege = false; }
+        }
+
         // "Dia X — Período", once for each stage.
         public void ShowPeriodCard()
         {
             var state = manager.Match;
             if (state == null || !session.IsActive || state.phase != MatchPhase.Playing) return;
-            if (overlays.MatchEnd.IsOpen) return;
+            if (overlays.MatchEnd.IsOpen || presentationOpen) return;
             if (periodCardShown && cardDay == state.day && cardStage == state.stage) return;
             periodCardShown = true;
             cardDay = state.day;
@@ -193,7 +289,7 @@ namespace AmanhaEuEstudo.Gameplay
         // Fires at the start, after a load and after each decision: the save points.
         private void HandleStageChanged(DayStage stage)
         {
-            session.Capture(profile.Name, CatalogId, manager.Match);
+            session.Capture(profile.Name, CatalogId, manager.Match, Presentation);
         }
 
         // ---------------------------------------------------------------- minigame
@@ -211,6 +307,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (!session.IsActive || choice == null) return null;
             pending = null;
 
+            minigameConsequence = manager.CurrentEvent?.Find(choice.AlternativeId)?.consequence;
             var report = new MinigameReport { Score = score, Before = manager.Match.Values };
             // A defeat or the final day reached here waits for the result screen.
             resolving = true;
@@ -224,6 +321,14 @@ namespace AmanhaEuEstudo.Gameplay
 
         // CONTINUAR on the result screen.
         public void FinishMinigame()
+        {
+            if (presentationOpen) return;
+            string text = minigameConsequence;
+            minigameConsequence = null;
+            ShowConsequence(text, FinishMinigameAfterMessage);
+        }
+
+        private void FinishMinigameAfterMessage()
         {
             SessionReset.Apply();
             minigameScene = null;
@@ -243,6 +348,7 @@ namespace AmanhaEuEstudo.Gameplay
         private void ClearMinigame()
         {
             pending = null;
+            minigameConsequence = null;
             minigameScene = null;
             deferredEnd = null;
         }
@@ -261,7 +367,7 @@ namespace AmanhaEuEstudo.Gameplay
         private void HandleFinalDayReached()
         {
             if (!session.IsActive) return;
-            session.Capture(profile.Name, CatalogId, manager.Match);
+            session.Capture(profile.Name, CatalogId, manager.Match, Presentation);
             if (Boss == null)
             {
                 Debug.LogWarning("No exam data: run 'Tools > Amanhã eu estudo > Fase 6'.", this);
@@ -311,6 +417,9 @@ namespace AmanhaEuEstudo.Gameplay
             Store.Delete();
             session.End();
             overlays.CloseAll();
+            if (narrative != null) narrative.Hide();
+            presentationOpen = false;
+            Presentation = new PresentationProgress();
             SessionReset.Apply();
             string title = outcome.ToString();
             StartCoroutine(LoadWhenFree(Boss.endingScene,

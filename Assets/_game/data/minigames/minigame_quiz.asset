@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9d4b784735b640ac8ec0f47814d3509, type: 3}
   m_Name: minigame_quiz
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
-  sceneName: MinigameQuiz
+  sceneName: minigame_quiz
   firstLine: CLIQUE NA <color=#FFD21F>RESPOSTA CERTA</color>
   secondLine: 
   icon: {fileID: 0}

@@ -41,9 +41,9 @@ namespace AmanhaEuEstudo.EditorTools
         private static readonly string[] OurScenes =
         {
             Scenes + "02_home.unity",
-            Scenes + "MinigameDoomscroll.unity",
-            Scenes + "B02_DebugScene.unity",
-            Scenes + "B08_HudTestScene.unity",
+            Scenes + "minigame_doomscroll.unity",
+            Scenes + "b02_debug_scene.unity",
+            Scenes + "b08_hud_test_scene.unity",
         };
 
         // (asset file or null, end of the object path or null, sprite file or sprite name, slot).
