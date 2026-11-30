@@ -34,7 +34,7 @@ MonoBehaviour:
       characters: []
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -3

@@ -167,9 +167,9 @@ namespace AmanhaEuEstudo.EditorTools
                     phonePosition = new Vector2(-301, -111),
                     bubbles = new[]
                     {
-                        new HubBubble("go_to_college", "IR PARA\nFACULDADE"),
+                        new HubBubble("go_to_college", "IR AO\nCAMPUS"),
                         new HubBubble("go_tired", "IR MESMO\nCANSADO"),
-                        new HubBubble("skip_and_sleep", "FALTAR E\nDORMIR"),
+                        new HubBubble("skip_and_sleep", "PAUSA NO\nJARDIM"),
                     },
                     bubblePositions = new[] { new Vector2(462, 260), new Vector2(462, -250) },
                 },

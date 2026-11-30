@@ -41,7 +41,7 @@ MonoBehaviour:
       - A
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -3
@@ -140,12 +140,12 @@ MonoBehaviour:
     - id: d02_manha
       day: 2
       stage: 0
-      context: "O PROF. NAKARA J\xC1 COBROU A PRIMEIRA LISTA. A AULA PROMETE RESPOSTAS, MAS A CAMA CHAMA."
+      context: "O PROF. NAKARA J\u00c1 COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA."
       characters:
       - B
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -5
@@ -159,7 +159,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: "DORMIR AT\xC9 MAIS TARDE"
+        text: "LANCHAR NA CANTINA"
         subtext: 
         effect:
           physical: 3
@@ -169,7 +169,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "O CORPO AGRADECEU. A CONSCI\xCANCIA NEM TANTO."
+        consequence: "VOC\u00ca LANCHOU NA CANTINA ENQUANTO A AULA PASSAVA. O CORPO AGRADECEU; A LISTA CONTINUOU SEM RESPOSTA."
         provisional: 1
         hidden: 0
     - id: d02_tarde
@@ -259,12 +259,12 @@ MonoBehaviour:
     - id: d03_manha
       day: 3
       stage: 0
-      context: "A ENTREGA DO TRABALHO FOI ANUNCIADA. D\xC1 PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA."
+      context: "A ENTREGA DO TRABALHO FOI ANUNCIADA. NO CAMPUS, D\u00c1 PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA NA BIBLIOTECA."
       characters:
       - C
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -3
@@ -278,7 +278,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: ADIANTAR A ENTREGA
+        text: "ADIANTAR NA BIBLIOTECA"
         subtext: 
         effect:
           physical: -5
@@ -288,7 +288,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "VOC\xCA ADIANTOU UM PEDA\xC7O, MAS PERDEU AS REGRAS."
+        consequence: "VOC\u00ca ADIANTOU UM PEDA\u00c7O DO TRABALHO NA BIBLIOTECA, MAS PERDEU AS REGRAS EXPLICADAS EM SALA."
         provisional: 1
         hidden: 0
     - id: d03_tarde
@@ -414,12 +414,12 @@ MonoBehaviour:
     - id: d04_manha
       day: 4
       stage: 0
-      context: "O CONTE\xDADO EST\xC1 ACUMULANDO E O SEU QUARTO TAMB\xC9M."
+      context: "O CONTE\u00daDO EST\u00c1 ACUMULANDO. NO CAMPUS, D\u00c1 PARA ENTRAR NA AULA OU ORGANIZAR AS ANOTA\u00c7\u00d5ES NA BIBLIOTECA."
       characters:
       - A
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -3
@@ -433,7 +433,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: ARRUMAR O QUARTO
+        text: "ORGANIZAR AS ANOTA\u00c7\u00d5ES"
         subtext: 
         effect:
           physical: -3
@@ -443,7 +443,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "QUARTO EM ORDEM, CABE\xC7A UM POUCO MAIS LEVE."
+        consequence: "VOC\u00ca ORGANIZOU AS ANOTA\u00c7\u00d5ES NA BIBLIOTECA ENQUANTO A AULA ACONTECIA. A CABE\u00c7A ALIVIOU, MAS O CONTE\u00daDO NOVO FICOU PARA DEPOIS."
         provisional: 1
         hidden: 0
     - id: d04_tarde
@@ -533,12 +533,12 @@ MonoBehaviour:
     - id: d05_manha
       day: 5
       stage: 0
-      context: "DIA DE SIMULADO NA SALA. L\xC1 FORA, UM SOL DE RACHAR."
+      context: "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS EST\u00c1 LIVRE."
       characters:
       - B
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -4
@@ -552,7 +552,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: CORRER NA PRAIA
+        text: "CORRER NA PISTA DO CAMPUS"
         subtext: 
         effect:
           physical: -3
@@ -562,7 +562,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "SUOR, VENTO E ZERO NOTIFICA\xC7\xD5ES."
+        consequence: "VOC\u00ca CORREU NA PISTA DO CAMPUS E ESVAZIOU A CABE\u00c7A. O SIMULADO ACONTECEU SEM VOC\u00ca."
         provisional: 1
         hidden: 0
     - id: d05_tarde
@@ -652,12 +652,12 @@ MonoBehaviour:
     - id: d06_manha
       day: 6
       stage: 0
-      context: "AULA DE ORGANIZA\xC7\xC3O DO TRABALHO EM GRUPO. EM CASA, PEDIRAM A SUA AJUDA."
+      context: "AULA DE ORGANIZA\u00c7\u00c3O DO TRABALHO EM GRUPO. NO P\u00c1TIO, COLEGAS PEDEM AJUDA PARA MONTAR UM ESTANDE."
       characters:
       - C
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -2
@@ -671,7 +671,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: AJUDAR EM CASA
+        text: "AJUDAR NO ESTANDE DO CAMPUS"
         subtext: 
         effect:
           physical: 0
@@ -681,7 +681,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "A FAM\xCDLIA CONTOU COM VOC\xCA."
+        consequence: "VOC\u00ca AJUDOU OS COLEGAS A MONTAR O ESTANDE NO P\u00c1TIO. FEZ COMPANHIA \u00c0 TURMA, MAS PERDEU A DIVIS\u00c3O DO TRABALHO EM SALA."
         provisional: 1
         hidden: 0
     - id: d06_tarde
@@ -807,12 +807,12 @@ MonoBehaviour:
     - id: d07_manha
       day: 7
       stage: 0
-      context: "METADE DO CAMINHO. O CANSA\xC7O APARECE E O CINEMA EST\xC1 COM SESS\xC3O CEDO."
+      context: "METADE DO CAMINHO. O CANSA\u00c7O APARECE E O CINECLUBE DO CAMPUS TEM UMA SESS\u00c3O NO HOR\u00c1RIO DA AULA."
       characters:
       - A
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -2
@@ -826,7 +826,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: CINEMA SEM CULPA
+        text: "IR AO CINECLUBE DO CAMPUS"
         subtext: 
         effect:
           physical: 1
@@ -836,7 +836,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: DUAS HORAS EM OUTRO MUNDO.
+        consequence: "VOC\u00ca VIU UM FILME NO CINECLUBE DO CAMPUS. POR DUAS HORAS, ESQUECEU A PRESS\u00c3O E TAMB\u00c9M A AULA."
         provisional: 1
         hidden: 0
     - id: d07_tarde
@@ -926,12 +926,12 @@ MonoBehaviour:
     - id: d08_manha
       day: 8
       stage: 0
-      context: "ASSUNTO NOVO E DIF\xCDCIL. A BIBLIOTECA \xC9 UMA ALTERNATIVA SILENCIOSA."
+      context: "ASSUNTO NOVO E DIF\u00cdCIL. NO CAMPUS, A BIBLIOTECA \u00c9 UMA ALTERNATIVA SILENCIOSA \u00c0 SALA DE AULA."
       characters:
       - B
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -4
@@ -945,7 +945,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: "BIBLIOTECA EM SIL\xCANCIO"
+        text: "BIBLIOTECA EM SIL\u00caNCIO"
         subtext: 
         effect:
           physical: 0
@@ -955,7 +955,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "POUCA CONVERSA E ALGUMAS P\xC1GINAS VENCIDAS."
+        consequence: "VOC\u00ca FICOU NA BIBLIOTECA DO CAMPUS. VENCEU ALGUMAS P\u00c1GINAS SOZINHO, MAS PERDEU A EXPLICA\u00c7\u00c3O DO ASSUNTO NOVO."
         provisional: 1
         hidden: 0
     - id: d08_tarde
@@ -1045,12 +1045,12 @@ MonoBehaviour:
     - id: d09_manha
       day: 9
       stage: 0
-      context: "PRAZO APERTADO PARA AMANH\xC3. A AULA AJUDA, MAS A ENTREGA N\xC3O SE FAZ SOZINHA."
+      context: "PRAZO APERTADO PARA AMANH\u00c3. NO CAMPUS, A AULA AJUDA, MAS O LABORAT\u00d3RIO EST\u00c1 ABERTO PARA TERMINAR A ENTREGA."
       characters:
       - C
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -1
@@ -1064,7 +1064,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: VIRAR NO TRABALHO
+        text: "TRABALHAR NO LABORAT\u00d3RIO"
         subtext: 
         effect:
           physical: -6
@@ -1074,7 +1074,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "O TRABALHO ANDOU. O PESCO\xC7O TRAVOU."
+        consequence: "VOC\u00ca PASSOU A MANH\u00c3 NO LABORAT\u00d3RIO DO CAMPUS. O TRABALHO ANDOU E O PESCO\u00c7O TRAVOU, MAS VOC\u00ca PERDEU A AULA."
         provisional: 1
         hidden: 0
     - id: d09_tarde
@@ -1199,12 +1199,12 @@ MonoBehaviour:
     - id: d10_manha
       day: 10
       stage: 0
-      context: "DEVOLUTIVA DO NAKARA. OUVIR AS CR\xCDTICAS PODE ENSINAR OU AZEDAR O DIA."
+      context: "DEVOLUTIVA DO NAKARA. NO CAMPUS, D\u00c1 PARA OUVIR AS CR\u00cdTICAS EM SALA OU PROLONGAR O PAPO NA CANTINA."
       characters:
       - A
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -3
@@ -1218,7 +1218,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: "CAF\xC9 DEMORADO"
+        text: "CAF\u00c9 NA CANTINA"
         subtext: 
         effect:
           physical: -1
@@ -1228,7 +1228,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "UM CAF\xC9 SEM PRESSA E UM PAPO \xC0 TOA."
+        consequence: "VOC\u00ca TOMOU UM CAF\u00c9 DEMORADO COM A TURMA NA CANTINA. O PAPO RENDEU, MAS A DEVOLUTIVA EM SALA PASSOU SEM VOC\u00ca."
         provisional: 1
         hidden: 0
     - id: d10_tarde
@@ -1318,12 +1318,12 @@ MonoBehaviour:
     - id: d11_manha
       day: 11
       stage: 0
-      context: "\xDALTIMO ASSUNTO DA PROVA. SUAS P\xC1LPEBRAS PESAM TONELADAS."
+      context: "\u00daLTIMO ASSUNTO DA PROVA. SUAS P\u00c1LPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS EST\u00c1 TRANQUILO."
       characters:
       - B
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -5
@@ -1337,7 +1337,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: TIRAR UM COCHILO
+        text: "FAZER UMA PAUSA NO JARDIM"
         subtext: 
         effect:
           physical: 5
@@ -1347,7 +1347,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "VOC\xCA ACORDOU SEM SABER O ANO, MAS DESCANSADO."
+        consequence: "VOC\u00ca FEZ UMA PAUSA NO JARDIM DO CAMPUS E CONVERSOU COM QUEM PASSAVA. RECUPEROU O F\u00d4LEGO, MAS PERDEU O \u00daLTIMO ASSUNTO."
         provisional: 1
         hidden: 0
     - id: d11_tarde
@@ -1437,12 +1437,12 @@ MonoBehaviour:
     - id: d12_manha
       day: 12
       stage: 0
-      context: "REVIS\xC3O COLETIVA EM SALA. TEM VIDEOAULA SALVA PARA ASSISTIR DE PIJAMA."
+      context: "REVIS\u00c3O COLETIVA EM SALA. NO CAMPUS, TAMB\u00c9M D\u00c1 PARA VER A VIDEOAULA COM FONES NA BIBLIOTECA."
       characters:
       - C
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -5
@@ -1456,7 +1456,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: VER VIDEOAULA
+        text: "VER VIDEOAULA NA BIBLIOTECA"
         subtext: 
         effect:
           physical: -2
@@ -1466,7 +1466,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: NO SEU RITMO, COM PAUSAS ILIMITADAS.
+        consequence: "VOC\u00ca ASSISTIU \u00c0 VIDEOAULA COM FONES NA BIBLIOTECA DO CAMPUS. SEGUIU NO SEU RITMO, MAS FICOU DE FORA DA REVIS\u00c3O COM A TURMA."
         provisional: 1
         hidden: 0
     - id: d12_tarde
@@ -1589,12 +1589,12 @@ MonoBehaviour:
     - id: d13_manha
       day: 13
       stage: 0
-      context: "DESPEDIDA DA TURMA NO P\xC1TIO. A CIDADE TAMB\xC9M MERECE UM PASSEIO."
+      context: "DESPEDIDA DA TURMA NO P\u00c1TIO DO CAMPUS. A \u00daLTIMA AULA DO DIA DISPUTA ESPA\u00c7O COM UM PASSEIO PELOS JARDINS."
       characters:
       - A
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -5
@@ -1608,7 +1608,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: PASSEAR PELA CIDADE
+        text: "PASSEAR PELOS JARDINS"
         subtext: 
         effect:
           physical: 0
@@ -1618,7 +1618,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "A CABE\xC7A AREJOU ENTRE UMA PRA\xC7A E OUTRA."
+        consequence: "VOC\u00ca PASSEOU PELOS JARDINS DO CAMPUS COM ALGUNS COLEGAS. A CABE\u00c7A AREJOU, MAS VOC\u00ca PERDEU A AULA."
         provisional: 1
         hidden: 0
     - id: d13_tarde
@@ -1711,12 +1711,12 @@ MonoBehaviour:
     - id: d14_manha
       day: 14
       stage: 0
-      context: "V\xC9SPERA DA PROVA. \xDALTIMA AULA, OU UMA MANH\xC3 PARA RESPIRAR."
+      context: "V\u00c9SPERA DA PROVA. NO CAMPUS, D\u00c1 PARA ASSISTIR \u00c0 \u00daLTIMA AULA OU ORGANIZAR O MATERIAL EM UM CANTO TRANQUILO."
       characters:
       - B
       alternatives:
       - id: aula
-        text: IR PARA FACULDADE
+        text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
           physical: -1
@@ -1730,7 +1730,7 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: faltar
-        text: RESPIRAR E ORGANIZAR
+        text: "ORGANIZAR O MATERIAL"
         subtext: 
         effect:
           physical: 1
@@ -1740,7 +1740,7 @@ MonoBehaviour:
         minigame: 0
         tags:
         - faltar
-        consequence: "MOCHILA PRONTA, CANETA CONFERIDA, CORA\xC7\xC3O MENOS ACELERADO."
+        consequence: "VOC\u00ca CONFERIU CANETAS E ANOTA\u00c7\u00d5ES EM UMA MESA DO CAMPUS. O CORA\u00c7\u00c3O DESACELEROU, MAS A \u00daLTIMA REVIS\u00c3O EM SALA FICOU PARA TR\u00c1S."
         provisional: 1
         hidden: 0
     - id: d14_tarde

@@ -39,7 +39,7 @@ namespace AmanhaEuEstudo.EditorTools
         // PLACEHOLDER balance values for testing only; real numbers are pending team decision (G03).
         private static readonly ChoiceSpec[] Specs =
         {
-            new ChoiceSpec { id = "go_to_college", name = "Ir para a faculdade", periods = PeriodMask.Morning,
+            new ChoiceSpec { id = "go_to_college", name = "Ir ao campus", periods = PeriodMask.Morning,
                 availability = ChoiceAvailability.RestedOnly,
                 deltas = new[] { D(StatType.Intelligence, CollegeIntelligence), D(StatType.Psychological, -2) } },
             new ChoiceSpec { id = "go_tired", name = "Ir mesmo cansado", periods = PeriodMask.Morning,
@@ -47,7 +47,7 @@ namespace AmanhaEuEstudo.EditorTools
                 deltas = new[] { D(StatType.Intelligence, CollegeIntelligence), D(StatType.Health, -5), D(StatType.Psychological, -5) },
                 gainFactors = new[] { new StatFactor(StatType.Intelligence, B12Menu.GoTiredIntelligenceFactor) },
                 forceMaxDifficulty = true },
-            new ChoiceSpec { id = "skip_and_sleep", name = "Faltar e dormir", periods = PeriodMask.Morning,
+            new ChoiceSpec { id = "skip_and_sleep", name = "Fazer uma pausa no jardim", periods = PeriodMask.Morning,
                 availability = ChoiceAvailability.ExhaustedOnly,
                 deltas = new[] { D(StatType.Health, B12Menu.SkipAndSleepHealth), D(StatType.Psychological, 3), D(StatType.Intelligence, -5) },
                 debtDelta = B12Menu.SkipAndSleepDebt },

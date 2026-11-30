@@ -23,9 +23,9 @@ MonoBehaviour:
     phonePosition: {x: -301, y: -111}
     bubbles:
     - choiceId: go_to_college
-      text: 'IR PARA
+      text: 'IR AO
 
-        FACULDADE'
+        CAMPUS'
       subtext: 
     - choiceId: go_tired
       text: 'IR MESMO
@@ -33,9 +33,9 @@ MonoBehaviour:
         CANSADO'
       subtext: 
     - choiceId: skip_and_sleep
-      text: 'FALTAR E
+      text: 'PAUSA NO
 
-        DORMIR'
+        JARDIM'
       subtext: 
     bubblePositions:
     - {x: 462, y: 260}

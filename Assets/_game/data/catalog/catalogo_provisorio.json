@@ -45,7 +45,7 @@
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-3, 3, -2, 3],
           "minigame": "aula",
           "tags": [
@@ -135,14 +135,14 @@
       "id": "d02_manha",
       "dia": 2,
       "estagio": "manha",
-      "contexto": "O PROF. NAKARA JÁ COBROU A PRIMEIRA LISTA. A AULA PROMETE RESPOSTAS, MAS A CAMA CHAMA.",
+      "contexto": "O PROF. NAKARA JÁ COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA.",
       "personagens": [
         "B"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-5, 2, -3, 2],
           "minigame": "aula",
           "tags": [
@@ -153,13 +153,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "DORMIR ATÉ MAIS TARDE",
+          "rotulo": "LANCHAR NA CANTINA",
           "efeito": [3, -1, -1, -1],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "O CORPO AGRADECEU. A CONSCIÊNCIA NEM TANTO.",
+          "consequencia": "VOCÊ LANCHOU NA CANTINA ENQUANTO A AULA PASSAVA. O CORPO AGRADECEU; A LISTA CONTINUOU SEM RESPOSTA.",
           "provisorio": true
         }
       ]
@@ -245,14 +245,14 @@
       "id": "d03_manha",
       "dia": 3,
       "estagio": "manha",
-      "contexto": "A ENTREGA DO TRABALHO FOI ANUNCIADA. DÁ PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA.",
+      "contexto": "A ENTREGA DO TRABALHO FOI ANUNCIADA. NO CAMPUS, DÁ PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA NA BIBLIOTECA.",
       "personagens": [
         "C"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-3, 3, -3, 2],
           "minigame": "aula",
           "tags": [
@@ -263,13 +263,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "ADIANTAR A ENTREGA",
+          "rotulo": "ADIANTAR NA BIBLIOTECA",
           "efeito": [-5, 5, -2, 1],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "VOCÊ ADIANTOU UM PEDAÇO, MAS PERDEU AS REGRAS.",
+          "consequencia": "VOCÊ ADIANTOU UM PEDAÇO DO TRABALHO NA BIBLIOTECA, MAS PERDEU AS REGRAS EXPLICADAS EM SALA.",
           "provisorio": true
         }
       ]
@@ -387,14 +387,14 @@
       "id": "d04_manha",
       "dia": 4,
       "estagio": "manha",
-      "contexto": "O CONTEÚDO ESTÁ ACUMULANDO E O SEU QUARTO TAMBÉM.",
+      "contexto": "O CONTEÚDO ESTÁ ACUMULANDO. NO CAMPUS, DÁ PARA ENTRAR NA AULA OU ORGANIZAR AS ANOTAÇÕES NA BIBLIOTECA.",
       "personagens": [
         "A"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-3, 3, -3, 3],
           "minigame": "aula",
           "tags": [
@@ -405,13 +405,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "ARRUMAR O QUARTO",
+          "rotulo": "ORGANIZAR AS ANOTAÇÕES",
           "efeito": [-3, -6, 0, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "QUARTO EM ORDEM, CABEÇA UM POUCO MAIS LEVE.",
+          "consequencia": "VOCÊ ORGANIZOU AS ANOTAÇÕES NA BIBLIOTECA ENQUANTO A AULA ACONTECIA. A CABEÇA ALIVIOU, MAS O CONTEÚDO NOVO FICOU PARA DEPOIS.",
           "provisorio": true
         }
       ]
@@ -497,14 +497,14 @@
       "id": "d05_manha",
       "dia": 5,
       "estagio": "manha",
-      "contexto": "DIA DE SIMULADO NA SALA. LÁ FORA, UM SOL DE RACHAR.",
+      "contexto": "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS ESTÁ LIVRE.",
       "personagens": [
         "B"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-4, 2, -3, 2],
           "minigame": "aula",
           "tags": [
@@ -515,13 +515,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "CORRER NA PRAIA",
+          "rotulo": "CORRER NA PISTA DO CAMPUS",
           "efeito": [-3, -3, -1, -1],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "SUOR, VENTO E ZERO NOTIFICAÇÕES.",
+          "consequencia": "VOCÊ CORREU NA PISTA DO CAMPUS E ESVAZIOU A CABEÇA. O SIMULADO ACONTECEU SEM VOCÊ.",
           "provisorio": true
         }
       ]
@@ -607,14 +607,14 @@
       "id": "d06_manha",
       "dia": 6,
       "estagio": "manha",
-      "contexto": "AULA DE ORGANIZAÇÃO DO TRABALHO EM GRUPO. EM CASA, PEDIRAM A SUA AJUDA.",
+      "contexto": "AULA DE ORGANIZAÇÃO DO TRABALHO EM GRUPO. NO PÁTIO, COLEGAS PEDEM AJUDA PARA MONTAR UM ESTANDE.",
       "personagens": [
         "C"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-2, 6, -1, 3],
           "minigame": "aula",
           "tags": [
@@ -625,13 +625,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "AJUDAR EM CASA",
+          "rotulo": "AJUDAR NO ESTANDE DO CAMPUS",
           "efeito": [0, -3, 6, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "A FAMÍLIA CONTOU COM VOCÊ.",
+          "consequencia": "VOCÊ AJUDOU OS COLEGAS A MONTAR O ESTANDE NO PÁTIO. FEZ COMPANHIA À TURMA, MAS PERDEU A DIVISÃO DO TRABALHO EM SALA.",
           "provisorio": true
         }
       ]
@@ -749,14 +749,14 @@
       "id": "d07_manha",
       "dia": 7,
       "estagio": "manha",
-      "contexto": "METADE DO CAMINHO. O CANSAÇO APARECE E O CINEMA ESTÁ COM SESSÃO CEDO.",
+      "contexto": "METADE DO CAMINHO. O CANSAÇO APARECE E O CINECLUBE DO CAMPUS TEM UMA SESSÃO NO HORÁRIO DA AULA.",
       "personagens": [
         "A"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-2, 4, -5, 2],
           "minigame": "aula",
           "tags": [
@@ -767,13 +767,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "CINEMA SEM CULPA",
+          "rotulo": "IR AO CINECLUBE DO CAMPUS",
           "efeito": [1, -4, 0, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "DUAS HORAS EM OUTRO MUNDO.",
+          "consequencia": "VOCÊ VIU UM FILME NO CINECLUBE DO CAMPUS. POR DUAS HORAS, ESQUECEU A PRESSÃO E TAMBÉM A AULA.",
           "provisorio": true
         }
       ]
@@ -859,14 +859,14 @@
       "id": "d08_manha",
       "dia": 8,
       "estagio": "manha",
-      "contexto": "ASSUNTO NOVO E DIFÍCIL. A BIBLIOTECA É UMA ALTERNATIVA SILENCIOSA.",
+      "contexto": "ASSUNTO NOVO E DIFÍCIL. NO CAMPUS, A BIBLIOTECA É UMA ALTERNATIVA SILENCIOSA À SALA DE AULA.",
       "personagens": [
         "B"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-4, 4, -5, 5],
           "minigame": "aula",
           "tags": [
@@ -883,7 +883,7 @@
           "tags": [
             "faltar"
           ],
-          "consequencia": "POUCA CONVERSA E ALGUMAS PÁGINAS VENCIDAS.",
+          "consequencia": "VOCÊ FICOU NA BIBLIOTECA DO CAMPUS. VENCEU ALGUMAS PÁGINAS SOZINHO, MAS PERDEU A EXPLICAÇÃO DO ASSUNTO NOVO.",
           "provisorio": true
         }
       ]
@@ -969,14 +969,14 @@
       "id": "d09_manha",
       "dia": 9,
       "estagio": "manha",
-      "contexto": "PRAZO APERTADO PARA AMANHÃ. A AULA AJUDA, MAS A ENTREGA NÃO SE FAZ SOZINHA.",
+      "contexto": "PRAZO APERTADO PARA AMANHÃ. NO CAMPUS, A AULA AJUDA, MAS O LABORATÓRIO ESTÁ ABERTO PARA TERMINAR A ENTREGA.",
       "personagens": [
         "C"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-1, 3, -3, 4],
           "minigame": "aula",
           "tags": [
@@ -987,13 +987,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "VIRAR NO TRABALHO",
+          "rotulo": "TRABALHAR NO LABORATÓRIO",
           "efeito": [-6, 5, -1, 1],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "O TRABALHO ANDOU. O PESCOÇO TRAVOU.",
+          "consequencia": "VOCÊ PASSOU A MANHÃ NO LABORATÓRIO DO CAMPUS. O TRABALHO ANDOU E O PESCOÇO TRAVOU, MAS VOCÊ PERDEU A AULA.",
           "provisorio": true
         }
       ]
@@ -1110,14 +1110,14 @@
       "id": "d10_manha",
       "dia": 10,
       "estagio": "manha",
-      "contexto": "DEVOLUTIVA DO NAKARA. OUVIR AS CRÍTICAS PODE ENSINAR OU AZEDAR O DIA.",
+      "contexto": "DEVOLUTIVA DO NAKARA. NO CAMPUS, DÁ PARA OUVIR AS CRÍTICAS EM SALA OU PROLONGAR O PAPO NA CANTINA.",
       "personagens": [
         "A"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-3, 1, -1, 4],
           "minigame": "aula",
           "tags": [
@@ -1128,13 +1128,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "CAFÉ DEMORADO",
+          "rotulo": "CAFÉ NA CANTINA",
           "efeito": [-1, 0, 4, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "UM CAFÉ SEM PRESSA E UM PAPO À TOA.",
+          "consequencia": "VOCÊ TOMOU UM CAFÉ DEMORADO COM A TURMA NA CANTINA. O PAPO RENDEU, MAS A DEVOLUTIVA EM SALA PASSOU SEM VOCÊ.",
           "provisorio": true
         }
       ]
@@ -1220,14 +1220,14 @@
       "id": "d11_manha",
       "dia": 11,
       "estagio": "manha",
-      "contexto": "ÚLTIMO ASSUNTO DA PROVA. SUAS PÁLPEBRAS PESAM TONELADAS.",
+      "contexto": "ÚLTIMO ASSUNTO DA PROVA. SUAS PÁLPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS ESTÁ TRANQUILO.",
       "personagens": [
         "B"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-5, 1, -1, 4],
           "minigame": "aula",
           "tags": [
@@ -1238,13 +1238,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "TIRAR UM COCHILO",
+          "rotulo": "FAZER UMA PAUSA NO JARDIM",
           "efeito": [5, -3, 1, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "VOCÊ ACORDOU SEM SABER O ANO, MAS DESCANSADO.",
+          "consequencia": "VOCÊ FEZ UMA PAUSA NO JARDIM DO CAMPUS E CONVERSOU COM QUEM PASSAVA. RECUPEROU O FÔLEGO, MAS PERDEU O ÚLTIMO ASSUNTO.",
           "provisorio": true
         }
       ]
@@ -1330,14 +1330,14 @@
       "id": "d12_manha",
       "dia": 12,
       "estagio": "manha",
-      "contexto": "REVISÃO COLETIVA EM SALA. TEM VIDEOAULA SALVA PARA ASSISTIR DE PIJAMA.",
+      "contexto": "REVISÃO COLETIVA EM SALA. NO CAMPUS, TAMBÉM DÁ PARA VER A VIDEOAULA COM FONES NA BIBLIOTECA.",
       "personagens": [
         "C"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-5, 5, -1, 2],
           "minigame": "aula",
           "tags": [
@@ -1348,13 +1348,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "VER VIDEOAULA",
+          "rotulo": "VER VIDEOAULA NA BIBLIOTECA",
           "efeito": [-2, -4, -6, 1],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "NO SEU RITMO, COM PAUSAS ILIMITADAS.",
+          "consequencia": "VOCÊ ASSISTIU À VIDEOAULA COM FONES NA BIBLIOTECA DO CAMPUS. SEGUIU NO SEU RITMO, MAS FICOU DE FORA DA REVISÃO COM A TURMA.",
           "provisorio": true
         }
       ]
@@ -1469,14 +1469,14 @@
       "id": "d13_manha",
       "dia": 13,
       "estagio": "manha",
-      "contexto": "DESPEDIDA DA TURMA NO PÁTIO. A CIDADE TAMBÉM MERECE UM PASSEIO.",
+      "contexto": "DESPEDIDA DA TURMA NO PÁTIO DO CAMPUS. A ÚLTIMA AULA DO DIA DISPUTA ESPAÇO COM UM PASSEIO PELOS JARDINS.",
       "personagens": [
         "A"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-5, 5, -4, 5],
           "minigame": "aula",
           "tags": [
@@ -1487,13 +1487,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "PASSEAR PELA CIDADE",
+          "rotulo": "PASSEAR PELOS JARDINS",
           "efeito": [0, -5, 2, -2],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "A CABEÇA AREJOU ENTRE UMA PRAÇA E OUTRA.",
+          "consequencia": "VOCÊ PASSEOU PELOS JARDINS DO CAMPUS COM ALGUNS COLEGAS. A CABEÇA AREJOU, MAS VOCÊ PERDEU A AULA.",
           "provisorio": true
         }
       ]
@@ -1582,14 +1582,14 @@
       "id": "d14_manha",
       "dia": 14,
       "estagio": "manha",
-      "contexto": "VÉSPERA DA PROVA. ÚLTIMA AULA, OU UMA MANHÃ PARA RESPIRAR.",
+      "contexto": "VÉSPERA DA PROVA. NO CAMPUS, DÁ PARA ASSISTIR À ÚLTIMA AULA OU ORGANIZAR O MATERIAL EM UM CANTO TRANQUILO.",
       "personagens": [
         "B"
       ],
       "alternativas": [
         {
           "id": "aula",
-          "rotulo": "IR PARA FACULDADE",
+          "rotulo": "ASSISTIR À AULA",
           "efeito": [-1, 5, -2, 5],
           "minigame": "aula",
           "tags": [
@@ -1600,13 +1600,13 @@
         },
         {
           "id": "faltar",
-          "rotulo": "RESPIRAR E ORGANIZAR",
+          "rotulo": "ORGANIZAR O MATERIAL",
           "efeito": [1, -7, -4, 0],
           "minigame": "nenhum",
           "tags": [
             "faltar"
           ],
-          "consequencia": "MOCHILA PRONTA, CANETA CONFERIDA, CORAÇÃO MENOS ACELERADO.",
+          "consequencia": "VOCÊ CONFERIU CANETAS E ANOTAÇÕES EM UMA MESA DO CAMPUS. O CORAÇÃO DESACELEROU, MAS A ÚLTIMA REVISÃO EM SALA FICOU PARA TRÁS.",
           "provisorio": true
         }
       ]

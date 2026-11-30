@@ -99,7 +99,7 @@ namespace AmanhaEuEstudo.EditorTools
                 },
                 events = new[]
                 {
-                    Event("d01_manha", DayStage.Morning, "aula", "IR PARA FACULDADE",
+                    Event("d01_manha", DayStage.Morning, "aula", "ASSISTIR À AULA",
                         new EffectVector(-3, 3, -2, 3), MinigameKind.Lesson),
                     Event("d01_tarde", DayStage.Afternoon, "estudar", "ESTUDAR",
                         new EffectVector(-2, 5, -3, 8), MinigameKind.None, "estudo"),

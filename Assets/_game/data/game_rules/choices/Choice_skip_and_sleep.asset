@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Choice_skip_and_sleep
   m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.ChoiceData
   id: skip_and_sleep
-  displayName: Faltar e dormir
+  displayName: Fazer uma pausa no jardim
   periods: 1
   availability: 2
   deltas:

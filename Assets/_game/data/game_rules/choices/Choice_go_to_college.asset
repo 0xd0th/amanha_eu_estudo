@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Choice_go_to_college
   m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.ChoiceData
   id: go_to_college
-  displayName: Ir para a faculdade
+  displayName: Ir ao campus
   periods: 1
   availability: 1
   deltas:
