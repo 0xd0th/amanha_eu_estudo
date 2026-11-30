@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/_game/scenes/Chefe.unity
     guid: 6f091617292409046a3e1e3cea7b0787
   - enabled: 1
+    path: Assets/_game/scenes/09_ending.unity
+    guid: 9542b9e3ac3ba4d839f983f0d3dca4bd
+  - enabled: 1
     path: Assets/_game/scenes/01_init_screen.unity
     guid: 95aab103dfcd1480285f66b0f1e13c2f
   m_configObjects:

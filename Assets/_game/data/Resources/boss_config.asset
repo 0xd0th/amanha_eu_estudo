@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80afa3c84ac5476dbddb1ef03a5a21bb, type: 3}
+  m_Name: boss_config
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.BossConfig
+  rules:
+    multiplierAtNoStudy: 1.7
+    multiplierAtFullStudy: 1.45
+  vitality: 100
+  strength: 100
+  intelligence: 100
+  examScene: Chefe
+  endingScene: 09_ending
+  bossObjectName: Chefe
+  bossArt:
+    catalog: {fileID: 11400000, guid: 596aa9d421123434eaecec37fcf5cd0d, type: 2}
+    slotId: boss_nakara
+  introPrefab: {fileID: 3659019911606027951, guid: bac4ddab990af4ec1b0d61e895fcf6e4, type: 3}
+  introDuration: 3.5
+  resultDelay: 2
+  introTitle: "DIA DA AVALIA\xC7\xC3O MAIS TEMIDA"
+  victoryLog: "VOC\xCA VENCEU A PROVA!"
+  defeatLog: "VOC\xCA REPROVOU."

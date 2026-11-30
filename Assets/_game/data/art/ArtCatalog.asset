@@ -555,3 +555,39 @@ MonoBehaviour:
     sprite: {fileID: 0}
     placeholderColor: {r: 0.95, g: 0.75, b: 0.2, a: 1}
     legacySprite: {fileID: 0}
+  - id: boss_nakara
+    description: "Prof. Nakara. DIVERG\xCANCIA: o quadro 63 mostra tronco nu com faixa vermelha; o GDD descreve camisa regata e caneta vermelha"
+    whereUsed: prova e finais
+    size: {x: 400, y: 600}
+    frame: 63
+    kind: 1
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.35, g: 0.62, b: 0.45, a: 1}
+    legacySprite: {fileID: 0}
+  - id: boss.final_day_background
+    description: "Fundo vermelho do dia da avalia\xE7\xE3o"
+    whereUsed: antes da prova
+    size: {x: 1920, y: 1080}
+    frame: 62
+    kind: 3
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.91, g: 0.28, b: 0.3, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ending.victory_background
+    description: "Fundo do final de aprova\xE7\xE3o"
+    whereUsed: 09_ending
+    size: {x: 1920, y: 1080}
+    frame: '-'
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}
+  - id: ending.defeat_background
+    description: "Fundo do final de reprova\xE7\xE3o"
+    whereUsed: 09_ending
+    size: {x: 1920, y: 1080}
+    frame: '-'
+    kind: 0
+    sprite: {fileID: 0}
+    placeholderColor: {r: 0.24, g: 0.28, b: 0.4, a: 1}
+    legacySprite: {fileID: 0}

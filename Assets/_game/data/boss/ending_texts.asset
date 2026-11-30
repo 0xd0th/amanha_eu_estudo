@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82fef0d89f8f4202a2206a5a7a6f7fea, type: 3}
+  m_Name: ending_texts
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.EndingTexts
+  victory:
+    title: APROVADO!
+    body: "O NAKARA LEU A PROVA DUAS VEZES, SUSPIROU E ASSINOU: \"DESTA VEZ PASSA\". [JOGADOR], VOC\xCA COMEMOROU T\xC3O ALTO QUE PERDEU A CARONA."
+    background:
+      catalog: {fileID: 11400000, guid: 596aa9d421123434eaecec37fcf5cd0d, type: 2}
+      slotId: ending.victory_background
+  defeat:
+    title: REPROVADO
+    body: "O NAKARA CARIMBOU \"AT\xC9 SEMESTRE QUE VEM\". [JOGADOR], PELO MENOS A MAT\xC9RIA VOC\xCA J\xC1 CONHECE. MAIS OU MENOS. AMANH\xC3 VOC\xCA ESTUDA."
+    background:
+      catalog: {fileID: 11400000, guid: 596aa9d421123434eaecec37fcf5cd0d, type: 2}
+      slotId: ending.defeat_background
+  summary:
+    header: RESUMO DOS 14 DIAS
+    lessons: 'AULAS: {0}   FALTAS: {1}'
+    quiz: 'ACERTOS NO QUIZ: {0} DE {1}'
+    study: 'TARDES DE ESTUDO: {0}'
+    workouts: "TREINOS: {0}   CONCLU\xCDDOS: {1}"
+    social: "ENCONTROS E SA\xCDDAS: {0}"
+    sleep: 'NOITES DORMIDAS CEDO: {0}'
+    combos: "REVIS\xD5ES INTERROMPIDAS: {0}"
+    meters: "COMO VOC\xCA CHEGOU NA PROVA"
+    extras: NOS DIAS COMPLICADOS
+    route: SEU CAMINHO
+    routeDay: 'DIA {0}: {1}'
+  playAgain: JOGAR DE NOVO
+  backToMenu: VOLTAR AO MENU

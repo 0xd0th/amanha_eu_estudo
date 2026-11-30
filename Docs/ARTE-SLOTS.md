@@ -8,8 +8,12 @@ Gerado por `Tools/Amanhã eu estudo/Arte/Gerar Docs/ARTE-SLOTS.md`. Para trocar 
 | `aula.focus_fill` | Preenchimento da barra de foco | aula (fora do fluxo) | 400×40 | 36 | vazio |
 | `aula.focus_track` | Trilho da barra de foco | aula (fora do fluxo) | 400×40 | 36 | vazio |
 | `aula.monitor` | Monitor | aula (fora do fluxo) | 128×128 | 36 | vazio |
+| `boss.final_day_background` | Fundo vermelho do dia da avaliação | antes da prova | 1920×1080 | 62 | vazio |
+| `boss_nakara` | Prof. Nakara. DIVERGÊNCIA: o quadro 63 mostra tronco nu com faixa vermelha; o GDD descreve camisa regata e caneta vermelha | prova e finais | 400×600 | 63 | vazio |
 | `doom.background` | Fundo do doomscrolling | doomscroll (fora do fluxo) | 1920×1080 | 54 | vazio |
 | `doom.symbol` | Símbolo zZ | doomscroll (fora do fluxo) | 128×128 | 53 | vazio |
+| `ending.defeat_background` | Fundo do final de reprovação | 09_ending | 1920×1080 | - | vazio |
+| `ending.victory_background` | Fundo do final de aprovação | 09_ending | 1920×1080 | - | vazio |
 | `gym.machine_dumbbell` | Halteres | academia | 128×128 | 40 | vazio |
 | `gym.machine_fly` | Voador | academia | 128×128 | 40 | vazio |
 | `gym.machine_treadmill` | Esteira | academia | 128×128 | 40 | vazio |
