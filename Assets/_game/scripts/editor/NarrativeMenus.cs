@@ -1,4 +1,3 @@
-using AmanhaEuEstudo.Gameplay;
 using AmanhaEuEstudo.Core;
 using AmanhaEuEstudo.Flow;
 using UnityEditor;
@@ -11,7 +10,7 @@ namespace AmanhaEuEstudo.EditorTools
         [MenuItem("Tools/Amanhã eu estudo/Apresentação/Selecionar tutorial")]
         public static void SelectTutorial()
         {
-            Selection.activeObject = Resources.Load<PhoneTutorialDefinition>("phone_tutorial");
+            Selection.activeObject = Resources.Load<TutorialConfig>(TutorialConfig.ResourceName);
             if (Selection.activeObject != null) EditorGUIUtility.PingObject(Selection.activeObject);
         }
         [MenuItem("Tools/Amanhã eu estudo/Apresentação/Validar conteúdo da partida")]

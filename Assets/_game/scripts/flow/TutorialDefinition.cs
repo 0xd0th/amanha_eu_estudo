@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AmanhaEuEstudo.Flow
 {
     [Serializable]
-    public class TutorialPage
+    public class ContextualTutorialPage
     {
         public string title;
         [TextArea(3, 8)] public string text;
@@ -17,9 +17,9 @@ namespace AmanhaEuEstudo.Flow
         public string id;
         public int day = 1;
         public DayStage stage;
-        public TutorialPage[] pages = new TutorialPage[0];
+        public ContextualTutorialPage[] pages = new ContextualTutorialPage[0];
     }
-    [CreateAssetMenu(fileName = "opening_tutorial", menuName = "Amanhã eu estudo/Tutorial")]
+    [CreateAssetMenu(fileName = "opening_tutorial", menuName = "Amanhã eu estudo/Tutorial contextual")]
     public class TutorialDefinition : ScriptableObject
     {
         public TutorialSection[] sections = new TutorialSection[0];

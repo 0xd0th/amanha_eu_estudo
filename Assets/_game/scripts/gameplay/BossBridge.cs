@@ -16,6 +16,7 @@ namespace AmanhaEuEstudo.Gameplay
         private TurnBasedManager combat;
         private bool armed;
         private bool finished;
+        private TutorialConfig tutorial;
 
         // Called right after the scene loads, before the Start of its scripts.
         public static void TryAttach(Scene scene, GameRoot root)
@@ -68,6 +69,33 @@ namespace AmanhaEuEstudo.Gameplay
             slot.SetSlot(config.bossArt.catalog, config.bossArt.slotId);
         }
 
+        // Import only the exam tutorial; keep nova-mecanica's boss art, UI and combat rules.
+        private IEnumerator Explain()
+        {
+            yield return new WaitUntil(() => !flow.IsBlocked);
+            if (finished || !flow.BeginTutorial()) yield break;
+            var texts = new BossHudTexts();
+            tutorial = ScriptableObject.CreateInstance<TutorialConfig>();
+            tutorial.title = texts.tutorialTitle;
+            tutorial.startLabel = texts.tutorialStart;
+            tutorial.pages = new TutorialPage[texts.tutorial.Length];
+            int study = flow.Manager.Match.Get(Core.Meter.Study);
+            for (int i = 0; i < texts.tutorial.Length; i++)
+            {
+                var page = texts.tutorial[i];
+                tutorial.pages[i] = new TutorialPage(page.title, string.Format(page.text, study,
+                    Mathf.CeilToInt(combat.bossMaxHealth), Mathf.CeilToInt(combat.maxHealth),
+                    Mathf.CeilToInt(combat.maxFocus)), false);
+            }
+            var view = TutorialView.Show(tutorial, combat.healthText != null ? combat.healthText.font : null);
+            yield return new WaitUntil(() => view == null);
+            flow.EndTutorial();
+        }
+        private void OnDestroy()
+        {
+            if (tutorial != null) Destroy(tutorial);
+        }
+
         private IEnumerator AbortWhenReady()
         {
             yield return new WaitUntil(() => !flow.IsBlocked);
@@ -82,6 +110,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (!armed)
             {
                 armed = combat.currentHealth > 0f && combat.bossCurrentHealth > 0f;
+                if (armed) StartCoroutine(Explain());
                 return;
             }
             var outcome = BattleWatch.Check(combat.currentHealth, combat.bossCurrentHealth);

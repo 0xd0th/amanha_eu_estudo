@@ -2,26 +2,17 @@
 
 ## Fluxo do novo jogo
 
-Nome → tutorial do telefone → cutscene “14 DIAS ANTES...” → `02_home` → ir à faculdade → interação no campus → escolha da atividade. “Continuar” não passa pelo tutorial de abertura.
+Nome → cutscene “14 DIAS ANTES...” → `02_home` → cartão do dia 1 → tutorial de `feature/esqueleto-jogo` → contexto → ida à faculdade. O tutorial anterior no telefone foi substituído pelo tutorial dessa branch, incluindo sua posição no fluxo.
 
-O tutorial instancia o prefab atual `Assets/_game/prefabs/ui/phone_home.prefab`, sem alterar o original. Exibe fundo escurecido, indicadores à esquerda, telefone ao centro, título amarelo e explicações à direita. Os aplicativos são demonstrativos: não aplicam decisões durante a apresentação. Os percentuais do telefone são 50/50/50, compatíveis com o início da partida; o calendário mostra 14 dias.
-
-O texto usa digitação com TextMeshPro. Clique em CONTINUAR, Enter ou Espaço: primeiro revela a frase inteira; depois avança. O último avanço inicia a cutscene. Esc cancela o novo jogo e volta ao menu principal, sem escrever ou apagar o save existente. Durante a partida, Esc continua abrindo a pausa, que oferece voltar ao menu.
+O tutorial usa cartões de texto com PRÓXIMO, PULAR e COMEÇAR. Nas páginas do HUD, ilumina o próprio prefab compartilhado e apresenta legendas junto às barras e ao calendário. Esc abre a pausa; ao fechar a pausa, o tutorial continua. Não consome turno nem altera os medidores. Continuar não repete o tutorial, mesmo quando o save é da primeira manhã.
 
 ## Editar o tutorial
 
-Abra `Assets/_game/data/Resources/phone_tutorial.asset` ou use **Tools > Amanhã eu estudo > Apresentação > Selecionar tutorial**.
+Abra `Assets/_game/data/Resources/tutorial.asset` ou use **Tools > Amanhã eu estudo > Apresentação > Selecionar tutorial**. Edite os títulos, páginas, legendas e botões. `Show Hud` indica as páginas que destacam a HUD.
 
-- `Phone Prefab`: referência ao telefone compartilhado; suas alterações de sprites serão usadas nas próximas instâncias.
-- `Background`: fundo estático substituível.
-- `Font`: fonte TextMeshPro; configurada como `pressstart2p_tmp`.
-- `Indicator Sprites` e `Indicator Labels`: indicadores e legendas, na ordem psicológico, social, físico, calendário, conteúdo, personagem.
-- `Pages`: textos das páginas. Distribua explicações longas entre páginas para manter a leitura confortável.
-- `Characters Per Second`: velocidade de digitação; zero revela imediatamente.
+`TutorialConfig`, `TutorialRule` e `TutorialView` vieram de `feature/esqueleto-jogo`. Os ganchos de início/fim foram adaptados ao controlador de partida de nova-mecanica. O tutorial da prova usa o mesmo apresentador e os textos de `BossHudTexts`; o visual e as regras do boss continuam sendo os de nova-mecanica.
 
-`PhoneTutorialView.cs` controla a apresentação e sua composição visual. `TitleScreenView.cs` conecta sua conclusão à cutscene. A conclusão é registrada como `phone_opening` no progresso da partida; um novo jogo apresenta o tutorial novamente.
-
-As antigas explicações contextuais por turno foram desativadas: `opening_tutorial.asset` mantém a lista `sections` vazia. A infraestrutura continua disponível para futuras orientações pontuais, sem repetir a abertura atual.
+A antiga apresentação `PhoneTutorialView` e seu asset foram removidos. O tutorial contextual opcional continua disponível em `opening_tutorial.asset`, atualmente sem seções. Seu tipo de página foi renomeado para `ContextualTutorialPage`, evitando conflito com `TutorialPage` importado; os campos serializados são os mesmos.
 
 ## Conteúdo da partida
 
@@ -57,7 +48,7 @@ As aulas usam as duas perguntas do dia do catálogo importado. O banco está no 
 
 O save formato 2 recebe um campo opcional `presentation`, sem invalidar os saves antigos. Ele contém IDs de seções de tutorial concluídas, dias de conversas concluídas e IDs de contextos de eventos já lidos. As listas são copiadas ao capturar o save para não compartilhar estado mutável.
 
-Novo jogo limpa o progresso de apresentação e apresenta o tutorial antes da cutscene. Continuar restaura as seções e conversas concluídas. Se sair antes de terminar uma seção/conversa, ela recomeça do início; não é salvo o cursor de cada fala. Saves antigos sem esse campo continuam funcionando; carregar uma partida não inicia o tutorial de novo jogo.
+Novo jogo limpa o progresso de apresentação e apresenta o tutorial após a cutscene e o cartão da primeira manhã. Continuar restaura as seções e conversas concluídas. Se sair antes de terminar uma seção/conversa, ela recomeça do início; não é salvo o cursor de cada fala. Saves antigos sem esse campo continuam funcionando; carregar uma partida não inicia o tutorial de novo jogo.
 
 O arquivo de save continua sendo escrito somente ao confirmar salvar. A estrutura não altera essa política nem apaga saves existentes.
 
@@ -81,6 +72,6 @@ Em 29/11/2026, a suíte EditMode passou com **355 testes, zero falhas** em uma c
 
 Essa validação não inclui revisão visual da arte nem uma partida completa até o boss. Nenhum gerador de cena ou prefab foi executado no projeto original.
 
-### Revisão do tutorial do telefone
+### Histórico: tutorial do telefone substituído na integração
 
 O teste em execução confirmou o novo jogo com telefone instanciado, digitação, cancelamento e nova tentativa, conclusão sem consumir turnos e início da cutscene somente depois do tutorial. A composição foi conferida em imagem renderizada numa cópia do projeto, sem controlar a tela do usuário. O prefab compartilhado foi preservado.

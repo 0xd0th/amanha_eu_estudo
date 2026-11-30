@@ -37,6 +37,7 @@ namespace AmanhaEuEstudo.Gameplay
         private Action deferredEnd;
         private float timeScaleBeforePause = 1f;
         private bool presentationOpen;
+        private bool tutorialPending, tutorialOpen;
         private bool choosingAtCollege;
         private NarrativePanel narrative;
         private string minigameConsequence;
@@ -114,7 +115,7 @@ namespace AmanhaEuEstudo.Gameplay
         public string PlayerName => profile.Name;
         public bool IsDialogOpen => overlays.Confirm.IsOpen;
         // True while the player must not act on the screen below.
-        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking || introOpen || presentationOpen;
+        public bool IsBlocked => sceneFlow.IsLoading || overlays.IsBlocking || introOpen || presentationOpen || tutorialOpen;
         // Null until the Phase 6 data is built.
         public BossConfig Boss => boss != null ? boss : boss = Resources.Load<BossConfig>(BossConfig.ResourceName);
         public bool IsExamRunning => exam.IsRunning;
@@ -172,6 +173,7 @@ namespace AmanhaEuEstudo.Gameplay
             ResetScreens();
             session.Begin();
             manager.StartNewGame();
+            tutorialPending = true;
         }
 
         // CONTINUAR: loads the save and goes straight to the hub of the saved stage.
@@ -192,11 +194,23 @@ namespace AmanhaEuEstudo.Gameplay
             return true;
         }
 
-        // Cancel only the unplayed new-game presentation. Existing saves are untouched.
-        public void CancelNewGameTutorial()
+        // Tutorial from esqueleto-jogo: once in the first home of each new game, never on continue.
+        public bool ConsumeTutorial()
         {
-            ResetScreens();
-            session.End();
+            bool show = tutorialPending && TutorialRule.AppliesTo(manager.Match);
+            tutorialPending = false;
+            return show;
+        }
+        public bool BeginTutorial()
+        {
+            if (!HasSession || IsBlocked) return false;
+            tutorialOpen = true;
+            return true;
+        }
+        public void EndTutorial()
+        {
+            tutorialOpen = false;
+            PresentationEnded?.Invoke();
         }
 
         public void GoHome()
@@ -215,6 +229,8 @@ namespace AmanhaEuEstudo.Gameplay
             // Static in the pause script: without this the next Esc would "resume" a closed pause.
             PauseManager.isPaused = false;
             periodCardShown = false;
+            tutorialPending = false;
+            tutorialOpen = false;
             introOpen = false;
             exam.Reset();
             ClearMinigame();
@@ -268,7 +284,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             var state = manager.Match;
             if (state == null || !session.IsActive || state.phase != MatchPhase.Playing) return;
-            if (overlays.MatchEnd.IsOpen || presentationOpen) return;
+            if (overlays.MatchEnd.IsOpen || presentationOpen || tutorialOpen) return;
             if (periodCardShown && cardDay == state.day && cardStage == state.stage) return;
             periodCardShown = true;
             cardDay = state.day;
@@ -462,7 +478,8 @@ namespace AmanhaEuEstudo.Gameplay
 
         public void OpenPause()
         {
-            if (!session.IsActive || IsBlocked) return;
+            // Esc may open the pause over the tutorial, as its PAUSA page explains.
+            if (!session.IsActive || sceneFlow.IsLoading || overlays.IsBlocking || introOpen || presentationOpen) return;
             if (!CanPauseHere()) return;
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0f;

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using AmanhaEuEstudo.Art;
 using AmanhaEuEstudo.Core;
@@ -43,8 +44,19 @@ namespace AmanhaEuEstudo.Gameplay
             phone.AppClicked += HandleApp;
             moreButton.onClick.AddListener(HandleMore);
             moreLabel.text = config.moreLabel;
+            if (flow.ConsumeTutorial()) StartCoroutine(ShowTutorial());
             Refresh();
             flow.ShowPeriodCard();
+        }
+
+        private IEnumerator ShowTutorial()
+        {
+            yield return null;
+            yield return new WaitUntil(() => !flow.IsBlocked);
+            if (!flow.BeginTutorial()) yield break;
+            var view = TutorialView.Show(TutorialConfig.LoadOrDefault(), moreLabel.font);
+            yield return new WaitUntil(() => view == null);
+            flow.EndTutorial();
         }
 
         private void OnDestroy()

@@ -31,7 +31,7 @@ namespace AmanhaEuEstudo.Gameplay
                 foreach (var section in tutorial.sections ?? new TutorialSection[0])
                 {
                     if (!TutorialPolicy.ShouldShow(state.day,state.stage,flow.Presentation,section)) continue;
-                    var pages = section.pages ?? new TutorialPage[0];
+                    var pages = section.pages ?? new ContextualTutorialPage[0];
                     for (int i = 0; i < pages.Length; i++)
                     {
                         var page = pages[i]; if (page == null) continue;

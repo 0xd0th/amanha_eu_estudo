@@ -129,27 +129,7 @@ namespace AmanhaEuEstudo.Gameplay
             flow.StartNewGame(nameField.text);
             namePage.SetActive(false);
             homePage.SetActive(false);
-            if (!flow.TryBeginPresentation()) { starting = false; ShowHome(); return; }
-            if (!PhoneTutorialView.Show(flow.transform, completed =>
-            {
-                flow.EndPresentation();
-                if (!completed)
-                {
-                    flow.CancelNewGameTutorial();
-                    starting = false;
-                    ShowHome();
-                    return;
-                }
-                flow.Presentation.CompleteTutorial("phone_opening");
-                flow.CapturePresentation();
-                StartCutscene();
-            }))
-            {
-                flow.EndPresentation();
-                flow.CancelNewGameTutorial();
-                starting = false;
-                ShowHome();
-            }
+            StartCutscene();
         }
     }
 }
