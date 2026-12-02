@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 166fb7c4cc5c243bf929a6409fb19589, type: 3}
+  m_Name: FlowConfig
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.FlowConfig
+  menuScene: 00_opening
+  homeScene: 02_home
+  tutorialScene: 01_tutorial
+  collegeScene: 03_college_interaction
+  saveFileName: save_slot_1.json
+  playerNameMaxLength: 12
+  fadeDuration: 0.35
+  activityFadeDuration: 0.18
+  periodCardDuration: 1.4
+  periodCardFadeDuration: 0.3

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d4b784735b640ac8ec0f47814d3509, type: 3}
+  m_Name: minigame_doomscroll
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
+  sceneName: minigame_doomscroll
+  firstLine: "APERTE <color=#FFD21F>ESPA\xC7O</color> QUANDO AVISTAR O\nS\xCDMBOLO"
+  secondLine: "CASO PERCA 3 SEGUIDOS, VOC\xCA\nPERDER\xC1 O JOGO"
+  icon: {fileID: 21300000, guid: 375b0a02151e94239b43c86da5103b39, type: 3}
+  arrow: {fileID: 5445816058991746285, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
+  key: {fileID: -7278292355324693637, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
+  instructionDuration: 3
+  sceneWaitsDuringInstruction: 0
+  firstLinePosition: {x: 0, y: 402}
+  secondLinePosition: {x: 0, y: -114}
+  iconArea:
+    serializedVersion: 2
+    x: 72
+    y: 144
+    width: 270
+    height: 228
+  arrowArea:
+    serializedVersion: 2
+    x: -24
+    y: -282
+    width: 78
+    height: 120
+  keyArea:
+    serializedVersion: 2
+    x: -24
+    y: -420
+    width: 395
+    height: 108
+  hud: 0
+  skinPrefab: {fileID: 0}
+  scaleSceneCanvas: 0
+  sceneCanvasResolution: {x: 800, y: 600}
+  gym: {fileID: 0}
+  failsInRed: 0
+  redThreshold: 0.25
+  targetThreshold: 0.65

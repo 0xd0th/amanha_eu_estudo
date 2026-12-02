@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b181170f85394d8bbb751f6b68b5859, type: 3}
+  m_Name: DoomscrollConfig
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.DoomscrollConfig
+  duration: 30
+  minGap: 1.2
+  maxGap: 2.5
+  window: 0.9
+  hardWindow: 0.6
+  hardDifficultyLevel: 3
+  maxConsecutiveMisses: 3
+  symbolPositions:
+  - {x: -510, y: 366}
+  - {x: 480, y: 300}
+  - {x: -456, y: -180}
+  - {x: 432, y: -132}
+  missFlash: {r: 1, g: 0, b: 0, a: 0.25}
+  missFlashDuration: 0.15
+  resultTitle: "S\xD3 MAIS UM..."
+  resultClock: 03:00
+  resultVariants:
+  - body: "VOC\xCA PASSOU A NOITE\nVENDO V\xCDDEOS E\nACORDAR\xC1 <color=#FFD21F>EXAUSTO</color>"
+    showPhone: 1
+  - body: "VOC\xCA PASSOU A NOITE\nSCROLLANDO E ACORDAR\xC1\n<color=#FFD21F>EXAUSTO</color>"
+    showPhone: 0
+  resultMinSeconds: 1.5

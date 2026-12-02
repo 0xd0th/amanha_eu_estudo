@@ -1,0 +1,17 @@
+{
+    "name": "AmanhaEuEstudo.Flow",
+    "rootNamespace": "AmanhaEuEstudo.Flow",
+    "references": [
+        "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

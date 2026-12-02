@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41581e1cd15046b49de874c0e041b127, type: 3}
+  m_Name: college_interaction
+  m_EditorClassIdentifier: Assembly-CSharp::AmanhaEuEstudo.Gameplay.CollegeInteractionDefinition
+  arrivalBackground: {fileID: -1844550896686293905, guid: 8872ebd38fa12457880993ad9fafbf22, type: 3}
+  conversationBackground: {fileID: 2077800805520198763, guid: 4737d9aa251354ff1a8e02fd7d388a3e, type: 3}
+  bubble: {fileID: -4005837261221709980, guid: 3e3c0ebcceb554501884a69c5c53d1d2, type: 3}
+  hudPrefab: {fileID: 9100942181649246183, guid: b1f422f54a48a42728112b6e8de87aa9, type: 3}
+  font: {fileID: 11400000, guid: ed0a7bd4b2d5c4115a8e52ecc9c016b8, type: 2}
+  portraits:
+  - speaker: RONALDO
+    portrait: {fileID: -8265830893714198109, guid: 894e121cf77814793bd93a080fbd9ac4, type: 3}
+    responsePortrait: {fileID: 8409514956216504900, guid: f67cd47dd5a4e451dadc472a8ce0a2da, type: 3}
+  - speaker: "FL\xC1VIO"
+    portrait: {fileID: 2275002730657804757, guid: 0911eb1bd35154bb8933b3aa72af03ea, type: 3}
+    responsePortrait: {fileID: 0}
+  - speaker: SKY
+    portrait: {fileID: 3836954968553550457, guid: 230505501087b4170ba761bbee17ab72, type: 3}
+    responsePortrait: {fileID: 0}
+  arrivalDuration: 2.5
+  charactersPerSecond: 32

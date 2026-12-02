@@ -1,0 +1,2366 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8de7d623e83848b6b5d0a9d6ccd6d91, type: 3}
+  m_Name: event_catalog
+  m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.EventCatalog
+  data:
+    catalogId: provisorio_v1
+    tags:
+    - aula
+    - faltar
+    - estudo
+    - academia
+    - encontro
+    - sono
+    - social
+    - sair
+    combos:
+    - id: revisao_interrompida
+      afternoonTag: estudo
+      nightTag: sair
+      effect:
+        physical: 0
+        psychological: -3
+        social: 0
+        study: -3
+    events:
+    - id: d01_manha
+      day: 1
+      stage: 0
+      context: "PRIMEIRO DIA DEPOIS DO T\u00c9RMINO. A PRIMEIRA AULA \u00c9 OBRIGAT\u00d3RIA E A ROTINA COME\u00c7A AGORA."
+      characters:
+      - A
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -4
+          social: 0
+          study: 3
+        minigame: 1
+        tags:
+        - aula
+        consequence: "VOC\xCA ASSISTIU \xC0 AULA. A ROTINA COME\xC7OU."
+        provisional: 1
+        hidden: 0
+    - id: d01_tarde
+      day: 1
+      stage: 1
+      context: "SOBROU A TARDE. D\u00c1 PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA. VARIAR A ROTINA IMPORTA: ESTUDAR TR\u00caS TARDES SEGUIDAS DESGASTA O BEM-ESTAR MENTAL E AFASTA A TURMA."
+      characters: []
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -4
+          social: 0
+          study: 6
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "A MAT\xC9RIA ANDOU. A CABE\xC7A PESOU E O CELULAR FICOU MUDO."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -6
+          psychological: 4
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: CONHECER A TURMA
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 6
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "VOC\xCA DECOROU NOMES E DEU BOAS RISADAS."
+        provisional: 1
+        hidden: 0
+    - id: d01_noite
+      day: 1
+      stage: 3
+      context: "A NOITE CHEGOU. {A} MANDOU MENSAGEM. TR\u00caS NOITES SEGUIDAS DORMINDO CEDO AFASTAM OS AMIGOS; TR\u00caS NOITES SEGUIDAS SOCIALIZANDO DESGASTAM O CORPO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 6
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "CONVERSAR E OLHAR O FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 6
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "A CONVERSA FOI CURTA, MAS FEZ BEM. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d02_manha
+      day: 2
+      stage: 0
+      context: "O PROF. NAKARA J\u00c1 COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA. AMANH\u00c3 O GRUPO VAI DIVIDIR AS RESPONSABILIDADES DA ENTREGA."
+      characters:
+      - B
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -3
+          psychological: -4
+          social: 0
+          study: 3
+        minigame: 1
+        tags:
+        - aula
+        consequence: "A LISTA FEZ MAIS SENTIDO DEPOIS DA EXPLICA\xC7\xC3O."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "LANCHAR NA CANTINA"
+        subtext: 
+        effect:
+          physical: 3
+          psychological: 4
+          social: 0
+          study: -2
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca LANCHOU NA CANTINA ENQUANTO A AULA PASSAVA. O CORPO AGRADECEU; A LISTA CONTINUOU SEM RESPOSTA."
+        provisional: 1
+        hidden: 0
+    - id: d02_tarde
+      day: 2
+      stage: 1
+      context: "A COBRAN\u00c7A EST\u00c1 NA SUA CABE\u00c7A. FL\u00c1VIO OFERECE UM CAF\u00c9."
+      characters:
+      - B
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -4
+          social: -3
+          study: 6
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "LISTA ADIANTADA, MUNDO L\xC1 FORA IGNORADO."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -6
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: "CAF\xC9 COM FL\xC1VIO"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 4
+          social: 6
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "O CAF\xC9 RENDEU DESABAFO E UMA DICA DA LISTA."
+        provisional: 1
+        hidden: 0
+    - id: d02_noite
+      day: 2
+      stage: 3
+      context: "{B} EST\u00c1 ONLINE E CHAMANDO PARA UMA PARTIDA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - B
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 6
+          psychological: 4
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "JOGAR E OLHAR O FEED"
+        subtext: 
+        effect:
+          physical: -3
+          psychological: 4
+          social: 6
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "UMA PARTIDA VIROU CINCO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d03_manha
+      day: 3
+      stage: 0
+      context: "A ENTREGA DO TRABALHO FOI ANUNCIADA. NO CAMPUS, D\u00c1 PARA OUVIR AS REGRAS OU ADIANTAR POR CONTA NA BIBLIOTECA."
+      characters:
+      - C
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -3
+          psychological: -4
+          social: 0
+          study: 3
+        minigame: 1
+        tags:
+        - aula
+        consequence: "AS REGRAS FICARAM CLARAS E A PREOCUPA\xC7\xC3O TAMB\xC9M."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "ADIANTAR NA BIBLIOTECA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -5
+          social: -3
+          study: 2
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca ADIANTOU UM PEDA\u00c7O DO TRABALHO NA BIBLIOTECA, MAS PERDEU AS REGRAS EXPLICADAS EM SALA."
+        provisional: 1
+        hidden: 0
+    - id: d03_tarde
+      day: 3
+      stage: 1
+      context: "SKY QUER ORGANIZAR AS ANOTA\u00c7\u00d5ES ANTES QUE A ENTREGA APERTE."
+      characters:
+      - C
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -4
+          social: -3
+          study: 6
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "VOC\xCA COME\xC7OU O TRABALHO ANTES DE VIRAR URG\xCANCIA."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -6
+          psychological: 4
+          social: 3
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: ORGANIZAR COM SKY
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 4
+          social: 6
+          study: 3
+        minigame: 0
+        tags:
+        - encontro
+        consequence: CADERNOS EM ORDEM E UMA PARCERIA NOVA.
+        provisional: 1
+        hidden: 0
+    - id: d03_extra
+      day: 3
+      stage: 2
+      context: "O GRUPO DA ENTREGA N\u00c3O PARA DE APITAR. ALGU\u00c9M PRECISA ORGANIZAR, E ISSO D\u00c1 TRABALHO."
+      characters:
+      - C
+      alternatives:
+      - id: coordenar
+        text: "ASSUMIR A COORDENA\xC7\xC3O"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: 7
+          study: 3
+        minigame: 0
+        tags: []
+        consequence: "AGORA TUDO PASSA POR VOC\xCA."
+        provisional: 1
+        hidden: 0
+      - id: limitar
+        text: "FAZER S\xD3 A MINHA PARTE"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 4
+          social: 0
+          study: 0
+        minigame: 0
+        tags: []
+        consequence: "VOC\xCA SE POUPOU E SUMIU UM POUCO DO GRUPO."
+        provisional: 1
+        hidden: 0
+    - id: d03_noite
+      day: 3
+      stage: 3
+      context: "A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      - B
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 6
+          psychological: 4
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "ENCONTRO E CELULAR NA VOLTA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 4
+          social: 7
+          study: -2
+        minigame: 0
+        tags:
+        - social
+        - sair
+        consequence: "VOC\u00ca VOLTOU TARDE E COM HIST\u00d3RIAS. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d04_manha
+      day: 4
+      stage: 0
+      context: "O CONTE\u00daDO EST\u00c1 ACUMULANDO. NO CAMPUS, D\u00c1 PARA ENTRAR NA AULA OU ORGANIZAR AS ANOTA\u00c7\u00d5ES NA BIBLIOTECA."
+      characters:
+      - A
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: "VOC\xCA TAPOU UM BURACO DA MAT\xC9RIA E SAIU COM A CABE\xC7A CHEIA."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "ORGANIZAR AS ANOTA\u00c7\u00d5ES"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 4
+          social: 0
+          study: 1
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca ORGANIZOU AS ANOTA\u00c7\u00d5ES NA BIBLIOTECA ENQUANTO A AULA ACONTECIA. A CABE\u00c7A ALIVIOU, MAS O CONTE\u00daDO NOVO FICOU PARA DEPOIS."
+        provisional: 1
+        hidden: 0
+    - id: d04_tarde
+      day: 4
+      stage: 1
+      context: "RONALDO TRAVOU NA MAT\u00c9RIA E PEDIU SOCORRO. O SEU AC\u00daMULO CONTINUA ESPERANDO."
+      characters:
+      - A
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "O AC\xDAMULO DIMINUIU. A PRESS\xC3O NEM TANTO."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 6
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: AJUDAR RONALDO
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "EXPLICAR PARA RONALDO CUSTOU ENERGIA E RENDEU GRATID\xC3O."
+        provisional: 1
+        hidden: 0
+    - id: d04_noite
+      day: 4
+      stage: 3
+      context: "{A} QUER CONTINUAR O PAPO DA TARDE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "PAPO E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "DESABAFAR DEIXOU O PEITO MAIS LEVE. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d05_manha
+      day: 5
+      stage: 0
+      context: "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS EST\u00c1 LIVRE. AMANH\u00c3 TEM REORGANIZA\u00c7\u00c3O DO TRABALHO E FESTA DE INTEGRA\u00c7\u00c3O \u00c0 NOITE."
+      characters:
+      - B
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: 0
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: O SIMULADO MOSTROU ONDE APERTA.
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "CORRER NA PISTA DO CAMPUS"
+        subtext: 
+        effect:
+          physical: -6
+          psychological: 5
+          social: 0
+          study: -2
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca CORREU NA PISTA DO CAMPUS E ESVAZIOU A CABE\u00c7A. O SIMULADO ACONTECEU SEM VOC\u00ca."
+        provisional: 1
+        hidden: 0
+    - id: d05_tarde
+      day: 5
+      stage: 1
+      context: "DEPOIS DO SIMULADO, FL\u00c1VIO PROP\u00d5E UM LANCHE PARA ESQUECER AS QUEST\u00d5ES."
+      characters:
+      - B
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: -5
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "VOC\xCA REFEZ O SIMULADO QUEST\xC3O POR QUEST\xC3O."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: "LANCHE COM FL\xC1VIO"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "COXINHA, RISADA E NENHUMA CONFER\xCANCIA DE GABARITO."
+        provisional: 1
+        hidden: 0
+    - id: d05_noite
+      day: 5
+      stage: 3
+      context: "{B} QUER REVANCHE NOS JOGOS. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - B
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 6
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "JOGOS E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "REVANCHE ACEITA, SONO ADIADO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d06_manha
+      day: 6
+      stage: 0
+      context: "AULA DE ORGANIZA\u00c7\u00c3O DO TRABALHO EM GRUPO. NO P\u00c1TIO, COLEGAS PEDEM AJUDA PARA MONTAR UM ESTANDE."
+      characters:
+      - C
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: -4
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: "O GRUPO COMBINOU AS PARTES. FOI UMA MANH\xC3 LONGA."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "AJUDAR NO ESTANDE DO CAMPUS"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 7
+          study: -3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca AJUDOU OS COLEGAS A MONTAR O ESTANDE NO P\u00c1TIO. FEZ COMPANHIA \u00c0 TURMA, MAS PERDEU A DIVIS\u00c3O DO TRABALHO EM SALA."
+        provisional: 1
+        hidden: 0
+    - id: d06_tarde
+      day: 6
+      stage: 1
+      context: "SKY MARCOU ESTUDO EM GRUPO. \u00c9 PRODUTIVO, MAS TEM MUITA GENTE FALANDO."
+      characters:
+      - C
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: -5
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: HORAS DE FOCO E NENHUMA CONVERSA.
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 6
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: ESTUDO EM GRUPO COM SKY
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 6
+          social: 8
+          study: 4
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "ENTRE UMA FOFOCA E OUTRA, A MAT\xC9RIA ANDOU."
+        provisional: 1
+        hidden: 0
+    - id: d06_extra
+      day: 6
+      stage: 2
+      context: "UM ARQUIVO DO GRUPO CHEGOU PELA METADE E O PRAZO CORRE."
+      characters:
+      - C
+      alternatives:
+      - id: refazer
+        text: REFAZER O QUE FALTA
+        subtext: 
+        effect:
+          physical: -7
+          psychological: -8
+          social: 0
+          study: 6
+        minigame: 0
+        tags: []
+        consequence: "VOC\xCA SALVOU O ARQUIVO NO BRA\xC7O."
+        provisional: 1
+        hidden: 0
+      - id: negociar
+        text: "NEGOCIAR A DIVIS\xC3O"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -4
+          social: 6
+          study: 2
+        minigame: 0
+        tags: []
+        consequence: A CONVERSA DIVIDIU O PESO.
+        provisional: 1
+        hidden: 0
+    - id: d06_noite
+      day: 6
+      stage: 3
+      context: "FESTA DE INTEGRA\u00c7\u00c3O: M\u00daSICA ALTA AT\u00c9 TARDE E A TURMA INTEIRA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      - B
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 6
+          social: -4
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "FESTA E CELULAR NA VOLTA"
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 5
+          social: 10
+          study: -3
+        minigame: 0
+        tags:
+        - social
+        - sair
+        consequence: "VOC\u00ca DAN\u00c7OU AT\u00c9 AS PERNAS PEDIREM ARREGO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d07_manha
+      day: 7
+      stage: 0
+      context: "METADE DO CAMINHO. O CANSA\u00c7O APARECE E O CINECLUBE DO CAMPUS TEM UMA SESS\u00c3O NO HOR\u00c1RIO DA AULA."
+      characters:
+      - A
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: "VOC\xCA FICOU AT\xC9 O FIM, NO MODO ECONOMIA DE BATERIA."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "IR AO CINECLUBE DO CAMPUS"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 6
+          social: 0
+          study: -3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca VIU UM FILME NO CINECLUBE DO CAMPUS. POR DUAS HORAS, ESQUECEU A PRESS\u00c3O E TAMB\u00c9M A AULA."
+        provisional: 1
+        hidden: 0
+    - id: d07_tarde
+      day: 7
+      stage: 1
+      context: "RONALDO CHAMA PARA UM PASSEIO LONGO. AS PERNAS J\u00c1 RECLAMAM."
+      characters:
+      - A
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "METADE DA MAT\xC9RIA REVISADA, METADE DA PACI\xCANCIA GASTA."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 6
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: PASSEAR COM RONALDO
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "UMA TARDE LEVE QUE ACABOU COM OS P\xC9S DOENDO."
+        provisional: 1
+        hidden: 0
+    - id: d07_noite
+      day: 7
+      stage: 3
+      context: "{A} LIGA PARA SABER COMO VOC\u00ca EST\u00c1 NA METADE DO CAMINHO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "CHAMADA E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "A CHAMADA TERMINOU MELHOR DO QUE COME\u00c7OU. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d08_manha
+      day: 8
+      stage: 0
+      context: "ASSUNTO NOVO E DIF\u00cdCIL. NO CAMPUS, A BIBLIOTECA \u00c9 UMA ALTERNATIVA SILENCIOSA \u00c0 SALA DE AULA. AMANH\u00c3 CHEGA UM CONVITE PARA SAIR, MAS A ENTREGA SER\u00c1 NA MANH\u00c3 SEGUINTE."
+      characters:
+      - B
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: 0
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: O ASSUNTO NOVO ENTROU AOS SOLAVANCOS.
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "BIBLIOTECA EM SIL\u00caNCIO"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 4
+          social: -5
+          study: 2
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca FICOU NA BIBLIOTECA DO CAMPUS. VENCEU ALGUMAS P\u00c1GINAS SOZINHO, MAS PERDEU A EXPLICA\u00c7\u00c3O DO ASSUNTO NOVO."
+        provisional: 1
+        hidden: 0
+    - id: d08_tarde
+      day: 8
+      stage: 1
+      context: "FL\u00c1VIO MORA LONGE E CHAMOU PARA UMA VISITA."
+      characters:
+      - B
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: -5
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "O ASSUNTO NOVO COME\xC7OU A CEDER."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: "VISITAR FL\xC1VIO"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: A VIAGEM FOI LONGA E A CONVERSA MAIS AINDA.
+        provisional: 1
+        hidden: 0
+    - id: d08_noite
+      day: 8
+      stage: 3
+      context: "PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - B
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 6
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "PARTIDA E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "VOC\u00ca JOGOU PENSANDO NA MAT\u00c9RIA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d09_manha
+      day: 9
+      stage: 0
+      context: "PRAZO APERTADO PARA AMANH\u00c3. NO CAMPUS, A AULA AJUDA, MAS O LABORAT\u00d3RIO EST\u00c1 ABERTO PARA TERMINAR A ENTREGA."
+      characters:
+      - C
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: -4
+          study: 4
+        minigame: 1
+        tags:
+        - aula
+        consequence: "VOC\xCA ASSISTIU OLHANDO PARA O REL\xD3GIO."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "TRABALHAR NO LABORAT\u00d3RIO"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -7
+          social: 0
+          study: 3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca PASSOU A MANH\u00c3 NO LABORAT\u00d3RIO DO CAMPUS. O TRABALHO ANDOU E O PESCO\u00c7O TRAVOU, MAS VOC\u00ca PERDEU A AULA."
+        provisional: 1
+        hidden: 0
+    - id: d09_tarde
+      day: 9
+      stage: 1
+      context: "SKY PROP\u00d5E RESOLVER A TAREFA EM DUPLA. O REL\u00d3GIO N\u00c3O PERDOA."
+      characters:
+      - C
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -6
+          social: -5
+          study: 7
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "VOC\xCA ESTUDOU COM O PRAZO NA NUCA."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -8
+          psychological: 6
+          social: 4
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: TAREFA EM DUPLA
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 6
+          social: 8
+          study: 4
+        minigame: 0
+        tags:
+        - encontro
+        consequence: A TAREFA SAIU NO SUFOCO, MAS SAIU.
+        provisional: 1
+        hidden: 0
+    - id: d09_extra
+      day: 9
+      stage: 2
+      context: "CHEGOU UM CONVITE PARA HOJE, COM ENTREGA PARA AMANH\u00c3."
+      characters:
+      - A
+      alternatives:
+      - id: confirmar
+        text: "CONFIRMAR PRESEN\xC7A"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -6
+          social: 8
+          study: -2
+        minigame: 0
+        tags: []
+        consequence: "VOC\xCA CONFIRMOU. O PRAZO CONTINUA ALI."
+        provisional: 1
+        hidden: 0
+      - id: recusar
+        text: RECUSAR O CONVITE
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: -7
+          study: 2
+        minigame: 0
+        tags: []
+        consequence: "VOC\xCA DISSE QUE N\xC3O CONFIRMA HOJE."
+        provisional: 1
+        hidden: 0
+    - id: d09_noite
+      day: 9
+      stage: 3
+      context: "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI AT\u00c9 DE MADRUGADA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      - B
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: 6
+          social: -4
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "FESTA E CELULAR NA VOLTA"
+        subtext: 
+        effect:
+          physical: -9
+          psychological: -8
+          social: 10
+          study: -5
+        minigame: 0
+        tags:
+        - social
+        - sair
+        consequence: "A FESTA FOI \u00d3TIMA AT\u00c9 VOC\u00ca LEMBRAR DA ENTREGA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d10_manha
+      day: 10
+      stage: 0
+      context: "DEVOLUTIVA DO NAKARA. NO CAMPUS, D\u00c1 PARA OUVIR AS CR\u00cdTICAS EM SALA OU PROLONGAR O PAPO NA CANTINA."
+      characters:
+      - A
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 5
+        minigame: 1
+        tags:
+        - aula
+        consequence: "AS CR\xCDTICAS DOERAM, MAS APONTARAM O CAMINHO."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "CAF\u00c9 NA CANTINA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 7
+          study: -3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca TOMOU UM CAF\u00c9 DEMORADO COM A TURMA NA CANTINA. O PAPO RENDEU, MAS A DEVOLUTIVA EM SALA PASSOU SEM VOC\u00ca."
+        provisional: 1
+        hidden: 0
+    - id: d10_tarde
+      day: 10
+      stage: 1
+      context: "DEPOIS DA DEVOLUTIVA, RONALDO QUER CONVERSAR COM CALMA."
+      characters:
+      - A
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "VOC\xCA CORRIGIU O QUE O NAKARA APONTOU."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -10
+          psychological: 8
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: CONVERSAR COM RONALDO
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 10
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "UM PAPO TRANQUILO COLOCOU AS CR\xCDTICAS NO LUGAR."
+        provisional: 1
+        hidden: 0
+    - id: d10_noite
+      day: 10
+      stage: 3
+      context: "O GRUPO DA TURMA EST\u00c1 COMENTANDO A DEVOLUTIVA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 10
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "GRUPO E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 10
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "MUITA OPINI\u00c3O, ALGUM CONSOLO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d11_manha
+      day: 11
+      stage: 0
+      context: "\u00daLTIMO ASSUNTO DA PROVA. SUAS P\u00c1LPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS EST\u00c1 TRANQUILO. AMANH\u00c3 HAVER\u00c1 APRESENTA\u00c7\u00c3O NA REVIS\u00c3O EM GRUPO."
+      characters:
+      - B
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -8
+          social: 0
+          study: 5
+        minigame: 1
+        tags:
+        - aula
+        consequence: "VOC\xCA LUTOU CONTRA O SONO E ANOTOU O ESSENCIAL."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "FAZER UMA PAUSA NO JARDIM"
+        subtext: 
+        effect:
+          physical: 6
+          psychological: 7
+          social: 0
+          study: -3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca FEZ UMA PAUSA NO JARDIM DO CAMPUS E CONVERSOU COM QUEM PASSAVA. RECUPEROU O F\u00d4LEGO, MAS PERDEU O \u00daLTIMO ASSUNTO."
+        provisional: 1
+        hidden: 0
+    - id: d11_tarde
+      day: 11
+      stage: 1
+      context: "FL\u00c1VIO PRECISA DE UMA M\u00c3O A TARDE INTEIRA."
+      characters:
+      - B
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: -7
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "O \xDALTIMO ASSUNTO ENTROU NA MARRA."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -10
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: "AJUDAR FL\xC1VIO"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: 8
+          social: 10
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "VOC\xCA AJUDOU E SAIU NO BAGA\xC7O."
+        provisional: 1
+        hidden: 0
+    - id: d11_noite
+      day: 11
+      stage: 3
+      context: "CAMPEONATO ENTRE AMIGOS. NINGU\u00c9M GOSTA DE PERDER. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - B
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 10
+          psychological: 8
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "CAMPEONATO E OLHAR O FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -7
+          social: 8
+          study: -2
+        minigame: 0
+        tags:
+        - social
+        consequence: "A COMPETI\u00c7\u00c3O ESQUENTOU A CABE\u00c7A. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d12_manha
+      day: 12
+      stage: 0
+      context: "REVIS\u00c3O COLETIVA EM SALA. NO CAMPUS, TAMB\u00c9M D\u00c1 PARA VER A VIDEOAULA COM FONES NA BIBLIOTECA."
+      characters:
+      - C
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -8
+          social: -5
+          study: 5
+        minigame: 1
+        tags:
+        - aula
+        consequence: "A REVIS\xC3O AMARROU PONTAS SOLTAS."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "VER VIDEOAULA NA BIBLIOTECA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -5
+          social: -5
+          study: 3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca ASSISTIU \u00c0 VIDEOAULA COM FONES NA BIBLIOTECA DO CAMPUS. SEGUIU NO SEU RITMO, MAS FICOU DE FORA DA REVIS\u00c3O COM A TURMA."
+        provisional: 1
+        hidden: 0
+    - id: d12_tarde
+      day: 12
+      stage: 1
+      context: "A TURMA VAI REVISAR JUNTA. MUITA TROCA E MUITA ANSIEDADE NO AR."
+      characters:
+      - C
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -8
+          social: -7
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "REVIS\xC3O SOLIT\xC1RIA E EFICIENTE."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -10
+          psychological: 8
+          social: 5
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: REVISAR EM GRUPO
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 8
+          social: 10
+          study: 5
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "D\xDAVIDAS TIRADAS E NERVOS COMPARTILHADOS."
+        provisional: 1
+        hidden: 0
+    - id: d12_extra
+      day: 12
+      stage: 2
+      context: "REVIS\u00c3O DE \u00daLTIMA HORA: PEDIRAM ALGU\u00c9M PARA APRESENTAR UM TEMA."
+      characters:
+      - B
+      alternatives:
+      - id: apresentar
+        text: APRESENTAR PARA O GRUPO
+        subtext: 
+        effect:
+          physical: -4
+          psychological: -9
+          social: 8
+          study: 5
+        minigame: 0
+        tags: []
+        consequence: "VOC\xCA EXPLICOU, GAGUEJOU E APRENDEU."
+        provisional: 1
+        hidden: 0
+      - id: individual
+        text: REVISAR POR CONTA
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -7
+          social: -6
+          study: 5
+        minigame: 0
+        tags: []
+        consequence: "SIL\xCANCIO, FOCO E NENHUMA PLATEIA."
+        provisional: 1
+        hidden: 0
+    - id: d12_noite
+      day: 12
+      stage: 3
+      context: "ENCONTRO DE REVIS\u00c3O \u00c0 NOITE, PARA QUEM AINDA TEM F\u00d4LEGO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 10
+          psychological: 8
+          social: -5
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "REVIS\u00c3O E CELULAR NA VOLTA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -6
+          social: 8
+          study: 4
+        minigame: 0
+        tags:
+        - social
+        consequence: "REVISAR EM BANDO CANSOU, MAS AJUDOU. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d13_manha
+      day: 13
+      stage: 0
+      context: "DESPEDIDA DA TURMA NO P\u00c1TIO DO CAMPUS. A \u00daLTIMA AULA DO DIA DISPUTA ESPA\u00c7O COM UM PASSEIO PELOS JARDINS."
+      characters:
+      - A
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 5
+        minigame: 1
+        tags:
+        - aula
+        consequence: "TEVE AULA E TEVE ABRA\xC7O NO FINAL."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "PASSEAR PELOS JARDINS"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 7
+          social: 6
+          study: -3
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca PASSEOU PELOS JARDINS DO CAMPUS COM ALGUNS COLEGAS. A CABE\u00c7A AREJOU, MAS VOC\u00ca PERDEU A AULA."
+        provisional: 1
+        hidden: 0
+    - id: d13_tarde
+      day: 13
+      stage: 1
+      context: "RONALDO QUER SE ENCONTRAR ANTES QUE CADA UM SIGA SEU RUMO."
+      characters:
+      - A
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "ENQUANTO SE DESPEDIAM, VOC\xCA ESTUDAVA."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -10
+          psychological: 8
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: ENCONTRAR RONALDO
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 10
+          study: 0
+        minigame: 0
+        tags:
+        - encontro
+        consequence: "UMA TARDE DE LEMBRAN\xC7AS QUE AQUECEU O PEITO."
+        provisional: 1
+        hidden: 0
+    - id: d13_noite
+      day: 13
+      stage: 3
+      context: "DESPEDIDA CURTA, S\u00d3 PARA ABRA\u00c7AR A TURMA E VOLTAR CEDO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      - B
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 10
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "DESPEDIDA E CELULAR NA VOLTA"
+        subtext: 
+        effect:
+          physical: -4
+          psychological: 7
+          social: 9
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        - sair
+        consequence: "FOI R\u00c1PIDO E DEU AQUELE APOIO QUE FALTAVA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    - id: d14_manha
+      day: 14
+      stage: 0
+      context: "V\u00c9SPERA DA PROVA. NO CAMPUS, D\u00c1 PARA ASSISTIR \u00c0 \u00daLTIMA AULA OU ORGANIZAR O MATERIAL EM UM CANTO TRANQUILO."
+      characters:
+      - B
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -5
+          psychological: -8
+          social: 0
+          study: 5
+        minigame: 1
+        tags:
+        - aula
+        consequence: "A \xDALTIMA AULA ACABOU. AGORA \xC9 COM VOC\xCA."
+        provisional: 1
+        hidden: 0
+      - id: faltar
+        text: "ORGANIZAR O MATERIAL"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 6
+          social: 0
+          study: 1
+        minigame: 0
+        tags:
+        - faltar
+        consequence: "VOC\u00ca CONFERIU CANETAS E ANOTA\u00c7\u00d5ES EM UMA MESA DO CAMPUS. O CORA\u00c7\u00c3O DESACELEROU, MAS A \u00daLTIMA REVIS\u00c3O EM SALA FICOU PARA TR\u00c1S."
+        provisional: 1
+        hidden: 0
+    - id: d14_tarde
+      day: 14
+      stage: 1
+      context: "SKY PROP\u00d5E TROCAR RESUMOS NA V\u00c9SPERA."
+      characters:
+      - C
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: 0
+          psychological: -8
+          social: -7
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: "\xDALTIMA PASSADA NOS RESUMOS."
+        provisional: 1
+        hidden: 0
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: -10
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags:
+        - academia
+        consequence: "O CORPO RECLAMOU, MAS A CABE\xC7A AGRADECEU."
+        provisional: 1
+        hidden: 0
+      - id: encontro
+        text: TROCAR RESUMOS COM SKY
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 8
+          social: 10
+          study: 5
+        minigame: 0
+        tags:
+        - encontro
+        consequence: OS RESUMOS DE SKY COBRIRAM OS SEUS BURACOS.
+        provisional: 1
+        hidden: 0
+    - id: d14_noite
+      day: 14
+      stage: 3
+      context: "A TURMA ABRIU UMA \u00daLTIMA CHAMADA PARA DESEJAR BOA SORTE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
+      characters:
+      - A
+      - B
+      - C
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 10
+          psychological: 8
+          social: 0
+          study: 0
+        minigame: 0
+        tags:
+        - sono
+        consequence: UMA NOITE DE SONO DE VERDADE. AS MENSAGENS FICARAM PARA DEPOIS.
+        provisional: 1
+        hidden: 0
+      - id: social
+        text: "CHAMADA E UMA OLHADA NO FEED"
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 10
+          study: 0
+        minigame: 0
+        tags:
+        - social
+        consequence: "TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
+        provisional: 1
+        hidden: 0
+    characters:
+    - code: A
+      name: RONALDO
+    - code: B
+      name: "FL\xC1VIO"
+    - code: C
+      name: SKY
+    conversations:
+    - day: 1
+      lines:
+      - speaker: RONALDO
+        text: "VISH, CARA, QUE PAIA QUE ELA TERMINOU COM VOC\xCA"
+      - speaker: RONALDO
+        text: ELA FALOU O MOTIVO?
+      responses:
+      - text: "N\xC3O QUERO FALAR SOBRE"
+        lines: []
+      closing: []
+    - day: 2
+      lines:
+      - speaker: "FL\xC1VIO"
+        text: VIU A LISTA QUE O NAKARA POSTOU?
+      responses:
+      - text: "VI E FINGI QUE N\xC3O."
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: "ESTRAT\xC9GIA OUSADA."
+      - text: AINDA NEM ABRI O PORTAL.
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: ABRE SENTADO.
+      closing:
+      - speaker: "FL\xC1VIO"
+        text: "A AULA J\xC1 VAI COME\xC7AR."
+    - day: 3
+      lines:
+      - speaker: SKY
+        text: SAIU A DATA DA ENTREGA DO TRABALHO.
+      responses:
+      - text: "J\xC1? NEM PISQUEI."
+        lines:
+        - speaker: SKY
+          text: PISCA DEPOIS.
+      - text: TENHO UM PLANO.
+        lines:
+        - speaker: SKY
+          text: ANOTA ANTES DE ESQUECER.
+      closing:
+      - speaker: SKY
+        text: "V\xC3O EXPLICAR AS REGRAS HOJE."
+    - day: 4
+      lines:
+      - speaker: RONALDO
+        text: "MINHA PILHA DE MAT\xC9RIA GANHOU VIDA PR\xD3PRIA."
+      responses:
+      - text: "A MINHA J\xC1 PAGA ALUGUEL."
+        lines:
+        - speaker: RONALDO
+          text: COBRA ADIANTADO.
+      - text: UMA COISA DE CADA VEZ.
+        lines:
+        - speaker: RONALDO
+          text: "FALOU UMA PESSOA S\xC1BIA."
+      closing:
+      - speaker: RONALDO
+        text: BORA VER O QUE VEM HOJE.
+    - day: 5
+      lines:
+      - speaker: "FL\xC1VIO"
+        text: "HOJE \xC9 O PRIMEIRO SIMULADO."
+      responses:
+      - text: ERA HOJE?
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: "ERA. \xC9. SER\xC1."
+      - text: VIM PARA PERDER COM DIGNIDADE.
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: RESPEITO.
+      closing:
+      - speaker: "FL\xC1VIO"
+        text: "A SALA EST\xC1 ENCHENDO."
+    - day: 6
+      lines:
+      - speaker: SKY
+        text: O TRABALHO VAI SER EM GRUPO.
+      responses:
+      - text: FICO COM A PARTE DE DESENHAR.
+        lines:
+        - speaker: SKY
+          text: TODO MUNDO QUER ESSA.
+      - text: POSSO ORGANIZAR A PLANILHA.
+        lines:
+        - speaker: SKY
+          text: "VOC\xCA \xC9 RARIDADE."
+      closing:
+      - speaker: SKY
+        text: VAMOS COMBINAR ISSO NA AULA.
+    - day: 7
+      lines:
+      - speaker: RONALDO
+        text: "METADE DO CAMINHO. COMO EST\xC1 A CABE\xC7A?"
+      responses:
+      - text: INTEIRA, EU ACHO.
+        lines:
+        - speaker: RONALDO
+          text: "J\xC1 \xC9 LUCRO."
+      - text: "FUNCIONANDO NO CAF\xC9."
+        lines:
+        - speaker: RONALDO
+          text: CUIDADO COM ISSO.
+      closing:
+      - speaker: RONALDO
+        text: SEJA COMO FOR, O DIA SEGUE.
+    - day: 8
+      lines:
+      - speaker: "FL\xC1VIO"
+        text: "HOJE COME\xC7A ASSUNTO NOVO."
+      responses:
+      - text: O ANTIGO AINDA NEM DESCEU.
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: ENTRA NA FILA.
+      - text: MANDA VIR.
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: "ESSA CONFIAN\xC7A ME ASSUSTA."
+      closing:
+      - speaker: "FL\xC1VIO"
+        text: O NAKARA ACABOU DE CHEGAR.
+    - day: 9
+      lines:
+      - speaker: SKY
+        text: "A ENTREGA \xC9 AMANH\xC3."
+      responses:
+      - text: "N\xC3O FALA ESSA PALAVRA."
+        lines:
+        - speaker: SKY
+          text: ENTREGA. ENTREGA.
+      - text: "T\xC1 QUASE PRONTA."
+        lines:
+        - speaker: SKY
+          text: DEFINA QUASE.
+      closing:
+      - speaker: SKY
+        text: O DIA VAI SER CURTO.
+    - day: 10
+      lines:
+      - speaker: RONALDO
+        text: SAIU A DEVOLUTIVA DO TRABALHO.
+      responses:
+      - text: "N\xC3O SEI SE QUERO VER."
+        lines:
+        - speaker: RONALDO
+          text: "QUERENDO OU N\xC3O, ELA EXISTE."
+      - text: VAMOS APRENDER COM ELA.
+        lines:
+        - speaker: RONALDO
+          text: QUE MATURIDADE.
+      closing:
+      - speaker: RONALDO
+        text: "V\xC3O COMENTAR EM SALA."
+    - day: 11
+      lines:
+      - speaker: "FL\xC1VIO"
+        text: "\xDALTIMO ASSUNTO DA PROVA, ACREDITA?"
+      responses:
+      - text: "FINALMENTE UMA BOA NOT\xCDCIA."
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: "ELE \xC9 O MAIS DIF\xCDCIL."
+      - text: "MEU C\xC9REBRO PEDIU F\xC9RIAS."
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: NEGADO.
+      closing:
+      - speaker: "FL\xC1VIO"
+        text: "D\xC1 PARA CHEGAR A TEMPO."
+    - day: 12
+      lines:
+      - speaker: SKY
+        text: "HOJE TEM REVIS\xC3O COLETIVA."
+      responses:
+      - text: "LEVO AS D\xDAVIDAS."
+        lines:
+        - speaker: SKY
+          text: TRAZ UM CARRINHO.
+      - text: LEVO AS RESPOSTAS.
+        lines:
+        - speaker: SKY
+          text: "A\xCD SIM."
+      closing:
+      - speaker: SKY
+        text: "A TURMA EST\xC1 SE JUNTANDO."
+    - day: 13
+      lines:
+      - speaker: RONALDO
+        text: "\xC9 A DESPEDIDA DA TURMA NESTE SEMESTRE."
+      responses:
+      - text: NEM PARECE.
+        lines:
+        - speaker: RONALDO
+          text: PASSOU VOANDO.
+      - text: "N\xC3O VOU CHORAR."
+        lines:
+        - speaker: RONALDO
+          text: "NINGU\xC9M PERGUNTOU."
+      closing:
+      - speaker: RONALDO
+        text: "VEM TODO MUNDO PARA O P\xC1TIO."
+    - day: 14
+      lines:
+      - speaker: "FL\xC1VIO"
+        text: "AMANH\xC3 \xC9 A PROVA."
+      responses:
+      - text: "ESTOU EM NEGA\xC7\xC3O."
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: "FICA L\xC1 S\xD3 AT\xC9 MEIO-DIA."
+      - text: "SEJA O QUE FOR, FOI AT\xC9 AQUI."
+        lines:
+        - speaker: "FL\xC1VIO"
+          text: FOI MUITA COISA.
+      closing:
+      - speaker: "FL\xC1VIO"
+        text: "HOJE \xC9 O \xDALTIMO ENSAIO."
+    questions:
+    - id: q01_1
+      difficulty: 1
+      day: 1
+      prompt: "Qual etapa do pipeline gr\xE1fico converte primitivas em fragmentos?"
+      options:
+      - "Rasteriza\xE7\xE3o"
+      - Modelagem
+      - "Proje\xE7\xE3o"
+      - Recorte
+      correct: 0
+      provisional: 1
+    - id: q01_2
+      difficulty: 0
+      day: 1
+      prompt: O que significa a sigla RGB?
+      options:
+      - Raster, Grid, Bitmap
+      - Red, Green, Blue
+      - Render, Geometry, Buffer
+      - "Rotation, Gamma, Brightness"
+      correct: 1
+      provisional: 1
+    - id: q02_1
+      difficulty: 0
+      day: 2
+      prompt: "Qual destas \xE9 uma transforma\xE7\xE3o geom\xE9trica b\xE1sica?"
+      options:
+      - "Transla\xE7\xE3o"
+      - "Rasteriza\xE7\xE3o"
+      - "Ilumina\xE7\xE3o"
+      - Amostragem
+      correct: 0
+      provisional: 1
+    - id: q02_2
+      difficulty: 2
+      day: 2
+      prompt: "Para que servem as coordenadas homog\xEAneas?"
+      options:
+      - "Reduzir o n\xFAmero de v\xE9rtices"
+      - "Representar a transla\xE7\xE3o como multiplica\xE7\xE3o de matrizes"
+      - "Eliminar a etapa de proje\xE7\xE3o"
+      - "Armazenar a cor dos v\xE9rtices"
+      correct: 1
+      provisional: 1
+    - id: q03_1
+      difficulty: 1
+      day: 3
+      prompt: "Em 2D com coordenadas homog\xEAneas, qual \xE9 o tamanho da matriz de transforma\xE7\xE3o?"
+      options:
+      - 2x2
+      - 4x4
+      - 3x3
+      - "2x3"
+      correct: 2
+      provisional: 1
+    - id: q03_2
+      difficulty: 2
+      day: 3
+      prompt: "Trocar a ordem entre uma rota\xE7\xE3o e uma transla\xE7\xE3o altera o resultado?"
+      options:
+      - "N\xE3o, a ordem nunca importa"
+      - "S\xF3 quando o \xE2ngulo \xE9 zero"
+      - "Sim, em geral matrizes n\xE3o comutam"
+      - "N\u00e3o, desde que as matrizes tenham o mesmo tamanho"
+      correct: 2
+      provisional: 1
+    - id: q04_1
+      difficulty: 1
+      day: 4
+      prompt: Para que serve o algoritmo de Bresenham?
+      options:
+      - Calcular sombras
+      - Comprimir texturas
+      - "Ordenar pol\xEDgonos"
+      - "Tra\xE7ar retas usando aritm\xE9tica inteira"
+      correct: 3
+      provisional: 1
+    - id: q04_2
+      difficulty: 0
+      day: 4
+      prompt: Como se chama o serrilhado nas bordas de uma imagem rasterizada?
+      options:
+      - Clipping
+      - Culling
+      - Shading
+      - Aliasing
+      correct: 3
+      provisional: 1
+    - id: q05_1
+      difficulty: 0
+      day: 5
+      prompt: "Qual t\xE9cnica reduz o serrilhado?"
+      options:
+      - Back-face culling
+      - Teste de profundidade
+      - Antialiasing
+      - "Aumento da intensidade da luz ambiente"
+      correct: 2
+      provisional: 1
+    - id: q05_2
+      difficulty: 0
+      day: 5
+      prompt: "O que \xE9 um pixel?"
+      options:
+      - Um vetor normal
+      - O menor elemento de uma imagem matricial
+      - "Uma matriz de proje\xE7\xE3o"
+      - "Uma fonte de luz pontual"
+      correct: 1
+      provisional: 1
+    - id: q06_1
+      difficulty: 1
+      day: 6
+      prompt: O que o Z-buffer guarda para cada pixel?
+      options:
+      - A cor da fonte de luz
+      - "A profundidade do fragmento mais pr\xF3ximo"
+      - "O vetor normal da c\xE2mera"
+      - A coordenada de textura
+      correct: 1
+      provisional: 1
+    - id: q06_2
+      difficulty: 1
+      day: 6
+      prompt: O que o back-face culling descarta?
+      options:
+      - "Faces voltadas para longe da c\xE2mera"
+      - Faces com textura
+      - "V\xE9rtices repetidos"
+      - Pixels transparentes
+      correct: 0
+      provisional: 1
+    - id: q07_1
+      difficulty: 2
+      day: 7
+      prompt: "O algoritmo de Cohen-Sutherland \xE9 usado para:"
+      options:
+      - Sombreamento de faces
+      - Filtragem de texturas
+      - Recorte de linhas
+      - "Interpola\u00e7\u00e3o de cores nos v\u00e9rtices"
+      correct: 2
+      provisional: 1
+    - id: q07_2
+      difficulty: 0
+      day: 7
+      prompt: "No recorte, o que acontece com a parte fora do volume de visualiza\xE7\xE3o?"
+      options:
+      - "\xC9 descartada"
+      - "\xC9 espelhada para dentro"
+      - "\xC9 pintada de preto"
+      - "\u00c9 convertida em uma textura"
+      correct: 0
+      provisional: 1
+    - id: q08_1
+      difficulty: 0
+      day: 8
+      prompt: "Na proje\xE7\xE3o perspectiva, objetos mais distantes:"
+      options:
+      - Aparecem menores
+      - Aparecem maiores
+      - "Mant\xEAm o mesmo tamanho na tela"
+      - "Ficam sempre transparentes"
+      correct: 0
+      provisional: 1
+    - id: q08_2
+      difficulty: 0
+      day: 8
+      prompt: "Em qual proje\xE7\xE3o as retas paralelas continuam sempre paralelas?"
+      options:
+      - Perspectiva com um ponto de fuga
+      - "Ortogr\xE1fica"
+      - Perspectiva com dois pontos de fuga
+      - "Perspectiva com tr\u00eas pontos de fuga"
+      correct: 1
+      provisional: 1
+    - id: q09_1
+      difficulty: 2
+      day: 9
+      prompt: "O produto escalar de dois vetores unit\xE1rios fornece:"
+      options:
+      - "O cosseno do \xE2ngulo entre eles"
+      - Um vetor perpendicular aos dois
+      - "A \xE1rea de um tri\xE2ngulo"
+      - "Um vetor com a soma das dire\u00e7\u00f5es"
+      correct: 0
+      provisional: 1
+    - id: q09_2
+      difficulty: 2
+      day: 9
+      prompt: "O produto vetorial de duas arestas de um tri\xE2ngulo \xE9 usado para obter:"
+      options:
+      - "A cor do v\xE9rtice"
+      - A normal da face
+      - A profundidade do pixel
+      - "A coordenada UV de cada pixel"
+      correct: 1
+      provisional: 1
+    - id: q10_1
+      difficulty: 2
+      day: 10
+      prompt: "Na reflex\xE3o difusa de Lambert, a intensidade depende principalmente:"
+      options:
+      - "Do \xE2ngulo entre a normal e a dire\xE7\xE3o da luz"
+      - "Da posi\xE7\xE3o do observador"
+      - "Da resolu\xE7\xE3o da textura"
+      - "Da ordem de desenho dos tri\u00e2ngulos"
+      correct: 0
+      provisional: 1
+    - id: q10_2
+      difficulty: 2
+      day: 10
+      prompt: No modelo de Phong, qual componente cria o brilho concentrado?
+      options:
+      - Ambiente
+      - Difusa
+      - Especular
+      - "Transla\u00e7\u00e3o"
+      correct: 2
+      provisional: 1
+    - id: q11_1
+      difficulty: 1
+      day: 11
+      prompt: "Qual sombreamento usa uma \xFAnica cor por pol\xEDgono?"
+      options:
+      - Gouraud
+      - Flat
+      - Phong
+      - "Mapeamento de textura"
+      correct: 1
+      provisional: 1
+    - id: q11_2
+      difficulty: 1
+      day: 11
+      prompt: O que o sombreamento de Gouraud interpola?
+      options:
+      - As normais em cada pixel
+      - "As posi\xE7\xF5es das luzes"
+      - "As cores calculadas nos v\xE9rtices"
+      - "As coordenadas UV da c\u00e2mera"
+      correct: 2
+      provisional: 1
+    - id: q12_1
+      difficulty: 0
+      day: 12
+      prompt: Para que servem as coordenadas UV?
+      options:
+      - "Definir a posi\xE7\xE3o da c\xE2mera"
+      - "Mapear a textura na superf\xEDcie"
+      - Calcular a profundidade
+      - "Determinar a intensidade da luz ambiente"
+      correct: 1
+      provisional: 1
+    - id: q12_2
+      difficulty: 2
+      day: 12
+      prompt: O que o mipmapping utiliza?
+      options:
+      - "Vers\xF5es reduzidas da textura para objetos distantes"
+      - "V\xE1rias luzes por pixel"
+      - Um segundo buffer de profundidade
+      - "Uma \u00fanica textura ampliada para todas as dist\u00e2ncias"
+      correct: 0
+      provisional: 1
+    - id: q13_1
+      difficulty: 0
+      day: 13
+      prompt: "Qual shader \xE9 executado para cada v\xE9rtice?"
+      options:
+      - Fragment shader
+      - Vertex shader
+      - Compute shader
+      - "Geometry shader"
+      correct: 1
+      provisional: 1
+    - id: q13_2
+      difficulty: 1
+      day: 13
+      prompt: O que o fragment shader calcula principalmente?
+      options:
+      - A conectividade da malha
+      - A cor de cada fragmento
+      - A ordem das cenas
+      - "O n\u00famero de v\u00e9rtices da malha"
+      correct: 1
+      provisional: 1
+    - id: q14_1
+      difficulty: 1
+      day: 14
+      prompt: Para que serve o double buffering?
+      options:
+      - "Dobrar a resolu\xE7\xE3o da tela"
+      - Evitar exibir uma imagem desenhada pela metade
+      - "Guardar duas c\xE2meras"
+      - "Eliminar a necessidade de rasteriza\u00e7\u00e3o"
+      correct: 1
+      provisional: 1
+    - id: q14_2
+      difficulty: 2
+      day: 14
+      prompt: "Quantos pontos de controle tem uma curva de B\xE9zier c\xFAbica?"
+      options:
+      - Dois
+      - "Tr\xEAs"
+      - Quatro
+      - Seis
+      correct: 2
+      provisional: 1

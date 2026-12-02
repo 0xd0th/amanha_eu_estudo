@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8de7d623e83848b6b5d0a9d6ccd6d91, type: 3}
+  m_Name: catalog_sample_day1
+  m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.EventCatalog
+  data:
+    catalogId: sample_day1
+    tags:
+    - estudo
+    - sair
+    combos:
+    - id: revisao_interrompida
+      afternoonTag: estudo
+      nightTag: sair
+      effect:
+        physical: 0
+        psychological: 3
+        social: 0
+        study: -3
+    events:
+    - id: d01_manha
+      day: 1
+      stage: 0
+      context: 
+      characters: []
+      alternatives:
+      - id: aula
+        text: "ASSISTIR \u00c0 AULA"
+        subtext: 
+        effect:
+          physical: -3
+          psychological: 3
+          social: -2
+          study: 3
+        minigame: 1
+        tags: []
+        consequence: 
+        provisional: 1
+    - id: d01_tarde
+      day: 1
+      stage: 1
+      context: 
+      characters: []
+      alternatives:
+      - id: estudar
+        text: ESTUDAR
+        subtext: 
+        effect:
+          physical: -2
+          psychological: 5
+          social: -3
+          study: 8
+        minigame: 0
+        tags:
+        - estudo
+        consequence: 
+        provisional: 1
+      - id: academia
+        text: ACADEMIA
+        subtext: 
+        effect:
+          physical: 0
+          psychological: 0
+          social: 0
+          study: 0
+        minigame: 2
+        tags: []
+        consequence: 
+        provisional: 1
+    - id: d01_noite
+      day: 1
+      stage: 3
+      context: 
+      characters: []
+      alternatives:
+      - id: dormir
+        text: DORMIR CEDO
+        subtext: 
+        effect:
+          physical: 8
+          psychological: -5
+          social: -3
+          study: 0
+        minigame: 0
+        tags: []
+        consequence: 
+        provisional: 1

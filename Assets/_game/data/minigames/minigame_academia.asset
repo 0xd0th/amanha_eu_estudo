@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d4b784735b640ac8ec0f47814d3509, type: 3}
+  m_Name: minigame_academia
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
+  sceneName: minigame_academia
+  firstLine: "APERTE <color=#FFD21F>ESPAÇO</color> VÁRIAS VEZES\nPARA SUBIR A BARRA"
+  secondLine: "CASO O N\xCDVEL CHEGUE NO <color=#FF0000>VERMELHO</color>,\nO EXERC\xCDCIO FALHA"
+  icon: {fileID: 0}
+  arrow: {fileID: 5445816058991746285, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
+  key: {fileID: -7278292355324693637, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}
+  instructionDuration: 3
+  sceneWaitsDuringInstruction: 1
+  firstLinePosition: {x: 0, y: 330}
+  secondLinePosition: {x: 0, y: 156}
+  iconArea:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  arrowArea:
+    serializedVersion: 2
+    x: 0
+    y: -126
+    width: 132
+    height: 205
+  keyArea:
+    serializedVersion: 2
+    x: 0
+    y: -354
+    width: 660
+    height: 180
+  hud: 1
+  skinPrefab: {fileID: 3072040638874534027, guid: f7379bec6caab41b89c10b2fed44a8f2, type: 3}
+  scaleSceneCanvas: 0
+  sceneCanvasResolution: {x: 800, y: 600}
+  gym: {fileID: 11400000, guid: d73041855f568401497384a434aefa78, type: 2}
+  failsInRed: 1
+  redThreshold: 0.25
+  targetThreshold: 0.65

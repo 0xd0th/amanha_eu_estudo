@@ -1,0 +1,23 @@
+{
+    "name": "AmanhaEuEstudo.EditorTools",
+    "rootNamespace": "AmanhaEuEstudo.EditorTools",
+    "references": [
+        "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art",
+        "AmanhaEuEstudo.DebugTools",
+        "AmanhaEuEstudo.UI",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

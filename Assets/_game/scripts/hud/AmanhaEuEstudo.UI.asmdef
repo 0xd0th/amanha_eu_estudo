@@ -1,0 +1,19 @@
+{
+    "name": "AmanhaEuEstudo.UI",
+    "rootNamespace": "AmanhaEuEstudo.UI",
+    "references": [
+        "AmanhaEuEstudo.Core",
+        "AmanhaEuEstudo.Art",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

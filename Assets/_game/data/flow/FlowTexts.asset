@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d0fd51cd8a3485ea75d9087a8d66b5, type: 3}
+  m_Name: FlowTexts
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.FlowTexts
+  gameTitle: "amanh\xE3 eu estudo"
+  phoneDate: SEG. 1 ABRIL
+  phoneClock: 9:41
+  newGame: NOVO JOGO
+  continueGame: CONTINUAR
+  back: <
+  namePrompt: DIGITE SEU NOME
+  start: INICIAR
+  defaultPlayerName: Estudante
+  overwritePrompt: "J\xC1 EXISTE UM JOGO SALVO. COME\xC7AR UM NOVO APAGA O SAVE. CONTINUAR?"
+  savePrompt: SALVAR O JOGO?
+  saveFailed: "N\xC3O FOI POSS\xCDVEL SALVAR O JOGO."
+  yes: SIM
+  no: "N\xC3O"
+  ok: OK
+  pauseMenu: VOLTAR AO MENU
+  pauseContinue: CONTINUAR
+  pauseOptions: "OP\xC7\xD5ES"
+  periodCardFormat: "Dia {0}"
+  stageNames:
+  - "Manh\xE3"
+  - Tarde
+  - Evento
+  - Noite
+  noEventsTitle: "FIM DO CAT\xC1LOGO"
+  noEventsBody: "AINDA N\xC3O H\xC1 EVENTOS PARA ESTE MOMENTO"
+  burnoutTitle: GAME OVER
+  burnoutBody: "VOC\xCA TEVE UM BURNOUT E AGORA PRECISA SE CUIDAR"
+  finalDayTitle: "DIA DA AVALIA\xC7\xC3O MAIS TEMIDA"
+  backToMenu: VOLTAR AO MENU
+  imbalanceEndings:
+  - meter: 1
+    side: 1
+    body: "VOC\u00ca RELAXOU DEMAIS, GOSTOU DA SENSA\u00c7\u00c3O E DECIDIU TRANCAR O CURSO PARA NUNCA MAIS SER PERTURBADO."
+  - meter: 1
+    side: 0
+    body: "VOC\u00ca FICOU MEIO TRISTONHO E DECIDIU TRANCAR O CURSO PARA SE CUIDAR."
+  - meter: 2
+    side: 0
+    body: "VOC\u00ca DESENVOLVEU MEDO DE PESSOAS E TRANCOU O CURSO PARA IR SE TRATAR."
+  - meter: 2
+    side: 1
+    body: "VOC\u00ca SAIU E FALTOU TANTO QUE REPROVOU POR FALTA."
+  - meter: 0
+    side: 1
+    body: "VOC\u00ca DESISTIU DO CURSO PARA VIRAR MAROMBEIRO."
+  - meter: 0
+    side: 0
+    body: "VOC\u00ca TEVE BURNOUT."

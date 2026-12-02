@@ -1,4 +1,5 @@
 using System.Collections;
+using AmanhaEuEstudo.Gameplay;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -13,6 +14,7 @@ public class OpeningController : MonoBehaviour
     private GameObject introOverlay;
     private VideoPlayer introPlayer;
     private bool introFailed;
+    private AudioSource sequenceAudio;
 
     [Header("Painéis")]
     [SerializeField] private GameObject splashPanel;
@@ -25,8 +27,12 @@ public class OpeningController : MonoBehaviour
     [SerializeField, Min(0f)] private float holdDuration = 2f;
     [SerializeField, Min(0f)] private float fadeOutDuration = 0.5f;
 
+    public event System.Action MainMenuReady;
+    public bool IsComplete { get; private set; }
+
     private IEnumerator Start()
     {
+        if (IsComplete) yield break;
         if (splashPanel == null || mainMenuPanel == null || splashTitle == null)
         {
             Debug.LogError("OpeningController: conecte Splash Panel, Main Menu Panel e Splash Title no Inspector.", this);
@@ -57,6 +63,10 @@ public class OpeningController : MonoBehaviour
             yield break;
         }
 
+        sequenceAudio = gameObject.AddComponent<AudioSource>();
+        sequenceAudio.playOnAwake = false;
+        sequenceAudio.spatialBlend = 0;
+        sequenceAudio.ignoreListenerPause = true;
         yield return PlayIntro();
         yield return PlayOpening();
     }
@@ -88,7 +98,7 @@ public class OpeningController : MonoBehaviour
         introPlayer.isLooping = false;
         introPlayer.waitForFirstFrame = true;
         introPlayer.renderMode = VideoRenderMode.APIOnly;
-        introPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
+        introPlayer.audioOutputMode = VideoAudioOutputMode.None;
         introPlayer.clip = introClip;
         introPlayer.errorReceived += OnVideoError;
         introFailed = false;
@@ -106,6 +116,7 @@ public class OpeningController : MonoBehaviour
             else
                 Debug.LogWarning("Este dispositivo não permite alterar a velocidade do vídeo.", this);
             introPlayer.Play();
+            SoundEffects.PlayOn(sequenceAudio, "intro");
             float elapsed = 0f;
             while (!introFailed && elapsed < introDuration)
             {
@@ -132,6 +143,7 @@ public class OpeningController : MonoBehaviour
 
     private void CleanupIntro()
     {
+        if (sequenceAudio != null) sequenceAudio.Stop();
         if (introPlayer != null)
         {
             introPlayer.errorReceived -= OnVideoError;
@@ -143,14 +155,17 @@ public class OpeningController : MonoBehaviour
         introOverlay = null;
     }
 
+    private void OnDisable() => CleanupIntro();
     private void OnDestroy() => CleanupIntro();
 
     private IEnumerator PlayOpening()
     {
+        SoundEffects.PlayOn(sequenceAudio, "opening");
         yield return FadeTitle(0f, 1f, fadeInDuration);
         if (holdDuration > 0f)
             yield return new WaitForSecondsRealtime(holdDuration);
         yield return FadeTitle(1f, 0f, fadeOutDuration);
+        if (sequenceAudio != null) sequenceAudio.Stop();
         ShowMainMenu();
     }
 
@@ -170,9 +185,21 @@ public class OpeningController : MonoBehaviour
         splashTitle.alpha = to;
     }
 
+    public void SkipToMainMenu()
+    {
+        StopAllCoroutines();
+        CleanupIntro();
+        ShowMainMenu();
+    }
+
     private void ShowMainMenu()
     {
-        mainMenuPanel.SetActive(true);
+        if (IsComplete) return;
+        IsComplete = true;
+        // Build the current menu while its parent is hidden, avoiding the legacy menu flashing.
+        mainMenuPanel.SetActive(false);
+        MainMenuReady?.Invoke();
         splashPanel.SetActive(false);
+        mainMenuPanel.SetActive(true);
     }
 }

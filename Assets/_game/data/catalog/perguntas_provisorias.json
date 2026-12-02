@@ -1,0 +1,397 @@
+{
+  "formato": 1,
+  "perguntas": [
+    {
+      "id": "q01_1",
+      "dificuldade": "medio",
+      "dia": 1,
+      "pergunta": "Qual etapa do pipeline gráfico converte primitivas em fragmentos?",
+      "opcoes": [
+        "Rasterização",
+        "Modelagem",
+        "Projeção",
+        "Recorte"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q01_2",
+      "dificuldade": "facil",
+      "dia": 1,
+      "pergunta": "O que significa a sigla RGB?",
+      "opcoes": [
+        "Raster, Grid, Bitmap",
+        "Red, Green, Blue",
+        "Render, Geometry, Buffer",
+        "Rotation, Gamma, Brightness"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q02_1",
+      "dificuldade": "facil",
+      "dia": 2,
+      "pergunta": "Qual destas é uma transformação geométrica básica?",
+      "opcoes": [
+        "Translação",
+        "Rasterização",
+        "Iluminação",
+        "Amostragem"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q02_2",
+      "dificuldade": "dificil",
+      "dia": 2,
+      "pergunta": "Para que servem as coordenadas homogêneas?",
+      "opcoes": [
+        "Reduzir o número de vértices",
+        "Representar a translação como multiplicação de matrizes",
+        "Eliminar a etapa de projeção",
+        "Armazenar a cor dos vértices"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q03_1",
+      "dificuldade": "medio",
+      "dia": 3,
+      "pergunta": "Em 2D com coordenadas homogêneas, qual é o tamanho da matriz de transformação?",
+      "opcoes": [
+        "2x2",
+        "4x4",
+        "3x3",
+        "2x3"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q03_2",
+      "dificuldade": "dificil",
+      "dia": 3,
+      "pergunta": "Trocar a ordem entre uma rotação e uma translação altera o resultado?",
+      "opcoes": [
+        "Não, a ordem nunca importa",
+        "Só quando o ângulo é zero",
+        "Sim, em geral matrizes não comutam",
+        "Não, desde que as matrizes tenham o mesmo tamanho"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q04_1",
+      "dificuldade": "medio",
+      "dia": 4,
+      "pergunta": "Para que serve o algoritmo de Bresenham?",
+      "opcoes": [
+        "Calcular sombras",
+        "Comprimir texturas",
+        "Ordenar polígonos",
+        "Traçar retas usando aritmética inteira"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q04_2",
+      "dificuldade": "facil",
+      "dia": 4,
+      "pergunta": "Como se chama o serrilhado nas bordas de uma imagem rasterizada?",
+      "opcoes": [
+        "Clipping",
+        "Culling",
+        "Shading",
+        "Aliasing"
+      ],
+      "correta": 3,
+      "provisorio": true
+    },
+    {
+      "id": "q05_1",
+      "dificuldade": "facil",
+      "dia": 5,
+      "pergunta": "Qual técnica reduz o serrilhado?",
+      "opcoes": [
+        "Back-face culling",
+        "Teste de profundidade",
+        "Antialiasing",
+        "Aumento da intensidade da luz ambiente"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q05_2",
+      "dificuldade": "facil",
+      "dia": 5,
+      "pergunta": "O que é um pixel?",
+      "opcoes": [
+        "Um vetor normal",
+        "O menor elemento de uma imagem matricial",
+        "Uma matriz de projeção",
+        "Uma fonte de luz pontual"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q06_1",
+      "dificuldade": "medio",
+      "dia": 6,
+      "pergunta": "O que o Z-buffer guarda para cada pixel?",
+      "opcoes": [
+        "A cor da fonte de luz",
+        "A profundidade do fragmento mais próximo",
+        "O vetor normal da câmera",
+        "A coordenada de textura"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q06_2",
+      "dificuldade": "medio",
+      "dia": 6,
+      "pergunta": "O que o back-face culling descarta?",
+      "opcoes": [
+        "Faces voltadas para longe da câmera",
+        "Faces com textura",
+        "Vértices repetidos",
+        "Pixels transparentes"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q07_1",
+      "dificuldade": "dificil",
+      "dia": 7,
+      "pergunta": "O algoritmo de Cohen-Sutherland é usado para:",
+      "opcoes": [
+        "Sombreamento de faces",
+        "Filtragem de texturas",
+        "Recorte de linhas",
+        "Interpolação de cores nos vértices"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q07_2",
+      "dificuldade": "facil",
+      "dia": 7,
+      "pergunta": "No recorte, o que acontece com a parte fora do volume de visualização?",
+      "opcoes": [
+        "É descartada",
+        "É espelhada para dentro",
+        "É pintada de preto",
+        "É convertida em uma textura"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q08_1",
+      "dificuldade": "facil",
+      "dia": 8,
+      "pergunta": "Na projeção perspectiva, objetos mais distantes:",
+      "opcoes": [
+        "Aparecem menores",
+        "Aparecem maiores",
+        "Mantêm o mesmo tamanho na tela",
+        "Ficam sempre transparentes"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q08_2",
+      "dificuldade": "facil",
+      "dia": 8,
+      "pergunta": "Em qual projeção as retas paralelas continuam sempre paralelas?",
+      "opcoes": [
+        "Perspectiva com um ponto de fuga",
+        "Ortográfica",
+        "Perspectiva com dois pontos de fuga",
+        "Perspectiva com três pontos de fuga"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q09_1",
+      "dificuldade": "dificil",
+      "dia": 9,
+      "pergunta": "O produto escalar de dois vetores unitários fornece:",
+      "opcoes": [
+        "O cosseno do ângulo entre eles",
+        "Um vetor perpendicular aos dois",
+        "A área de um triângulo",
+        "Um vetor com a soma das direções"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q09_2",
+      "dificuldade": "dificil",
+      "dia": 9,
+      "pergunta": "O produto vetorial de duas arestas de um triângulo é usado para obter:",
+      "opcoes": [
+        "A cor do vértice",
+        "A normal da face",
+        "A profundidade do pixel",
+        "A coordenada UV de cada pixel"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q10_1",
+      "dificuldade": "dificil",
+      "dia": 10,
+      "pergunta": "Na reflexão difusa de Lambert, a intensidade depende principalmente:",
+      "opcoes": [
+        "Do ângulo entre a normal e a direção da luz",
+        "Da posição do observador",
+        "Da resolução da textura",
+        "Da ordem de desenho dos triângulos"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q10_2",
+      "dificuldade": "dificil",
+      "dia": 10,
+      "pergunta": "No modelo de Phong, qual componente cria o brilho concentrado?",
+      "opcoes": [
+        "Ambiente",
+        "Difusa",
+        "Especular",
+        "Translação"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q11_1",
+      "dificuldade": "medio",
+      "dia": 11,
+      "pergunta": "Qual sombreamento usa uma única cor por polígono?",
+      "opcoes": [
+        "Gouraud",
+        "Flat",
+        "Phong",
+        "Mapeamento de textura"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q11_2",
+      "dificuldade": "medio",
+      "dia": 11,
+      "pergunta": "O que o sombreamento de Gouraud interpola?",
+      "opcoes": [
+        "As normais em cada pixel",
+        "As posições das luzes",
+        "As cores calculadas nos vértices",
+        "As coordenadas UV da câmera"
+      ],
+      "correta": 2,
+      "provisorio": true
+    },
+    {
+      "id": "q12_1",
+      "dificuldade": "facil",
+      "dia": 12,
+      "pergunta": "Para que servem as coordenadas UV?",
+      "opcoes": [
+        "Definir a posição da câmera",
+        "Mapear a textura na superfície",
+        "Calcular a profundidade",
+        "Determinar a intensidade da luz ambiente"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q12_2",
+      "dificuldade": "dificil",
+      "dia": 12,
+      "pergunta": "O que o mipmapping utiliza?",
+      "opcoes": [
+        "Versões reduzidas da textura para objetos distantes",
+        "Várias luzes por pixel",
+        "Um segundo buffer de profundidade",
+        "Uma única textura ampliada para todas as distâncias"
+      ],
+      "correta": 0,
+      "provisorio": true
+    },
+    {
+      "id": "q13_1",
+      "dificuldade": "facil",
+      "dia": 13,
+      "pergunta": "Qual shader é executado para cada vértice?",
+      "opcoes": [
+        "Fragment shader",
+        "Vertex shader",
+        "Compute shader",
+        "Geometry shader"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q13_2",
+      "dificuldade": "medio",
+      "dia": 13,
+      "pergunta": "O que o fragment shader calcula principalmente?",
+      "opcoes": [
+        "A conectividade da malha",
+        "A cor de cada fragmento",
+        "A ordem das cenas",
+        "O número de vértices da malha"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q14_1",
+      "dificuldade": "medio",
+      "dia": 14,
+      "pergunta": "Para que serve o double buffering?",
+      "opcoes": [
+        "Dobrar a resolução da tela",
+        "Evitar exibir uma imagem desenhada pela metade",
+        "Guardar duas câmeras",
+        "Eliminar a necessidade de rasterização"
+      ],
+      "correta": 1,
+      "provisorio": true
+    },
+    {
+      "id": "q14_2",
+      "dificuldade": "dificil",
+      "dia": 14,
+      "pergunta": "Quantos pontos de controle tem uma curva de Bézier cúbica?",
+      "opcoes": [
+        "Dois",
+        "Três",
+        "Quatro",
+        "Seis"
+      ],
+      "correta": 2,
+      "provisorio": true
+    }
+  ]
+}

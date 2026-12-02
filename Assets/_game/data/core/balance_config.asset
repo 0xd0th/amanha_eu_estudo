@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d2d8fd733644709a93315166595b3c, type: 3}
+  m_Name: balance_config
+  m_EditorClassIdentifier: AmanhaEuEstudo.Core::AmanhaEuEstudo.Core.BalanceConfig
+  rules:
+    initialValues:
+      physical: 50
+      psychological: 50
+      social: 50
+      study: 30
+    lowLimit: 0
+    highLimit: 100
+    studyMin: 0
+    studyMax: 100
+    consequenceMultiplier: 2.5
+    quiz:
+      questionsPerRound: 6
+      baseSeconds: 30
+      minimumSeconds: 18
+      debtForMaximumPenalty: 4
+      debtPerSkippedLesson: 1
+      debtRecoveredByStudy: 1
+      baseHardWeight: 0.15
+      studyHardIncrease: 0.35
+      debtHardIncrease: 0.35
+      baseEasyWeight: 0.5
+      studyEasyDecrease: 0.35
+      debtEasyDecrease: 0.3
+    repetitionRules:
+    - id: estudo_repetido
+      tag: estudo
+      stage: 1
+      threshold: 3
+      effect:
+        physical: 0
+        psychological: -4
+        social: -3
+        study: 0
+    - id: sono_repetido
+      tag: sono
+      stage: 3
+      threshold: 3
+      effect:
+        physical: 0
+        psychological: 0
+        social: -4
+        study: 0
+    - id: social_repetido
+      tag: social
+      stage: 3
+      threshold: 3
+      effect:
+        physical: -4
+        psychological: -2
+        social: 0
+        study: 0
+    totalDays: 14
+    extraEventDays: 0300000006000000090000000c000000i
+    mandatoryLessonDays: 01000000i
+    minigameBonuses:
+    - id: lesson_quiz
+      kind: 1
+      perCorrectAnswer:
+        physical: 0
+        psychological: 0
+        social: 0
+        study: 2
+      maxCorrectAnswers: 2
+      onCompletion:
+        physical: 0
+        psychological: 0
+        social: 0
+        study: 0
+    - id: gym_completed
+      kind: 2
+      perCorrectAnswer:
+        physical: 0
+        psychological: 0
+        social: 0
+        study: 0
+      maxCorrectAnswers: 0
+      onCompletion:
+        physical: 0
+        psychological: 2
+        social: 0
+        study: 0
+    meterNames:
+    - "F\xEDsico / repouso"
+    - "Bem-estar mental"
+    - Social
+    - Estudo

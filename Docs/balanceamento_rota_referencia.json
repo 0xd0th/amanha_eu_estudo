@@ -1,0 +1,508 @@
+[
+  {
+    "day": 1,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 46,
+      "social": 50,
+      "study": 35
+    }
+  },
+  {
+    "day": 1,
+    "stage": "Afternoon",
+    "alternativeId": "academia",
+    "stateAfter": {
+      "physical": 44,
+      "psychological": 52,
+      "social": 50,
+      "study": 35
+    }
+  },
+  {
+    "day": 1,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 52,
+      "social": 50,
+      "study": 35
+    }
+  },
+  {
+    "day": 2,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 47,
+      "psychological": 48,
+      "social": 50,
+      "study": 40
+    }
+  },
+  {
+    "day": 2,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 47,
+      "psychological": 44,
+      "social": 47,
+      "study": 46
+    }
+  },
+  {
+    "day": 2,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 53,
+      "psychological": 48,
+      "social": 47,
+      "study": 46
+    }
+  },
+  {
+    "day": 3,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 44,
+      "social": 47,
+      "study": 51
+    }
+  },
+  {
+    "day": 3,
+    "stage": "Afternoon",
+    "alternativeId": "encontro",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 48,
+      "social": 53,
+      "study": 54
+    }
+  },
+  {
+    "day": 3,
+    "stage": "ExtraEvent",
+    "alternativeId": "limitar",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 52,
+      "social": 53,
+      "study": 54
+    }
+  },
+  {
+    "day": 3,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 56,
+      "psychological": 56,
+      "social": 49,
+      "study": 54
+    }
+  },
+  {
+    "day": 4,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 56,
+      "psychological": 50,
+      "social": 49,
+      "study": 60
+    }
+  },
+  {
+    "day": 4,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 56,
+      "psychological": 44,
+      "social": 49,
+      "study": 67
+    }
+  },
+  {
+    "day": 4,
+    "stage": "Night",
+    "alternativeId": "social",
+    "stateAfter": {
+      "physical": 56,
+      "psychological": 44,
+      "social": 57,
+      "study": 67
+    }
+  },
+  {
+    "day": 5,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 49,
+      "social": 57,
+      "study": 65
+    }
+  },
+  {
+    "day": 5,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 43,
+      "social": 52,
+      "study": 72
+    }
+  },
+  {
+    "day": 5,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 58,
+      "psychological": 49,
+      "social": 52,
+      "study": 72
+    }
+  },
+  {
+    "day": 6,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 54,
+      "psychological": 43,
+      "social": 48,
+      "study": 78
+    }
+  },
+  {
+    "day": 6,
+    "stage": "Afternoon",
+    "alternativeId": "academia",
+    "stateAfter": {
+      "physical": 46,
+      "psychological": 51,
+      "social": 48,
+      "study": 78
+    }
+  },
+  {
+    "day": 6,
+    "stage": "ExtraEvent",
+    "alternativeId": "negociar",
+    "stateAfter": {
+      "physical": 46,
+      "psychological": 47,
+      "social": 54,
+      "study": 80
+    }
+  },
+  {
+    "day": 6,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 54,
+      "psychological": 53,
+      "social": 50,
+      "study": 80
+    }
+  },
+  {
+    "day": 7,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 54,
+      "psychological": 47,
+      "social": 50,
+      "study": 86
+    }
+  },
+  {
+    "day": 7,
+    "stage": "Afternoon",
+    "alternativeId": "academia",
+    "stateAfter": {
+      "physical": 46,
+      "psychological": 55,
+      "social": 50,
+      "study": 86
+    }
+  },
+  {
+    "day": 7,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 54,
+      "psychological": 55,
+      "social": 46,
+      "study": 86
+    }
+  },
+  {
+    "day": 8,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 50,
+      "psychological": 49,
+      "social": 46,
+      "study": 92
+    }
+  },
+  {
+    "day": 8,
+    "stage": "Afternoon",
+    "alternativeId": "encontro",
+    "stateAfter": {
+      "physical": 46,
+      "psychological": 55,
+      "social": 54,
+      "study": 92
+    }
+  },
+  {
+    "day": 8,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 54,
+      "psychological": 61,
+      "social": 50,
+      "study": 92
+    }
+  },
+  {
+    "day": 9,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 49,
+      "psychological": 54,
+      "social": 50,
+      "study": 95
+    }
+  },
+  {
+    "day": 9,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 45,
+      "psychological": 48,
+      "social": 45,
+      "study": 100
+    }
+  },
+  {
+    "day": 9,
+    "stage": "ExtraEvent",
+    "alternativeId": "recusar",
+    "stateAfter": {
+      "physical": 45,
+      "psychological": 48,
+      "social": 38,
+      "study": 100
+    }
+  },
+  {
+    "day": 9,
+    "stage": "Night",
+    "alternativeId": "social",
+    "stateAfter": {
+      "physical": 36,
+      "psychological": 37,
+      "social": 48,
+      "study": 92
+    }
+  },
+  {
+    "day": 10,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 36,
+      "psychological": 37,
+      "social": 55,
+      "study": 89
+    }
+  },
+  {
+    "day": 10,
+    "stage": "Afternoon",
+    "alternativeId": "encontro",
+    "stateAfter": {
+      "physical": 36,
+      "psychological": 37,
+      "social": 65,
+      "study": 89
+    }
+  },
+  {
+    "day": 10,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 46,
+      "psychological": 37,
+      "social": 65,
+      "study": 89
+    }
+  },
+  {
+    "day": 11,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 52,
+      "psychological": 44,
+      "social": 65,
+      "study": 86
+    }
+  },
+  {
+    "day": 11,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 52,
+      "psychological": 36,
+      "social": 58,
+      "study": 94
+    }
+  },
+  {
+    "day": 11,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 62,
+      "psychological": 44,
+      "social": 58,
+      "study": 94
+    }
+  },
+  {
+    "day": 12,
+    "stage": "Morning",
+    "alternativeId": "aula",
+    "stateAfter": {
+      "physical": 57,
+      "psychological": 36,
+      "social": 53,
+      "study": 100
+    }
+  },
+  {
+    "day": 12,
+    "stage": "Afternoon",
+    "alternativeId": "academia",
+    "stateAfter": {
+      "physical": 47,
+      "psychological": 46,
+      "social": 58,
+      "study": 100
+    }
+  },
+  {
+    "day": 12,
+    "stage": "ExtraEvent",
+    "alternativeId": "individual",
+    "stateAfter": {
+      "physical": 47,
+      "psychological": 39,
+      "social": 52,
+      "study": 100
+    }
+  },
+  {
+    "day": 12,
+    "stage": "Night",
+    "alternativeId": "dormir",
+    "stateAfter": {
+      "physical": 57,
+      "psychological": 47,
+      "social": 43,
+      "study": 100
+    }
+  },
+  {
+    "day": 13,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 57,
+      "psychological": 54,
+      "social": 49,
+      "study": 97
+    }
+  },
+  {
+    "day": 13,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 57,
+      "psychological": 46,
+      "social": 49,
+      "study": 100
+    }
+  },
+  {
+    "day": 13,
+    "stage": "Night",
+    "alternativeId": "social",
+    "stateAfter": {
+      "physical": 53,
+      "psychological": 50,
+      "social": 58,
+      "study": 97
+    }
+  },
+  {
+    "day": 14,
+    "stage": "Morning",
+    "alternativeId": "faltar",
+    "stateAfter": {
+      "physical": 53,
+      "psychological": 56,
+      "social": 58,
+      "study": 98
+    }
+  },
+  {
+    "day": 14,
+    "stage": "Afternoon",
+    "alternativeId": "estudar",
+    "stateAfter": {
+      "physical": 53,
+      "psychological": 48,
+      "social": 51,
+      "study": 100
+    }
+  },
+  {
+    "day": 14,
+    "stage": "Night",
+    "alternativeId": "social",
+    "stateAfter": {
+      "physical": 53,
+      "psychological": 48,
+      "social": 61,
+      "study": 100
+    }
+  }
+]
