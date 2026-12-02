@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80afa3c84ac5476dbddb1ef03a5a21bb, type: 3}
+  m_Name: boss_config
+  m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.BossConfig
+  rules:
+    multiplierAtNoStudy: 1.7
+    multiplierAtFullStudy: 1.45
+  vitality: 100
+  strength: 100
+  intelligence: 100
+  examScene: 04_nakara_exam
+  endingScene: 05_credits
+  bossObjectName: NakaraPlaceholder
+  bossArt:
+    catalog: {fileID: 0}
+    slotId:
+  introPrefab: {fileID: 0}
+  introDuration: 0
+  resultDelay: 1.2
+  introTitle: A PROVA DO NAKARA
+  victoryLog: APROVADO!
+  defeatLog: REPROVADO

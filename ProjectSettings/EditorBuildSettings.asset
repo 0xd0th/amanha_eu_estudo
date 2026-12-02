@@ -38,5 +38,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_game/scenes/01_init_screen.unity
     guid: 95aab103dfcd1480285f66b0f1e13c2f
+  - enabled: 1
+    path: Assets/_game/scenes/debug_activities.unity
+    guid: 894b67d0cdf042d99f46b0e26d174c1f
+  - enabled: 1
+    path: Assets/_game/scenes/nakara_exam_prototype.unity
+    guid: ba2a8c7d041a4ca889f1607651ae158c
+  - enabled: 1
+    path: Assets/_game/scenes/04_nakara_exam.unity
+    guid: b74f4b70938f4552b758af7a1e5ecd5a
+  - enabled: 1
+    path: Assets/_game/scenes/05_credits.unity
+    guid: 32c534feb55d4262bf206b0ecc4dca39
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

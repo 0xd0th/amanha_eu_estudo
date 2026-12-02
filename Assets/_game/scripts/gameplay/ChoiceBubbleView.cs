@@ -30,6 +30,8 @@ namespace AmanhaEuEstudo.Gameplay
             gameObject.SetActive(true);
         }
 
+        public Button Button => button;
+
         public void Hide()
         {
             gameObject.SetActive(false);

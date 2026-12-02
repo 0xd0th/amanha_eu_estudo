@@ -31,7 +31,7 @@ namespace AmanhaEuEstudo.UI
         private Color fillColor = Color.white;
         private int pixelSteps;
         private float fillStart;
-        private bool low;
+        private bool warning;
         private int shownValue = int.MinValue;
         private string displayName;
 
@@ -39,6 +39,7 @@ namespace AmanhaEuEstudo.UI
         public event Action OnFillAnimationCompleted;
 
         public StatType Stat => stat;
+        public bool IsAnimating => Anim.IsAnimating;
         public int DisplayedValue => Mathf.RoundToInt(Anim.Current);
 
         private BarFillAnimation Anim
@@ -142,6 +143,13 @@ namespace AmanhaEuEstudo.UI
 
         public void AnimateTo(int value)
         {
+            AnimateTo(value, config != null ? config.FillDuration : 0.4f);
+        }
+
+        // Result screens can use a slower transition without changing the in-game HUD.
+        public void AnimateTo(int value, float duration)
+        {
+            Anim.Duration = Mathf.Max(0, duration);
             Anim.SetTarget(Mathf.Clamp(value,minValue,maxValue));
             Render();
             if (!Anim.IsAnimating) OnFillAnimationCompleted?.Invoke();
@@ -150,7 +158,7 @@ namespace AmanhaEuEstudo.UI
         private void Update()
         {
             bool finished = Anim.Tick(Time.unscaledDeltaTime);
-            if (!Anim.IsAnimating && !low && !finished) return;
+            if (!Anim.IsAnimating && !warning && !finished) return;
             Render();
             if (finished) OnFillAnimationCompleted?.Invoke();
         }
@@ -162,16 +170,27 @@ namespace AmanhaEuEstudo.UI
             float normalized = Mathf.Clamp01((Anim.Current - minValue) / range);
             float amount = segmented ? normalized : PixelSnap.Quantize(normalized, pixelSteps);
 
-            low = config != null && shown < config.LowThreshold;
+            float margin = config != null ? Mathf.Clamp(config.LowThreshold / 100f, 0, .49f) : 0;
+            warning = config != null && (normalized <= margin || normalized >= 1f - margin);
+            float brightness = 1f;
             Color color = fillColor;
-            if (low)
+            if (warning)
             {
                 float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * config.BlinkSpeed * Mathf.PI * 2f);
-                float brightness = Mathf.Lerp(config.LowMinBrightness, 1f, wave);
+                brightness = Mathf.Lerp(config.LowMinBrightness, 1f, wave);
                 color = new Color(fillColor.r * brightness, fillColor.g * brightness, fillColor.b * brightness, fillColor.a);
             }
 
-            if (segmented && segments != null) segments.SetAmount(amount);
+            // Tint the track/icon too: an empty bar must still be visibly blinking.
+            if (config != null)
+            {
+                Color track = segmented ? Color.white : config.BarBackgroundColor;
+                if (background != null) background.color = new Color(track.r*brightness,track.g*brightness,track.b*brightness,track.a);
+                if (icon != null) icon.color = new Color(brightness,brightness,brightness,1);
+                Color border = config.BarFrameColor;
+                if (frame != null) frame.color = new Color(border.r*brightness,border.g*brightness,border.b*brightness,border.a);
+            }
+            if (segmented && segments != null) segments.SetAmount(amount,color);
             if (fill != null && !segmented)
             {
                 fill.fillAmount = BarFill.Remap(amount, fillStart);

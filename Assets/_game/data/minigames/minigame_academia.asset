@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: minigame_academia
   m_EditorClassIdentifier: AmanhaEuEstudo.Flow::AmanhaEuEstudo.Flow.MinigameInfo
   sceneName: minigame_academia
-  firstLine: "APERTE <color=#FFD21F>ESPA\xC7O</color> PARA MANTER A\nBARRA CHEIA"
+  firstLine: "APERTE <color=#FFD21F>ESPAÇO</color> VÁRIAS VEZES\nPARA SUBIR A BARRA"
   secondLine: "CASO O N\xCDVEL CHEGUE NO <color=#FF0000>VERMELHO</color>,\nO EXERC\xCDCIO FALHA"
   icon: {fileID: 0}
   arrow: {fileID: 5445816058991746285, guid: 344f87c6cdc1443829566e4b9868c85a, type: 3}

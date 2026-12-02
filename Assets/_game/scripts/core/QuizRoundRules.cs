@@ -10,7 +10,9 @@ namespace AmanhaEuEstudo.Core
     public sealed class QuizRound
     {
         public readonly QuizQuestion[] Questions;
+        // Legacy name kept for compatibility with existing integrations. The budget is for the whole round.
         public readonly float SecondsPerQuestion;
+        public float InitialSeconds => SecondsPerQuestion;
         public readonly int StudyDebt;
 
         public QuizRound(QuizQuestion[] questions, float seconds, int debt)
@@ -52,7 +54,9 @@ namespace AmanhaEuEstudo.Core
             return new[] { easy, 1 - easy - hard, hard };
         }
 
-        public float QuestionSeconds(int debt)
+        public float QuestionSeconds(int debt) => RoundSeconds(debt);
+
+        public float RoundSeconds(int debt)
         {
             float maximum = Math.Max(1, baseSeconds);
             float minimum = Math.Max(1, Math.Min(maximum, minimumSeconds));
@@ -94,7 +98,7 @@ namespace AmanhaEuEstudo.Core
                 group.RemoveAt(index);
             }
             Shuffle(picked, random);
-            return new QuizRound(picked, QuestionSeconds(debt), Math.Max(0, debt));
+            return new QuizRound(picked, RoundSeconds(debt), Math.Max(0, debt));
         }
 
         private static QuizQuestion ShuffleAnswers(QuizQuestion question, System.Random random)

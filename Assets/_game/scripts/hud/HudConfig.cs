@@ -68,9 +68,10 @@ namespace AmanhaEuEstudo.UI
         [SerializeField] private float fillDuration = 0.4f;
         [SerializeField] private bool easeOut = true;
 
-        [Header("Alerta de barra baixa")]
-        [Tooltip("Bar below this value blinks/darkens.")]
-        [SerializeField] private int lowThreshold = 25;
+        [Header("Alerta nos dois extremos")]
+        [InspectorName("Margem de alerta em cada extremo (%)")]
+        [Tooltip("20 faz a barra piscar em 0–20% e 80–100%, inclusive.")]
+        [SerializeField, Range(0,49)] private int lowThreshold = 20;
         [Tooltip("Blink cycles per second.")]
         [SerializeField] private float blinkSpeed = 2f;
         [Range(0f, 1f)]

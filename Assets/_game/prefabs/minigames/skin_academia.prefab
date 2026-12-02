@@ -1173,6 +1173,8 @@ MonoBehaviour:
   introLayer: {fileID: 8616817917130672675}
   machineLayer: {fileID: 7220140555514357966}
   tube: {fileID: 1897006613594517282}
+  machineBackground: {fileID: 7380075974964032544}
+  machineForeground: {fileID: 1572474716565093058}
 --- !u!1 &3244385088284669105
 GameObject:
   m_ObjectHideFlags: 0

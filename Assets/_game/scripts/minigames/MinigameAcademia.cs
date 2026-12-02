@@ -42,7 +42,7 @@ public class MinigameAcademia : MinigameBase
         exercise=Instantiate(exercisePrefabs[selected],transform);
         exercise.Bind(skin!=null?skin.Slider:sliderProgresso,skin!=null?skin.TimeText:textoTempo,skin!=null?skin.ScoreText:textoScore);
         exercise.OnMinigameCompleted+=HandleResult;
-        if(machineView!=null)machineView.ShowMachine(config.machines[selected].tube,skin.Slider,exercise.RedThreshold,exercise.TargetThreshold);
+        if(machineView!=null)machineView.ShowMachine(config.machines[selected].tube,skin.Slider,exercise.RedThreshold,exercise.TargetThreshold,config.machines[selected].background);
     }
     public override void IniciarMinigame()
     {if(exercise==null)return;published=false;exercise.IniciarMinigame();}

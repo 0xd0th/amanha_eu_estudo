@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using AmanhaEuEstudo.Flow;
 using UnityEngine;
@@ -25,6 +26,26 @@ namespace AmanhaEuEstudo.Gameplay
             return true;
         }
 
+        // Change the current turn under black even when no scene needs to load.
+        public bool Transition(Action atBlack)
+        {
+            if (IsLoading) return false;
+            StartCoroutine(TransitionRoutine(atBlack));
+            return true;
+        }
+        private IEnumerator TransitionRoutine(Action atBlack)
+        {
+            IsLoading=true;
+            fade.blocksRaycasts=true;
+            yield return Fade(1f,config.activityFadeDuration);
+            atBlack?.Invoke();
+            // Let the refreshed UI settle before revealing the next turn.
+            yield return null;
+            yield return Fade(0f,config.activityFadeDuration);
+            fade.blocksRaycasts=false;
+            IsLoading=false;
+        }
+
         private IEnumerator Run(string sceneName)
         {
             IsLoading = true;
@@ -38,10 +59,12 @@ namespace AmanhaEuEstudo.Gameplay
             fade.blocksRaycasts = false;
         }
 
-        private IEnumerator Fade(float target)
+        private IEnumerator Fade(float target) => Fade(target,config.fadeDuration);
+
+        private IEnumerator Fade(float target,float duration)
         {
             float start = fade.alpha;
-            float duration = config.fadeDuration;
+            duration = Mathf.Max(0,duration);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
                 fade.alpha = Mathf.Lerp(start, target, elapsed / duration);

@@ -103,6 +103,7 @@ public class NewGameCutsceneController : MonoBehaviour
     private void UpdateLineText()
     {
         int count = Mathf.Clamp(Mathf.FloorToInt(revealed), 0, CurrentLine.Length);
+        AmanhaEuEstudo.Gameplay.SoundEffects.SetTyping(this, count < CurrentLine.Length);
         dialogueText.text = CurrentLine.Substring(0, count);
         hintText.text = count < CurrentLine.Length ? "CLIQUE OU ENTER PARA REVELAR" : "CLIQUE OU ENTER PARA CONTINUAR";
     }
@@ -123,6 +124,7 @@ public class NewGameCutsceneController : MonoBehaviour
     private void Complete()
     {
         if (Stage == CutsceneStage.Completed) return;
+        AmanhaEuEstudo.Gameplay.SoundEffects.SetTyping(this,false);
         Stage = CutsceneStage.Completed;
         advanceButton.interactable = false;
         cutscenePanel.SetActive(false);
@@ -220,4 +222,5 @@ public class NewGameCutsceneController : MonoBehaviour
         text.supportRichText = false;
         return text;
     }
+    private void OnDisable() { AmanhaEuEstudo.Gameplay.SoundEffects.SetTyping(this,false); }
 }

@@ -20,6 +20,7 @@ namespace AmanhaEuEstudo.Gameplay
         [SerializeField] private TMP_Text speaker,body,hint;
         [SerializeField] private RectTransform actions;
         [SerializeField] private Button responseTemplate;
+        [SerializeField] private DialoguePanelAnimation panelAnimation;
         private Action advance;
         private float revealed;
         private bool done, responded, closed;
@@ -62,12 +63,12 @@ namespace AmanhaEuEstudo.Gameplay
                     {
                         Reveal();advance=null;hint.text="escolha sua resposta abaixo";
                         for(int i=0;i<playback.ResponseCount;i++)
-                        {int index=i;Button(flow.FormatNarrative(playback.ResponseAt(i)?.text),()=>{if(playback.Choose(index)){responded=true;done=true;}});}
+                        {int index=i;Button(flow.FormatNarrative(playback.ResponseAt(i)?.text),()=>{if(playback.Choose(index)){SoundEffects.Play("choice");responded=true;done=true;}});}
                     }
                     else
                     {
                         var line=playback.Current;SetLine(flow.NarrativeSpeaker(line.speaker),flow.FormatNarrative(line.text),true);
-                        advance=()=>done=true;Button("continuar >",Advance,true);
+                        advance=()=>done=true;Button("continuar",Advance,true);
                     }
                     yield return new WaitUntil(()=>done);
                     if(!choosing)playback.Advance();
@@ -79,12 +80,14 @@ namespace AmanhaEuEstudo.Gameplay
             SetLine("NO CAMPUS",flow.FormatNarrative(flow.Manager.CurrentEvent?.context),false);Reveal();hint.text="escolha sua atividade abaixo";
             string eventId=flow.Manager.CurrentEvent.id;
             foreach(var option in flow.Manager.GetAvailableAlternatives())
-            {string id=option.id;Button(flow.FormatNarrative(option.text),()=>Pick(eventId,id));}
+            {string id=option.id;explanation.AddButton(flow.FormatNarrative(option.text),()=>Pick(eventId,id),flow,id);}
         }
         private void SetLine(string name,string text,bool characterSpeech)
         {
-            if (characterSpeech) SoundEffects.Play("dialogue");
+            SoundEffects.SetTyping(this,false);
+            bool enteringDialogue=characterSpeech&&!this.characterSpeech;
             this.characterSpeech=characterSpeech;
+            if(enteringDialogue&&panelAnimation!=null)panelAnimation.Play();
             speechBubble.gameObject.SetActive(characterSpeech);
             speaker.gameObject.SetActive(characterSpeech);
             body.gameObject.SetActive(characterSpeech);
@@ -102,9 +105,10 @@ namespace AmanhaEuEstudo.Gameplay
         }
         private void Update()
         {
-            if(!characterSpeech)return;
+            if(!characterSpeech){SoundEffects.SetTyping(this,false);return;}
             revealed+=Time.unscaledDeltaTime*definition.charactersPerSecond;
             body.maxVisibleCharacters=definition.charactersPerSecond<=0?int.MaxValue:Mathf.FloorToInt(revealed);
+            SoundEffects.SetTyping(this, IsTyping);
             if(advance!=null)hint.text=IsTyping?"clique para revelar":"clique para continuar";
             var key=Keyboard.current;if(advance!=null&&key!=null&&(key.enterKey.wasPressedThisFrame||key.spaceKey.wasPressedThisFrame))Advance();
         }
@@ -113,12 +117,13 @@ namespace AmanhaEuEstudo.Gameplay
             if(closed||lastAdvanceFrame==Time.frameCount||advance==null)return;lastAdvanceFrame=Time.frameCount;
             if(IsTyping){Reveal();return;}advance?.Invoke();
         }
-        private void Reveal(){revealed=body.textInfo.characterCount;body.maxVisibleCharacters=int.MaxValue;}
+        private void Reveal(){SoundEffects.SetTyping(this,false);revealed=body.textInfo.characterCount;body.maxVisibleCharacters=int.MaxValue;}
         private void Pick(string eventId,string id)
         {
             if(closed)return;closed=true;explanation.Hide();gameObject.SetActive(false);flow.EndPresentation();
             flow.ChooseCollegeActivity(eventId,id);Destroy(gameObject);
         }
+        private void OnDisable(){SoundEffects.SetTyping(this,false);}
         private void OnDestroy()
         {
             if(explanation!=null)Destroy(explanation.gameObject);
@@ -138,7 +143,9 @@ namespace AmanhaEuEstudo.Gameplay
             if(!characterSpeech){explanation.AddButton(text,clicked);return;}
             var button=Instantiate(responseTemplate,actions,false);
             button.name="Response";
-            button.GetComponentInChildren<TMP_Text>(true).text=text??"";
+            var response=button.GetComponent<DialogueResponseView>();
+            if(response!=null)response.SetText(text);
+            else button.GetComponentInChildren<TMP_Text>(true).text=text??"";
             button.onClick.RemoveAllListeners();
             bool used=false;button.onClick.AddListener(()=>{if(used||closed)return;if(repeatable){clicked();return;}used=true;clicked();});
             button.gameObject.SetActive(true);

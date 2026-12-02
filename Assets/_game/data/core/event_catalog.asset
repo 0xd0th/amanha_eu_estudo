@@ -29,14 +29,14 @@ MonoBehaviour:
       nightTag: sair
       effect:
         physical: 0
-        psychological: 3
+        psychological: -3
         social: 0
         study: -3
     events:
     - id: d01_manha
       day: 1
       stage: 0
-      context: "PRIMEIRO DIA DEPOIS DO T\xC9RMINO. A PRIMEIRA AULA \xC9 OBRIGAT\xD3RIA E A ROTINA COME\xC7A AGORA."
+      context: "PRIMEIRO DIA DEPOIS DO T\u00c9RMINO. A PRIMEIRA AULA \u00c9 OBRIGAT\u00d3RIA E A ROTINA COME\u00c7A AGORA."
       characters:
       - A
       alternatives:
@@ -44,9 +44,9 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -3
-          psychological: 3
-          social: -2
+          physical: 0
+          psychological: -4
+          social: 0
           study: 3
         minigame: 1
         tags:
@@ -57,17 +57,17 @@ MonoBehaviour:
     - id: d01_tarde
       day: 1
       stage: 1
-      context: "SOBROU A TARDE. D\xC1 PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA."
+      context: "SOBROU A TARDE. D\u00c1 PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA. VARIAR A ROTINA IMPORTA: ESTUDAR TR\u00caS TARDES SEGUIDAS DESGASTA O BEM-ESTAR MENTAL E AFASTA A TURMA."
       characters: []
       alternatives:
       - id: estudar
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -2
-          psychological: 5
-          social: -3
-          study: 8
+          physical: 0
+          psychological: -4
+          social: 0
+          study: 6
         minigame: 0
         tags:
         - estudo
@@ -78,9 +78,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -5
-          psychological: 0
-          social: 3
+          physical: -6
+          psychological: 4
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -92,9 +92,9 @@ MonoBehaviour:
         text: CONHECER A TURMA
         subtext: 
         effect:
-          physical: -2
-          psychological: -4
-          social: 8
+          physical: 0
+          psychological: 0
+          social: 6
           study: 0
         minigame: 0
         tags:
@@ -105,7 +105,7 @@ MonoBehaviour:
     - id: d01_noite
       day: 1
       stage: 3
-      context: A NOITE CHEGOU. RONALDO MANDOU MENSAGEM.
+      context: "A NOITE CHEGOU. {A} MANDOU MENSAGEM. TR\u00caS NOITES SEGUIDAS DORMINDO CEDO AFASTAM OS AMIGOS; TR\u00caS NOITES SEGUIDAS SOCIALIZANDO DESGASTAM O CORPO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       alternatives:
@@ -113,9 +113,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 8
-          psychological: -5
-          social: -3
+          physical: 6
+          psychological: 0
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -124,23 +124,23 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: CONVERSAR COM RONALDO
+        text: "CONVERSAR E OLHAR O FEED"
         subtext: 
         effect:
-          physical: -4
-          psychological: 1
-          social: 7
-          study: -1
+          physical: 0
+          psychological: 0
+          social: 6
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: A CONVERSA FOI CURTA, MAS FEZ BEM.
+        consequence: "A CONVERSA FOI CURTA, MAS FEZ BEM. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d02_manha
       day: 2
       stage: 0
-      context: "O PROF. NAKARA J\u00c1 COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA."
+      context: "O PROF. NAKARA J\u00c1 COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA. AMANH\u00c3 O GRUPO VAI DIVIDIR AS RESPONSABILIDADES DA ENTREGA."
       characters:
       - B
       alternatives:
@@ -148,10 +148,10 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -5
-          psychological: 2
-          social: -3
-          study: 2
+          physical: -3
+          psychological: -4
+          social: 0
+          study: 3
         minigame: 1
         tags:
         - aula
@@ -163,9 +163,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 3
-          psychological: -1
-          social: -1
-          study: -1
+          psychological: 4
+          social: 0
+          study: -2
         minigame: 0
         tags:
         - faltar
@@ -175,7 +175,7 @@ MonoBehaviour:
     - id: d02_tarde
       day: 2
       stage: 1
-      context: "A COBRAN\xC7A EST\xC1 NA SUA CABE\xC7A. FL\xC1VIO OFERECE UM CAF\xC9."
+      context: "A COBRAN\u00c7A EST\u00c1 NA SUA CABE\u00c7A. FL\u00c1VIO OFERECE UM CAF\u00c9."
       characters:
       - B
       alternatives:
@@ -183,9 +183,9 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 3
-          social: -6
+          physical: 0
+          psychological: -4
+          social: -3
           study: 6
         minigame: 0
         tags:
@@ -197,9 +197,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -5
-          psychological: -2
-          social: 5
+          physical: -6
+          psychological: 0
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -211,10 +211,10 @@ MonoBehaviour:
         text: "CAF\xC9 COM FL\xC1VIO"
         subtext: 
         effect:
-          physical: -1
-          psychological: 1
-          social: 9
-          study: 1
+          physical: 0
+          psychological: 4
+          social: 6
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -224,7 +224,7 @@ MonoBehaviour:
     - id: d02_noite
       day: 2
       stage: 3
-      context: "FL\xC1VIO EST\xC1 ONLINE E CHAMANDO PARA UMA PARTIDA."
+      context: "{B} EST\u00c1 ONLINE E CHAMANDO PARA UMA PARTIDA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - B
       alternatives:
@@ -232,9 +232,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 4
-          psychological: -4
-          social: -3
+          physical: 6
+          psychological: 4
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -243,17 +243,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "JOGAR ONLINE COM FL\xC1VIO"
+        text: "JOGAR E OLHAR O FEED"
         subtext: 
         effect:
-          physical: -5
-          psychological: -2
-          social: 7
-          study: -4
+          physical: -3
+          psychological: 4
+          social: 6
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: UMA PARTIDA VIROU CINCO.
+        consequence: "UMA PARTIDA VIROU CINCO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d03_manha
@@ -268,9 +268,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -3
-          psychological: 3
-          social: -3
-          study: 2
+          psychological: -4
+          social: 0
+          study: 3
         minigame: 1
         tags:
         - aula
@@ -281,10 +281,10 @@ MonoBehaviour:
         text: "ADIANTAR NA BIBLIOTECA"
         subtext: 
         effect:
-          physical: -5
-          psychological: 5
-          social: -2
-          study: 1
+          physical: 0
+          psychological: -5
+          social: -3
+          study: 2
         minigame: 0
         tags:
         - faltar
@@ -294,7 +294,7 @@ MonoBehaviour:
     - id: d03_tarde
       day: 3
       stage: 1
-      context: "SKY QUER ORGANIZAR AS ANOTA\xC7\xD5ES ANTES QUE A ENTREGA APERTE."
+      context: "SKY QUER ORGANIZAR AS ANOTA\u00c7\u00d5ES ANTES QUE A ENTREGA APERTE."
       characters:
       - C
       alternatives:
@@ -302,10 +302,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 2
+          physical: 0
+          psychological: -4
           social: -3
-          study: 5
+          study: 6
         minigame: 0
         tags:
         - estudo
@@ -317,7 +317,7 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -6
-          psychological: -2
+          psychological: 4
           social: 3
           study: 0
         minigame: 2
@@ -330,9 +330,9 @@ MonoBehaviour:
         text: ORGANIZAR COM SKY
         subtext: 
         effect:
-          physical: -2
-          psychological: 1
-          social: 7
+          physical: 0
+          psychological: 4
+          social: 6
           study: 3
         minigame: 0
         tags:
@@ -343,7 +343,7 @@ MonoBehaviour:
     - id: d03_extra
       day: 3
       stage: 2
-      context: "O GRUPO DA ENTREGA N\xC3O PARA DE APITAR. ALGU\xC9M PRECISA ORGANIZAR, E ISSO D\xC1 TRABALHO."
+      context: "O GRUPO DA ENTREGA N\u00c3O PARA DE APITAR. ALGU\u00c9M PRECISA ORGANIZAR, E ISSO D\u00c1 TRABALHO."
       characters:
       - C
       alternatives:
@@ -352,8 +352,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -4
-          psychological: 3
-          social: 3
+          psychological: -6
+          social: 7
           study: 3
         minigame: 0
         tags: []
@@ -364,8 +364,8 @@ MonoBehaviour:
         text: "FAZER S\xD3 A MINHA PARTE"
         subtext: 
         effect:
-          physical: 1
-          psychological: -2
+          physical: 0
+          psychological: 4
           social: 0
           study: 0
         minigame: 0
@@ -376,7 +376,7 @@ MonoBehaviour:
     - id: d03_noite
       day: 3
       stage: 3
-      context: A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA.
+      context: "A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       - B
@@ -386,9 +386,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 5
-          psychological: -5
-          social: -3
+          physical: 6
+          psychological: 4
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -397,18 +397,18 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: ENCONTRO DA TURMA
+        text: "ENCONTRO E CELULAR NA VOLTA"
         subtext: 
         effect:
           physical: -4
-          psychological: 2
-          social: 6
-          study: -3
+          psychological: 4
+          social: 7
+          study: -2
         minigame: 0
         tags:
         - social
         - sair
-        consequence: "VOC\xCA VOLTOU TARDE E COM HIST\xD3RIAS."
+        consequence: "VOC\u00ca VOLTOU TARDE E COM HIST\u00d3RIAS. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d04_manha
@@ -422,10 +422,10 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -3
-          psychological: 3
-          social: -3
-          study: 3
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 4
         minigame: 1
         tags:
         - aula
@@ -436,10 +436,10 @@ MonoBehaviour:
         text: "ORGANIZAR AS ANOTA\u00c7\u00d5ES"
         subtext: 
         effect:
-          physical: -3
-          psychological: -6
+          physical: 0
+          psychological: 4
           social: 0
-          study: -2
+          study: 1
         minigame: 0
         tags:
         - faltar
@@ -449,7 +449,7 @@ MonoBehaviour:
     - id: d04_tarde
       day: 4
       stage: 1
-      context: "RONALDO TRAVOU NA MAT\xC9RIA E PEDIU SOCORRO. O SEU AC\xDAMULO CONTINUA ESPERANDO."
+      context: "RONALDO TRAVOU NA MAT\u00c9RIA E PEDIU SOCORRO. O SEU AC\u00daMULO CONTINUA ESPERANDO."
       characters:
       - A
       alternatives:
@@ -457,10 +457,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 5
-          social: -5
-          study: 5
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 7
         minigame: 0
         tags:
         - estudo
@@ -471,9 +471,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -5
-          psychological: -1
-          social: 4
+          physical: -8
+          psychological: 6
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -485,10 +485,10 @@ MonoBehaviour:
         text: AJUDAR RONALDO
         subtext: 
         effect:
-          physical: -1
-          psychological: 3
-          social: 7
-          study: 2
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -498,7 +498,7 @@ MonoBehaviour:
     - id: d04_noite
       day: 4
       stage: 3
-      context: RONALDO QUER CONTINUAR O PAPO DA TARDE.
+      context: "{A} QUER CONTINUAR O PAPO DA TARDE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       alternatives:
@@ -507,8 +507,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 8
-          psychological: -5
-          social: -4
+          psychological: 0
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -517,23 +517,23 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: PAPO COM RONALDO
+        text: "PAPO E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -4
-          psychological: -3
-          social: 6
-          study: -1
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: DESABAFAR DEIXOU O PEITO MAIS LEVE.
+        consequence: "DESABAFAR DEIXOU O PEITO MAIS LEVE. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d05_manha
       day: 5
       stage: 0
-      context: "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS EST\u00c1 LIVRE."
+      context: "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS EST\u00c1 LIVRE. AMANH\u00c3 TEM REORGANIZA\u00c7\u00c3O DO TRABALHO E FESTA DE INTEGRA\u00c7\u00c3O \u00c0 NOITE."
       characters:
       - B
       alternatives:
@@ -542,9 +542,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -4
-          psychological: 2
-          social: -3
-          study: 2
+          psychological: -6
+          social: 0
+          study: 4
         minigame: 1
         tags:
         - aula
@@ -555,10 +555,10 @@ MonoBehaviour:
         text: "CORRER NA PISTA DO CAMPUS"
         subtext: 
         effect:
-          physical: -3
-          psychological: -3
-          social: -1
-          study: -1
+          physical: -6
+          psychological: 5
+          social: 0
+          study: -2
         minigame: 0
         tags:
         - faltar
@@ -568,7 +568,7 @@ MonoBehaviour:
     - id: d05_tarde
       day: 5
       stage: 1
-      context: "DEPOIS DO SIMULADO, FL\xC1VIO PROP\xD5E UM LANCHE PARA ESQUECER AS QUEST\xD5ES."
+      context: "DEPOIS DO SIMULADO, FL\u00c1VIO PROP\u00d5E UM LANCHE PARA ESQUECER AS QUEST\u00d5ES."
       characters:
       - B
       alternatives:
@@ -576,10 +576,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -3
-          psychological: 2
+          physical: 0
+          psychological: -6
           social: -5
-          study: 6
+          study: 7
         minigame: 0
         tags:
         - estudo
@@ -590,8 +590,8 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -5
-          psychological: -4
+          physical: -8
+          psychological: 0
           social: 0
           study: 0
         minigame: 2
@@ -604,10 +604,10 @@ MonoBehaviour:
         text: "LANCHE COM FL\xC1VIO"
         subtext: 
         effect:
-          physical: -2
-          psychological: -5
-          social: 11
-          study: -1
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -617,7 +617,7 @@ MonoBehaviour:
     - id: d05_noite
       day: 5
       stage: 3
-      context: "FL\xC1VIO QUER REVANCHE NOS JOGOS."
+      context: "{B} QUER REVANCHE NOS JOGOS. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - B
       alternatives:
@@ -625,9 +625,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 7
-          psychological: -7
-          social: -4
+          physical: 8
+          psychological: 6
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -636,17 +636,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "JOGOS COM FL\xC1VIO"
+        text: "JOGOS E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -3
-          psychological: -2
-          social: 6
-          study: -2
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: REVANCHE ACEITA, SONO ADIADO.
+        consequence: "REVANCHE ACEITA, SONO ADIADO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d06_manha
@@ -660,10 +660,10 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -2
-          psychological: 6
-          social: -1
-          study: 3
+          physical: -4
+          psychological: -6
+          social: -4
+          study: 4
         minigame: 1
         tags:
         - aula
@@ -675,9 +675,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 0
-          psychological: -3
-          social: 6
-          study: -2
+          psychological: 0
+          social: 7
+          study: -3
         minigame: 0
         tags:
         - faltar
@@ -687,7 +687,7 @@ MonoBehaviour:
     - id: d06_tarde
       day: 6
       stage: 1
-      context: "SKY MARCOU ESTUDO EM GRUPO. \xC9 PRODUTIVO, MAS TEM MUITA GENTE FALANDO."
+      context: "SKY MARCOU ESTUDO EM GRUPO. \u00c9 PRODUTIVO, MAS TEM MUITA GENTE FALANDO."
       characters:
       - C
       alternatives:
@@ -695,10 +695,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -3
-          psychological: 5
-          social: -6
-          study: 5
+          physical: -4
+          psychological: -6
+          social: -5
+          study: 7
         minigame: 0
         tags:
         - estudo
@@ -709,9 +709,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -5
-          psychological: -3
-          social: 1
+          physical: -8
+          psychological: 6
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -723,9 +723,9 @@ MonoBehaviour:
         text: ESTUDO EM GRUPO COM SKY
         subtext: 
         effect:
-          physical: -6
-          psychological: 5
-          social: 7
+          physical: 0
+          psychological: 6
+          social: 8
           study: 4
         minigame: 0
         tags:
@@ -736,7 +736,7 @@ MonoBehaviour:
     - id: d06_extra
       day: 6
       stage: 2
-      context: UM ARQUIVO DO GRUPO CHEGOU PELA METADE E O PRAZO CORRE.
+      context: "UM ARQUIVO DO GRUPO CHEGOU PELA METADE E O PRAZO CORRE."
       characters:
       - C
       alternatives:
@@ -745,9 +745,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -7
-          psychological: 2
-          social: 2
-          study: 5
+          psychological: -8
+          social: 0
+          study: 6
         minigame: 0
         tags: []
         consequence: "VOC\xCA SALVOU O ARQUIVO NO BRA\xC7O."
@@ -757,10 +757,10 @@ MonoBehaviour:
         text: "NEGOCIAR A DIVIS\xC3O"
         subtext: 
         effect:
-          physical: 2
-          psychological: 4
-          social: 4
-          study: 1
+          physical: 0
+          psychological: -4
+          social: 6
+          study: 2
         minigame: 0
         tags: []
         consequence: A CONVERSA DIVIDIU O PESO.
@@ -769,7 +769,7 @@ MonoBehaviour:
     - id: d06_noite
       day: 6
       stage: 3
-      context: "FESTA DE INTEGRA\xC7\xC3O: M\xDASICA ALTA AT\xC9 TARDE E A TURMA INTEIRA."
+      context: "FESTA DE INTEGRA\u00c7\u00c3O: M\u00daSICA ALTA AT\u00c9 TARDE E A TURMA INTEIRA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       - B
@@ -779,8 +779,8 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 6
-          psychological: -5
+          physical: 8
+          psychological: 6
           social: -4
           study: 0
         minigame: 0
@@ -790,18 +790,18 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "IR \xC0 FESTA"
+        text: "FESTA E CELULAR NA VOLTA"
         subtext: 
         effect:
-          physical: -9
-          psychological: -4
-          social: 13
-          study: -4
+          physical: -8
+          psychological: 5
+          social: 10
+          study: -3
         minigame: 0
         tags:
         - social
         - sair
-        consequence: "VOC\xCA DAN\xC7OU AT\xC9 AS PERNAS PEDIREM ARREGO."
+        consequence: "VOC\u00ca DAN\u00c7OU AT\u00c9 AS PERNAS PEDIREM ARREGO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d07_manha
@@ -815,10 +815,10 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -2
-          psychological: 4
-          social: -5
-          study: 2
+          physical: 0
+          psychological: -6
+          social: 0
+          study: 4
         minigame: 1
         tags:
         - aula
@@ -829,10 +829,10 @@ MonoBehaviour:
         text: "IR AO CINECLUBE DO CAMPUS"
         subtext: 
         effect:
-          physical: 1
-          psychological: -4
+          physical: 0
+          psychological: 6
           social: 0
-          study: -2
+          study: -3
         minigame: 0
         tags:
         - faltar
@@ -842,7 +842,7 @@ MonoBehaviour:
     - id: d07_tarde
       day: 7
       stage: 1
-      context: "RONALDO CHAMA PARA UM PASSEIO LONGO. AS PERNAS J\xC1 RECLAMAM."
+      context: "RONALDO CHAMA PARA UM PASSEIO LONGO. AS PERNAS J\u00c1 RECLAMAM."
       characters:
       - A
       alternatives:
@@ -850,9 +850,9 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -2
-          psychological: 7
-          social: -2
+          physical: 0
+          psychological: -6
+          social: 0
           study: 7
         minigame: 0
         tags:
@@ -865,8 +865,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -8
-          psychological: 0
-          social: 5
+          psychological: 6
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -878,10 +878,10 @@ MonoBehaviour:
         text: PASSEAR COM RONALDO
         subtext: 
         effect:
-          physical: -6
-          psychological: -5
-          social: 9
-          study: -2
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -891,7 +891,7 @@ MonoBehaviour:
     - id: d07_noite
       day: 7
       stage: 3
-      context: "RONALDO LIGA PARA SABER COMO VOC\xCA EST\xC1 NA METADE DO CAMINHO."
+      context: "{A} LIGA PARA SABER COMO VOC\u00ca EST\u00c1 NA METADE DO CAMINHO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       alternatives:
@@ -899,9 +899,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 7
-          psychological: -8
-          social: -1
+          physical: 8
+          psychological: 0
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -910,23 +910,23 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: CHAMADA COM RONALDO
+        text: "CHAMADA E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -1
-          psychological: -3
-          social: 7
-          study: -1
+          physical: 0
+          psychological: 0
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: "A CHAMADA TERMINOU MELHOR DO QUE COME\xC7OU."
+        consequence: "A CHAMADA TERMINOU MELHOR DO QUE COME\u00c7OU. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d08_manha
       day: 8
       stage: 0
-      context: "ASSUNTO NOVO E DIF\u00cdCIL. NO CAMPUS, A BIBLIOTECA \u00c9 UMA ALTERNATIVA SILENCIOSA \u00c0 SALA DE AULA."
+      context: "ASSUNTO NOVO E DIF\u00cdCIL. NO CAMPUS, A BIBLIOTECA \u00c9 UMA ALTERNATIVA SILENCIOSA \u00c0 SALA DE AULA. AMANH\u00c3 CHEGA UM CONVITE PARA SAIR, MAS A ENTREGA SER\u00c1 NA MANH\u00c3 SEGUINTE."
       characters:
       - B
       alternatives:
@@ -935,9 +935,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -4
-          psychological: 4
-          social: -5
-          study: 5
+          psychological: -6
+          social: 0
+          study: 4
         minigame: 1
         tags:
         - aula
@@ -949,8 +949,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 0
-          psychological: 1
-          social: -3
+          psychological: 4
+          social: -5
           study: 2
         minigame: 0
         tags:
@@ -961,7 +961,7 @@ MonoBehaviour:
     - id: d08_tarde
       day: 8
       stage: 1
-      context: "FL\xC1VIO MORA LONGE E CHAMOU PARA UMA VISITA."
+      context: "FL\u00c1VIO MORA LONGE E CHAMOU PARA UMA VISITA."
       characters:
       - B
       alternatives:
@@ -969,10 +969,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 2
-          social: -6
-          study: 9
+          physical: 0
+          psychological: -6
+          social: -5
+          study: 7
         minigame: 0
         tags:
         - estudo
@@ -983,9 +983,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -3
-          psychological: -3
-          social: 2
+          physical: -8
+          psychological: 0
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -998,9 +998,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -4
-          psychological: -1
-          social: 11
-          study: -1
+          psychological: 6
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -1010,7 +1010,7 @@ MonoBehaviour:
     - id: d08_noite
       day: 8
       stage: 3
-      context: PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE.
+      context: "PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - B
       alternatives:
@@ -1018,9 +1018,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 6
-          psychological: -5
-          social: -6
+          physical: 8
+          psychological: 6
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -1029,17 +1029,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: PARTIDA ONLINE
+        text: "PARTIDA E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -5
-          psychological: 4
-          social: 6
-          study: -3
+          physical: -4
+          psychological: 6
+          social: 8
+          study: 0
         minigame: 0
         tags:
         - social
-        consequence: "VOC\xCA JOGOU PENSANDO NA MAT\xC9RIA."
+        consequence: "VOC\u00ca JOGOU PENSANDO NA MAT\u00c9RIA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d09_manha
@@ -1053,9 +1053,9 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -1
-          psychological: 3
-          social: -3
+          physical: -4
+          psychological: -6
+          social: -4
           study: 4
         minigame: 1
         tags:
@@ -1067,10 +1067,10 @@ MonoBehaviour:
         text: "TRABALHAR NO LABORAT\u00d3RIO"
         subtext: 
         effect:
-          physical: -6
-          psychological: 5
-          social: -1
-          study: 1
+          physical: -5
+          psychological: -7
+          social: 0
+          study: 3
         minigame: 0
         tags:
         - faltar
@@ -1080,7 +1080,7 @@ MonoBehaviour:
     - id: d09_tarde
       day: 9
       stage: 1
-      context: "SKY PROP\xD5E RESOLVER A TAREFA EM DUPLA. O REL\xD3GIO N\xC3O PERDOA."
+      context: "SKY PROP\u00d5E RESOLVER A TAREFA EM DUPLA. O REL\u00d3GIO N\u00c3O PERDOA."
       characters:
       - C
       alternatives:
@@ -1088,10 +1088,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 4
-          social: -2
-          study: 10
+          physical: -4
+          psychological: -6
+          social: -5
+          study: 7
         minigame: 0
         tags:
         - estudo
@@ -1103,8 +1103,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -8
-          psychological: -1
-          social: 1
+          psychological: 6
+          social: 4
           study: 0
         minigame: 2
         tags:
@@ -1116,10 +1116,10 @@ MonoBehaviour:
         text: TAREFA EM DUPLA
         subtext: 
         effect:
-          physical: -7
-          psychological: 0
-          social: 9
-          study: 5
+          physical: 0
+          psychological: 6
+          social: 8
+          study: 4
         minigame: 0
         tags:
         - encontro
@@ -1129,7 +1129,7 @@ MonoBehaviour:
     - id: d09_extra
       day: 9
       stage: 2
-      context: "CHEGOU UM CONVITE PARA HOJE, COM ENTREGA PARA AMANH\xC3."
+      context: "CHEGOU UM CONVITE PARA HOJE, COM ENTREGA PARA AMANH\u00c3."
       characters:
       - A
       alternatives:
@@ -1137,9 +1137,9 @@ MonoBehaviour:
         text: "CONFIRMAR PRESEN\xC7A"
         subtext: 
         effect:
-          physical: -3
-          psychological: 2
-          social: 4
+          physical: -5
+          psychological: -6
+          social: 8
           study: -2
         minigame: 0
         tags: []
@@ -1150,10 +1150,10 @@ MonoBehaviour:
         text: RECUSAR O CONVITE
         subtext: 
         effect:
-          physical: -2
-          psychological: 1
+          physical: 0
+          psychological: 0
           social: -7
-          study: 1
+          study: 2
         minigame: 0
         tags: []
         consequence: "VOC\xCA DISSE QUE N\xC3O CONFIRMA HOJE."
@@ -1162,7 +1162,7 @@ MonoBehaviour:
     - id: d09_noite
       day: 9
       stage: 3
-      context: "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI AT\xC9 DE MADRUGADA."
+      context: "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI AT\u00c9 DE MADRUGADA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       - B
@@ -1171,9 +1171,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 4
-          psychological: -4
-          social: -3
+          physical: 8
+          psychological: 6
+          social: -4
           study: 0
         minigame: 0
         tags:
@@ -1182,18 +1182,18 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "FESTA AT\xC9 TARDE"
+        text: "FESTA E CELULAR NA VOLTA"
         subtext: 
         effect:
-          physical: -7
-          psychological: 7
-          social: 11
+          physical: -9
+          psychological: -8
+          social: 10
           study: -5
         minigame: 0
         tags:
         - social
         - sair
-        consequence: "A FESTA FOI \xD3TIMA AT\xC9 VOC\xCA LEMBRAR DA ENTREGA."
+        consequence: "A FESTA FOI \u00d3TIMA AT\u00c9 VOC\u00ca LEMBRAR DA ENTREGA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d10_manha
@@ -1207,10 +1207,10 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -3
-          psychological: 1
-          social: -1
-          study: 4
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 5
         minigame: 1
         tags:
         - aula
@@ -1221,10 +1221,10 @@ MonoBehaviour:
         text: "CAF\u00c9 NA CANTINA"
         subtext: 
         effect:
-          physical: -1
+          physical: 0
           psychological: 0
-          social: 4
-          study: -2
+          social: 7
+          study: -3
         minigame: 0
         tags:
         - faltar
@@ -1234,7 +1234,7 @@ MonoBehaviour:
     - id: d10_tarde
       day: 10
       stage: 1
-      context: DEPOIS DA DEVOLUTIVA, RONALDO QUER CONVERSAR COM CALMA.
+      context: "DEPOIS DA DEVOLUTIVA, RONALDO QUER CONVERSAR COM CALMA."
       characters:
       - A
       alternatives:
@@ -1242,10 +1242,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 4
-          social: -8
-          study: 6
+          physical: 0
+          psychological: -8
+          social: 0
+          study: 8
         minigame: 0
         tags:
         - estudo
@@ -1256,9 +1256,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -7
-          psychological: -4
-          social: 6
+          physical: -10
+          psychological: 8
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -1270,8 +1270,8 @@ MonoBehaviour:
         text: CONVERSAR COM RONALDO
         subtext: 
         effect:
-          physical: -1
-          psychological: -6
+          physical: 0
+          psychological: 0
           social: 10
           study: 0
         minigame: 0
@@ -1283,7 +1283,7 @@ MonoBehaviour:
     - id: d10_noite
       day: 10
       stage: 3
-      context: "O GRUPO DA TURMA EST\xC1 COMENTANDO A DEVOLUTIVA."
+      context: "O GRUPO DA TURMA EST\u00c1 COMENTANDO A DEVOLUTIVA. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - C
       alternatives:
@@ -1291,9 +1291,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 7
-          psychological: -6
-          social: -1
+          physical: 10
+          psychological: 0
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -1302,23 +1302,23 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: CONVERSAR NO GRUPO
+        text: "GRUPO E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -2
+          physical: 0
           psychological: 0
-          social: 3
+          social: 10
           study: 0
         minigame: 0
         tags:
         - social
-        consequence: "MUITA OPINI\xC3O, ALGUM CONSOLO."
+        consequence: "MUITA OPINI\u00c3O, ALGUM CONSOLO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d11_manha
       day: 11
       stage: 0
-      context: "\u00daLTIMO ASSUNTO DA PROVA. SUAS P\u00c1LPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS EST\u00c1 TRANQUILO."
+      context: "\u00daLTIMO ASSUNTO DA PROVA. SUAS P\u00c1LPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS EST\u00c1 TRANQUILO. AMANH\u00c3 HAVER\u00c1 APRESENTA\u00c7\u00c3O NA REVIS\u00c3O EM GRUPO."
       characters:
       - B
       alternatives:
@@ -1327,9 +1327,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -5
-          psychological: 1
-          social: -1
-          study: 4
+          psychological: -8
+          social: 0
+          study: 5
         minigame: 1
         tags:
         - aula
@@ -1340,10 +1340,10 @@ MonoBehaviour:
         text: "FAZER UMA PAUSA NO JARDIM"
         subtext: 
         effect:
-          physical: 5
-          psychological: -3
-          social: 1
-          study: -2
+          physical: 6
+          psychological: 7
+          social: 0
+          study: -3
         minigame: 0
         tags:
         - faltar
@@ -1353,7 +1353,7 @@ MonoBehaviour:
     - id: d11_tarde
       day: 11
       stage: 1
-      context: "FL\xC1VIO PRECISA DE UMA M\xC3O A TARDE INTEIRA."
+      context: "FL\u00c1VIO PRECISA DE UMA M\u00c3O A TARDE INTEIRA."
       characters:
       - B
       alternatives:
@@ -1361,10 +1361,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -3
-          psychological: 5
-          social: -6
-          study: 7
+          physical: 0
+          psychological: -8
+          social: -7
+          study: 8
         minigame: 0
         tags:
         - estudo
@@ -1375,9 +1375,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -6
-          psychological: -4
-          social: 4
+          physical: -10
+          psychological: 0
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -1390,9 +1390,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -5
-          psychological: 0
-          social: 7
-          study: 1
+          psychological: 8
+          social: 10
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -1402,7 +1402,7 @@ MonoBehaviour:
     - id: d11_noite
       day: 11
       stage: 3
-      context: "CAMPEONATO ENTRE AMIGOS. NINGU\xC9M GOSTA DE PERDER."
+      context: "CAMPEONATO ENTRE AMIGOS. NINGU\u00c9M GOSTA DE PERDER. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - B
       alternatives:
@@ -1411,8 +1411,8 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 10
-          psychological: -8
-          social: -4
+          psychological: 8
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -1421,17 +1421,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: JOGOS COMPETITIVOS
+        text: "CAMPEONATO E OLHAR O FEED"
         subtext: 
         effect:
-          physical: -4
-          psychological: 7
-          social: 6
+          physical: 0
+          psychological: -7
+          social: 8
           study: -2
         minigame: 0
         tags:
         - social
-        consequence: "A COMPETI\xC7\xC3O ESQUENTOU A CABE\xC7A."
+        consequence: "A COMPETI\u00c7\u00c3O ESQUENTOU A CABE\u00c7A. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d12_manha
@@ -1446,9 +1446,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: -5
-          psychological: 5
-          social: -1
-          study: 2
+          psychological: -8
+          social: -5
+          study: 5
         minigame: 1
         tags:
         - aula
@@ -1459,10 +1459,10 @@ MonoBehaviour:
         text: "VER VIDEOAULA NA BIBLIOTECA"
         subtext: 
         effect:
-          physical: -2
-          psychological: -4
-          social: -6
-          study: 1
+          physical: 0
+          psychological: -5
+          social: -5
+          study: 3
         minigame: 0
         tags:
         - faltar
@@ -1472,7 +1472,7 @@ MonoBehaviour:
     - id: d12_tarde
       day: 12
       stage: 1
-      context: A TURMA VAI REVISAR JUNTA. MUITA TROCA E MUITA ANSIEDADE NO AR.
+      context: "A TURMA VAI REVISAR JUNTA. MUITA TROCA E MUITA ANSIEDADE NO AR."
       characters:
       - C
       alternatives:
@@ -1480,10 +1480,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -1
-          psychological: 6
-          social: -8
-          study: 5
+          physical: -5
+          psychological: -8
+          social: -7
+          study: 8
         minigame: 0
         tags:
         - estudo
@@ -1494,9 +1494,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -6
-          psychological: -4
-          social: 6
+          physical: -10
+          psychological: 8
+          social: 5
           study: 0
         minigame: 2
         tags:
@@ -1509,9 +1509,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 0
-          psychological: 5
-          social: 6
-          study: 4
+          psychological: 8
+          social: 10
+          study: 5
         minigame: 0
         tags:
         - encontro
@@ -1521,7 +1521,7 @@ MonoBehaviour:
     - id: d12_extra
       day: 12
       stage: 2
-      context: "REVIS\xC3O DE \xDALTIMA HORA: PEDIRAM ALGU\xC9M PARA APRESENTAR UM TEMA."
+      context: "REVIS\u00c3O DE \u00daLTIMA HORA: PEDIRAM ALGU\u00c9M PARA APRESENTAR UM TEMA."
       characters:
       - B
       alternatives:
@@ -1529,10 +1529,10 @@ MonoBehaviour:
         text: APRESENTAR PARA O GRUPO
         subtext: 
         effect:
-          physical: -2
-          psychological: 1
-          social: 4
-          study: 4
+          physical: -4
+          psychological: -9
+          social: 8
+          study: 5
         minigame: 0
         tags: []
         consequence: "VOC\xCA EXPLICOU, GAGUEJOU E APRENDEU."
@@ -1542,10 +1542,10 @@ MonoBehaviour:
         text: REVISAR POR CONTA
         subtext: 
         effect:
-          physical: -2
-          psychological: 2
+          physical: 0
+          psychological: -7
           social: -6
-          study: 3
+          study: 5
         minigame: 0
         tags: []
         consequence: "SIL\xCANCIO, FOCO E NENHUMA PLATEIA."
@@ -1554,7 +1554,7 @@ MonoBehaviour:
     - id: d12_noite
       day: 12
       stage: 3
-      context: "ENCONTRO DE REVIS\xC3O \xC0 NOITE, PARA QUEM AINDA TEM F\xD4LEGO."
+      context: "ENCONTRO DE REVIS\u00c3O \u00c0 NOITE, PARA QUEM AINDA TEM F\u00d4LEGO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - C
       alternatives:
@@ -1562,8 +1562,8 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 6
-          psychological: -6
+          physical: 10
+          psychological: 8
           social: -5
           study: 0
         minigame: 0
@@ -1573,17 +1573,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "ENCONTRO DE REVIS\xC3O"
+        text: "REVIS\u00c3O E CELULAR NA VOLTA"
         subtext: 
         effect:
-          physical: -7
-          psychological: 5
-          social: 4
-          study: 2
+          physical: 0
+          psychological: -6
+          social: 8
+          study: 4
         minigame: 0
         tags:
         - social
-        consequence: REVISAR EM BANDO CANSOU, MAS AJUDOU.
+        consequence: "REVISAR EM BANDO CANSOU, MAS AJUDOU. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d13_manha
@@ -1597,9 +1597,9 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -5
-          psychological: 5
-          social: -4
+          physical: 0
+          psychological: -8
+          social: 0
           study: 5
         minigame: 1
         tags:
@@ -1612,9 +1612,9 @@ MonoBehaviour:
         subtext: 
         effect:
           physical: 0
-          psychological: -5
-          social: 2
-          study: -2
+          psychological: 7
+          social: 6
+          study: -3
         minigame: 0
         tags:
         - faltar
@@ -1624,7 +1624,7 @@ MonoBehaviour:
     - id: d13_tarde
       day: 13
       stage: 1
-      context: RONALDO QUER SE ENCONTRAR ANTES QUE CADA UM SIGA SEU RUMO.
+      context: "RONALDO QUER SE ENCONTRAR ANTES QUE CADA UM SIGA SEU RUMO."
       characters:
       - A
       alternatives:
@@ -1632,9 +1632,9 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -5
-          psychological: 2
-          social: -8
+          physical: 0
+          psychological: -8
+          social: 0
           study: 8
         minigame: 0
         tags:
@@ -1646,9 +1646,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -2
-          psychological: -2
-          social: 2
+          physical: -10
+          psychological: 8
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -1660,10 +1660,10 @@ MonoBehaviour:
         text: ENCONTRAR RONALDO
         subtext: 
         effect:
-          physical: -5
-          psychological: -3
-          social: 11
-          study: -1
+          physical: 0
+          psychological: 0
+          social: 10
+          study: 0
         minigame: 0
         tags:
         - encontro
@@ -1673,7 +1673,7 @@ MonoBehaviour:
     - id: d13_noite
       day: 13
       stage: 3
-      context: "DESPEDIDA CURTA, S\xD3 PARA ABRA\xC7AR A TURMA E VOLTAR CEDO."
+      context: "DESPEDIDA CURTA, S\u00d3 PARA ABRA\u00c7AR A TURMA E VOLTAR CEDO. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       - B
@@ -1683,9 +1683,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 4
-          psychological: -4
-          social: -3
+          physical: 10
+          psychological: 0
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -1694,18 +1694,18 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: DESPEDIDA DA TURMA
+        text: "DESPEDIDA E CELULAR NA VOLTA"
         subtext: 
         effect:
-          physical: -6
-          psychological: -2
-          social: 10
-          study: -1
+          physical: -4
+          psychological: 7
+          social: 9
+          study: 0
         minigame: 0
         tags:
         - social
         - sair
-        consequence: "FOI R\xC1PIDO E DEU AQUELE APOIO QUE FALTAVA."
+        consequence: "FOI R\u00c1PIDO E DEU AQUELE APOIO QUE FALTAVA. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     - id: d14_manha
@@ -1719,9 +1719,9 @@ MonoBehaviour:
         text: "ASSISTIR \u00c0 AULA"
         subtext: 
         effect:
-          physical: -1
-          psychological: 5
-          social: -2
+          physical: -5
+          psychological: -8
+          social: 0
           study: 5
         minigame: 1
         tags:
@@ -1733,10 +1733,10 @@ MonoBehaviour:
         text: "ORGANIZAR O MATERIAL"
         subtext: 
         effect:
-          physical: 1
-          psychological: -7
-          social: -4
-          study: 0
+          physical: 0
+          psychological: 6
+          social: 0
+          study: 1
         minigame: 0
         tags:
         - faltar
@@ -1746,7 +1746,7 @@ MonoBehaviour:
     - id: d14_tarde
       day: 14
       stage: 1
-      context: "SKY PROP\xD5E TROCAR RESUMOS NA V\xC9SPERA."
+      context: "SKY PROP\u00d5E TROCAR RESUMOS NA V\u00c9SPERA."
       characters:
       - C
       alternatives:
@@ -1754,10 +1754,10 @@ MonoBehaviour:
         text: ESTUDAR
         subtext: 
         effect:
-          physical: -4
-          psychological: 4
-          social: -3
-          study: 10
+          physical: 0
+          psychological: -8
+          social: -7
+          study: 8
         minigame: 0
         tags:
         - estudo
@@ -1768,9 +1768,9 @@ MonoBehaviour:
         text: ACADEMIA
         subtext: 
         effect:
-          physical: -4
+          physical: -10
           psychological: 0
-          social: 3
+          social: 0
           study: 0
         minigame: 2
         tags:
@@ -1782,10 +1782,10 @@ MonoBehaviour:
         text: TROCAR RESUMOS COM SKY
         subtext: 
         effect:
-          physical: -5
-          psychological: 3
-          social: 7
-          study: 4
+          physical: 0
+          psychological: 8
+          social: 10
+          study: 5
         minigame: 0
         tags:
         - encontro
@@ -1795,7 +1795,7 @@ MonoBehaviour:
     - id: d14_noite
       day: 14
       stage: 3
-      context: "A TURMA ABRIU UMA \xDALTIMA CHAMADA PARA DESEJAR BOA SORTE."
+      context: "A TURMA ABRIU UMA \u00daLTIMA CHAMADA PARA DESEJAR BOA SORTE. DEPOIS, D\u00c1 VONTADE DE OLHAR O TELEFONE S\u00d3 MAIS UM POUQUINHO."
       characters:
       - A
       - B
@@ -1805,9 +1805,9 @@ MonoBehaviour:
         text: DORMIR CEDO
         subtext: 
         effect:
-          physical: 7
-          psychological: -6
-          social: -1
+          physical: 10
+          psychological: 8
+          social: 0
           study: 0
         minigame: 0
         tags:
@@ -1816,17 +1816,17 @@ MonoBehaviour:
         provisional: 1
         hidden: 0
       - id: social
-        text: "\xDALTIMA CHAMADA"
+        text: "CHAMADA E UMA OLHADA NO FEED"
         subtext: 
         effect:
-          physical: -1
-          psychological: -3
+          physical: 0
+          psychological: 0
           social: 10
           study: 0
         minigame: 0
         tags:
         - social
-        consequence: TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO.
+        consequence: "TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO. VOC\u00ca PEGOU O TELEFONE S\u00d3 PARA DAR UMA OLHADA. UM V\u00cdDEO PUXOU OUTRO: DOOMSCROLLING AT\u00c9 PERDER A NO\u00c7\u00c3O DA HORA."
         provisional: 1
         hidden: 0
     characters:
@@ -2075,6 +2075,7 @@ MonoBehaviour:
       - Raster, Grid, Bitmap
       - Red, Green, Blue
       - Render, Geometry, Buffer
+      - "Rotation, Gamma, Brightness"
       correct: 1
       provisional: 1
     - id: q02_1
@@ -2107,6 +2108,7 @@ MonoBehaviour:
       - 2x2
       - 4x4
       - 3x3
+      - "2x3"
       correct: 2
       provisional: 1
     - id: q03_2
@@ -2117,6 +2119,7 @@ MonoBehaviour:
       - "N\xE3o, a ordem nunca importa"
       - "S\xF3 quando o \xE2ngulo \xE9 zero"
       - "Sim, em geral matrizes n\xE3o comutam"
+      - "N\u00e3o, desde que as matrizes tenham o mesmo tamanho"
       correct: 2
       provisional: 1
     - id: q04_1
@@ -2149,6 +2152,7 @@ MonoBehaviour:
       - Back-face culling
       - Teste de profundidade
       - Antialiasing
+      - "Aumento da intensidade da luz ambiente"
       correct: 2
       provisional: 1
     - id: q05_2
@@ -2159,6 +2163,7 @@ MonoBehaviour:
       - Um vetor normal
       - O menor elemento de uma imagem matricial
       - "Uma matriz de proje\xE7\xE3o"
+      - "Uma fonte de luz pontual"
       correct: 1
       provisional: 1
     - id: q06_1
@@ -2191,6 +2196,7 @@ MonoBehaviour:
       - Sombreamento de faces
       - Filtragem de texturas
       - Recorte de linhas
+      - "Interpola\u00e7\u00e3o de cores nos v\u00e9rtices"
       correct: 2
       provisional: 1
     - id: q07_2
@@ -2201,6 +2207,7 @@ MonoBehaviour:
       - "\xC9 descartada"
       - "\xC9 espelhada para dentro"
       - "\xC9 pintada de preto"
+      - "\u00c9 convertida em uma textura"
       correct: 0
       provisional: 1
     - id: q08_1
@@ -2211,6 +2218,7 @@ MonoBehaviour:
       - Aparecem menores
       - Aparecem maiores
       - "Mant\xEAm o mesmo tamanho na tela"
+      - "Ficam sempre transparentes"
       correct: 0
       provisional: 1
     - id: q08_2
@@ -2221,6 +2229,7 @@ MonoBehaviour:
       - Perspectiva com um ponto de fuga
       - "Ortogr\xE1fica"
       - Perspectiva com dois pontos de fuga
+      - "Perspectiva com tr\u00eas pontos de fuga"
       correct: 1
       provisional: 1
     - id: q09_1
@@ -2231,6 +2240,7 @@ MonoBehaviour:
       - "O cosseno do \xE2ngulo entre eles"
       - Um vetor perpendicular aos dois
       - "A \xE1rea de um tri\xE2ngulo"
+      - "Um vetor com a soma das dire\u00e7\u00f5es"
       correct: 0
       provisional: 1
     - id: q09_2
@@ -2241,6 +2251,7 @@ MonoBehaviour:
       - "A cor do v\xE9rtice"
       - A normal da face
       - A profundidade do pixel
+      - "A coordenada UV de cada pixel"
       correct: 1
       provisional: 1
     - id: q10_1
@@ -2251,6 +2262,7 @@ MonoBehaviour:
       - "Do \xE2ngulo entre a normal e a dire\xE7\xE3o da luz"
       - "Da posi\xE7\xE3o do observador"
       - "Da resolu\xE7\xE3o da textura"
+      - "Da ordem de desenho dos tri\u00e2ngulos"
       correct: 0
       provisional: 1
     - id: q10_2
@@ -2261,6 +2273,7 @@ MonoBehaviour:
       - Ambiente
       - Difusa
       - Especular
+      - "Transla\u00e7\u00e3o"
       correct: 2
       provisional: 1
     - id: q11_1
@@ -2271,6 +2284,7 @@ MonoBehaviour:
       - Gouraud
       - Flat
       - Phong
+      - "Mapeamento de textura"
       correct: 1
       provisional: 1
     - id: q11_2
@@ -2281,6 +2295,7 @@ MonoBehaviour:
       - As normais em cada pixel
       - "As posi\xE7\xF5es das luzes"
       - "As cores calculadas nos v\xE9rtices"
+      - "As coordenadas UV da c\u00e2mera"
       correct: 2
       provisional: 1
     - id: q12_1
@@ -2291,6 +2306,7 @@ MonoBehaviour:
       - "Definir a posi\xE7\xE3o da c\xE2mera"
       - "Mapear a textura na superf\xEDcie"
       - Calcular a profundidade
+      - "Determinar a intensidade da luz ambiente"
       correct: 1
       provisional: 1
     - id: q12_2
@@ -2301,6 +2317,7 @@ MonoBehaviour:
       - "Vers\xF5es reduzidas da textura para objetos distantes"
       - "V\xE1rias luzes por pixel"
       - Um segundo buffer de profundidade
+      - "Uma \u00fanica textura ampliada para todas as dist\u00e2ncias"
       correct: 0
       provisional: 1
     - id: q13_1
@@ -2311,6 +2328,7 @@ MonoBehaviour:
       - Fragment shader
       - Vertex shader
       - Compute shader
+      - "Geometry shader"
       correct: 1
       provisional: 1
     - id: q13_2
@@ -2321,6 +2339,7 @@ MonoBehaviour:
       - A conectividade da malha
       - A cor de cada fragmento
       - A ordem das cenas
+      - "O n\u00famero de v\u00e9rtices da malha"
       correct: 1
       provisional: 1
     - id: q14_1
@@ -2331,6 +2350,7 @@ MonoBehaviour:
       - "Dobrar a resolu\xE7\xE3o da tela"
       - Evitar exibir uma imagem desenhada pela metade
       - "Guardar duas c\xE2meras"
+      - "Eliminar a necessidade de rasteriza\u00e7\u00e3o"
       correct: 1
       provisional: 1
     - id: q14_2

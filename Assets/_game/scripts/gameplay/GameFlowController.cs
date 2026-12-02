@@ -90,19 +90,25 @@ namespace AmanhaEuEstudo.Gameplay
             if (string.IsNullOrWhiteSpace(text)) { next(); return; }
             presentationOpen = true;
             Narrative.Show("consequência", FormatNarrative(text));
-            Narrative.AddButton("continuar", () =>
-            {
-                Narrative.Hide();
-                EndPresentation();
-                next();
-            });
+            Narrative.AddButton("continuar", () => next());
         }
         private void FinishDirectDecision()
         {
             var end = deferredEnd;
             deferredEnd = null;
-            if (end != null) end();
-            else if (SceneManager.GetActiveScene().name == config.collegeScene) GoHome();
+            if (end != null)
+            {
+                Narrative.Hide();EndPresentation();end();
+            }
+            else if (SceneManager.GetActiveScene().name == config.collegeScene)
+            {
+                Narrative.Hide();EndPresentation();GoHome();
+            }
+            else sceneFlow.Transition(() =>
+            {
+                Narrative.Hide();
+                EndPresentation();
+            });
         }
 
 
@@ -157,6 +163,7 @@ namespace AmanhaEuEstudo.Gameplay
         // The only place a new match starts (title screen, INICIAR). The save file is not touched.
         public void StartNewGame(string rawName)
         {
+            store=null;
             BeginSession(rawName);
         }
 
@@ -175,9 +182,39 @@ namespace AmanhaEuEstudo.Gameplay
             tutorialPending = true;
         }
 
+        // Explicit development entry point. Neutral history permits jumping to a real catalog event.
+        public bool BeginDebugSession(int day,DayStage stage,bool startExam=false,bool includeTutorial=false)
+        {
+            if(!Application.isEditor&&!Debug.isDebugBuild)return false;
+            StopAllCoroutines();
+            store=new MatchSaveStore(Path.Combine(Application.persistentDataPath,"debug_"+config.saveFileName));
+            BeginSession("DEBUG");
+            tutorialPending=includeTutorial;
+            var tutorial=Resources.Load<TutorialDefinition>("opening_tutorial");
+            if(tutorial!=null)
+                foreach(var section in tutorial.sections??Array.Empty<TutorialSection>())
+                    if(section!=null)Presentation.CompleteTutorial(section.id);
+            foreach(var ev in manager.Catalog.events)Presentation.CompleteContext(ev.id);
+            var state=manager.Match.Clone();
+            state.day=Mathf.Clamp(day,1,manager.Balance.totalDays);state.stage=stage;
+            state.phase=startExam?MatchPhase.PreparationFinished:MatchPhase.Playing;
+            if(startExam){state.day=manager.Balance.totalDays;state.stage=DayStage.Night;}
+            state.history.Clear();
+            foreach(var slot in manager.Balance.Schedule())
+            {
+                if(!startExam && slot.day==state.day && slot.stage==state.stage)break;
+                var ev=manager.Catalog.EventAt(slot.day,slot.stage);
+                if(ev==null||ev.alternatives.Length==0)return false;
+                state.history.Add(new DecisionRecord {day=slot.day,stage=slot.stage,eventId=ev.id,
+                    alternativeId=ev.alternatives[0].id,stateBefore=state.Values,stateAfter=state.Values,rawAfter=state.Values});
+            }
+            return manager.LoadGame(state);
+        }
+
         // CONTINUAR: loads the save and goes straight to the hub of the saved stage.
         public bool ContinueGame()
         {
+            store=null;
             if (!Store.TryLoad(manager.Balance, out var data)) return false;
             profile.SetName(data.playerName, texts.defaultPlayerName, config.playerNameMaxLength);
             ResetScreens();
@@ -248,6 +285,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (current == null || current.id != eventId) return false;
             var alternative = manager.GetAvailableAlternatives().Find(item => item.id == alternativeId);
             if (alternative == null) return false;
+            SoundEffects.Play("choice");
 
             if (manager.Match.stage == DayStage.Morning && !choosingAtCollege)
                 return sceneFlow.Load(config.collegeScene);
@@ -258,18 +296,58 @@ namespace AmanhaEuEstudo.Gameplay
                 if (alternative.minigame != MinigameKind.None)
                     Debug.LogWarning($"No scene for the {alternative.minigame} minigame: run 'Fase 3 > " +
                         "3 - Atualizar dados do fluxo'. Applying without it.", this);
-                resolving = true;
-                bool applied;
-                try { applied = manager.ApplyDecision(eventId, alternativeId); }
-                finally { resolving = false; }
-                if (applied) ShowConsequence(alternative.consequence, FinishDirectDecision);
-                return applied;
+                if (manager.Match.stage == DayStage.Night && !alternative.HasTag("sono"))
+                {
+                    presentationOpen = true;
+                    NightVideoTransition.Play(transform, () =>
+                    {
+                        presentationOpen = false;
+                        if (HasSession && manager.CurrentEvent?.id == eventId)
+                            ApplyDirectDecision(eventId, alternativeId, alternative.consequence);
+                    });
+                    return true;
+                }
+                return ApplyDirectDecision(eventId, alternativeId, alternative.consequence);
             }
 
             if (!sceneFlow.Load(scene)) return false;
             pending = new PendingMinigame(eventId, alternativeId, alternative.minigame);
             minigameScene = scene;
             return true;
+        }
+
+        private bool ApplyDirectDecision(string eventId, string alternativeId, string consequence)
+        {
+            var report = new MinigameReport { Before = manager.Match.Values };
+            resolving = true;
+            bool applied;
+            try { applied = manager.ApplyDecision(eventId, alternativeId); }
+            finally { resolving = false; }
+            if (applied)
+            {
+                report.After = manager.Match.Values;
+                ShowActivityResult(report, consequence);
+            }
+            return applied;
+        }
+
+        private void ShowActivityResult(MinigameReport report,string consequence)
+        {
+            if(minigames==null||minigames.overlayPrefab==null)
+            {ShowConsequence(consequence,FinishDirectDecision);return;}
+            presentationOpen=true;
+            var instance=Instantiate(minigames.overlayPrefab,transform);
+            var screens=instance.GetComponent<MinigameOverlays>();
+            if(screens==null)
+            {Destroy(instance);presentationOpen=false;ShowConsequence(consequence,FinishDirectDecision);return;}
+            screens.Initialize();
+            screens.Result.Show(minigames,report,manager.Balance,()=>
+            {
+                Destroy(instance);
+                if(string.IsNullOrWhiteSpace(consequence))
+                {FinishDirectDecision();}
+                else ShowConsequence(consequence,FinishDirectDecision);
+            },showScore:false);
         }
 
         public bool ChooseCollegeActivity(string eventId, string alternativeId)
@@ -280,7 +358,7 @@ namespace AmanhaEuEstudo.Gameplay
             finally { choosingAtCollege = false; }
         }
 
-        // "Dia X — Período", once for each stage.
+        // Show only the day number at the start of each stage.
         public void ShowPeriodCard()
         {
             var state = manager.Match;
@@ -291,7 +369,7 @@ namespace AmanhaEuEstudo.Gameplay
             cardDay = state.day;
             cardStage = state.stage;
             overlays.PeriodCard.Show(
-                string.Format(texts.periodCardFormat, state.day, StageName(state.stage)),
+                string.Format(texts.periodCardFormat, state.day),
                 config.periodCardDuration, config.periodCardFadeDuration);
         }
 
@@ -347,6 +425,8 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void FinishMinigameAfterMessage()
         {
+            Narrative.Hide();
+            EndPresentation();
             SessionReset.Apply();
             minigameScene = null;
             var end = deferredEnd;
@@ -375,10 +455,9 @@ namespace AmanhaEuEstudo.Gameplay
         // Defeat: the match is over and the save file stays as it was.
         private void HandleImbalance(Meter meter, MeterSide side)
         {
-            SoundEffects.Play("failure");
             if (!session.IsActive) return;
             session.End();
-            ShowEnd(texts.burnoutTitle, texts.burnoutBody, ReturnToMenu);
+            ShowEnd(texts.burnoutTitle, texts.ImbalanceMessage(meter, side), ReturnToMenu, gameOver:true);
         }
 
         // The preparation is over: the match goes on, and can still be saved, until the exam result.
@@ -465,12 +544,12 @@ namespace AmanhaEuEstudo.Gameplay
             ShowEnd(texts.noEventsTitle, texts.noEventsBody, () => RequestReturnToMenu());
         }
 
-        private void ShowEnd(string title, string body, Action leave)
+        private void ShowEnd(string title, string body, Action leave, bool gameOver = false)
         {
             Action show = () =>
             {
                 overlays.CloseAll();
-                overlays.MatchEnd.Show(title, body, texts.backToMenu, leave);
+                overlays.MatchEnd.Show(title, body, texts.backToMenu, leave, gameOver);
             };
             if (resolving) deferredEnd = show;
             else show();
@@ -553,6 +632,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (sceneFlow.IsLoading) return;
             ResetScreens();
             session.End();
+            store=null;
             skipOpeningOnce = true;
             sceneFlow.Load(config.menuScene);
         }

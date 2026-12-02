@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AmanhaEuEstudo.UI::AmanhaEuEstudo.UI.HudConfig
   fillDuration: 0.4
   easeOut: 1
-  lowThreshold: 25
+  lowThreshold: 20
   blinkSpeed: 2
   lowMinBrightness: 0.45
   barBackgroundColor: {r: 0.38, g: 0.38, b: 0.38, a: 1}

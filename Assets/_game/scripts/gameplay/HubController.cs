@@ -54,7 +54,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (flow != null) flow.PresentationEnded -= HandlePresentationEnded;
         }
 
-        private void Refresh()
+        private void Refresh(bool scheduleNarrative = true)
         {
             var manager = flow.Manager;
             var state = manager.Match;
@@ -110,10 +110,17 @@ namespace AmanhaEuEstudo.Gameplay
                     layout.bubblePositions[i],
                     () => Pick(option.choiceId));
             }
+            for (int i = 0; i < visible.Count && i < bubbles.Length; i++)
+                ChoiceImpactHover.Bind(bubbles[i].Button, flow, visible[i].choiceId, state.stage == DayStage.Morning);
+            foreach (var app in phone.GetComponentsInChildren<PhoneAppTile>(true))
+            {
+                string choiceId = HubOptions.ChoiceForApp(app.appId, config.appLinks, available);
+                ChoiceImpactHover.Bind(app.button, flow, choiceId, state.stage == DayStage.Morning);
+            }
             moreButton.gameObject.SetActive(HubOptions.PageCount(options.Count, perPage) > 1);
 
             phone.Apply(layout, config, available, state, manager.Balance);
-            narrative.Schedule();
+            if (scheduleNarrative) narrative.Schedule();
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (state.phase == MatchPhase.Playing && options.Count == 0) flow.ShowCatalogEnd();
         }
@@ -130,7 +137,7 @@ namespace AmanhaEuEstudo.Gameplay
         {
             if (flow.IsBlocked) return;
             page++;
-            Refresh();
+            Refresh(scheduleNarrative: false);
         }
 
         private void HandleApp(string appId)
@@ -155,7 +162,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (!flow.Choose(shownEventId, alternativeId)) return;
 
             // A minigame is loading; or the match was lost, with the end screen already on top.
-            if (flow.HasPendingMinigame || !flow.HasSession) return;
+            if (flow.HasPendingMinigame || !flow.HasSession || flow.IsBlocked) return;
             page = 0;
             Refresh();
             flow.ShowPeriodCard();

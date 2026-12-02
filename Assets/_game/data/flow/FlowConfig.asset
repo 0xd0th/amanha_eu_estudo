@@ -19,5 +19,6 @@ MonoBehaviour:
   saveFileName: save_slot_1.json
   playerNameMaxLength: 12
   fadeDuration: 0.35
+  activityFadeDuration: 0.18
   periodCardDuration: 1.4
   periodCardFadeDuration: 0.3

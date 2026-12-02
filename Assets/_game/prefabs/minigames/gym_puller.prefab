@@ -45,10 +45,10 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::AmanhaEuEstudo.Gameplay.GymExerciseMinigame
   NomeMinigame: puxador
-  TempoDuracao: 30
+  TempoDuracao: 12
   Dificuldade: 1
-  pressGain: 0.1
-  decayPerSecond: 0.05
+  pressGain: 0.025
+  decayPerSecond: 0.08
   failsInRed: 1
   redThreshold: 0.25
   targetThreshold: 0.65

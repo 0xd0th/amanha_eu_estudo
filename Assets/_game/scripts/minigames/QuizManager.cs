@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using System.Collections;
 
 public class QuizManager : MonoBehaviour
 {
@@ -18,29 +19,64 @@ public class QuizManager : MonoBehaviour
 
     [Header("Configuração do Quiz")]
     [SerializeField] private List<PerguntaQuiz> perguntas;
+    [Header("Feedback da resposta")]
+    [SerializeField, Min(0.1f)] private float answerFeedbackSeconds = 0.75f;
+    [SerializeField] private Color correctAnswerColor = new Color32(65, 220, 100, 255);
+    [SerializeField] private Color wrongAnswerColor = new Color32(255, 75, 75, 255);
+    [Header("Cronômetro único da rodada")]
+    [SerializeField, Min(0)] private float correctTimeBonus = 2f;
+    [SerializeField, Min(0)] private float wrongTimePenalty = 3f;
+    private AmanhaEuEstudo.Core.QuizRoundTimer roundTimer;
+    private bool roundFinished;
+
+    [Header("Piadas de encerramento (sorteadas por desempenho)")]
+    [SerializeField, Min(0)] private float finalFeedbackSeconds = 2.5f;
+    [SerializeField] private string[] highScoreJokes =
+    {
+        "O professor pediu seu currículo. Era só uma aula.",
+        "Você estudou tanto que o PDF pediu férias.",
+        "O gabarito conferiu as respostas com você.",
+        "Pode guardar a cola. Hoje ela ficou desempregada."
+    };
+    [SerializeField] private string[] mediumScoreJokes =
+    {
+        "Metade conhecimento, metade fé. Método científico?",
+        "O diploma vem. Talvez em suaves prestações.",
+        "Seu cérebro abriu algumas abas. Outras travaram.",
+        "Você e a matéria estão se conhecendo melhor."
+    };
+    [SerializeField] private string[] lowScoreJokes =
+    {
+        "Você marcou presença. O conhecimento faltou.",
+        "O chute foi forte. A direção, nem tanto.",
+        "Amanhã eu estudo. Hoje foi pesquisa de campo.",
+        "O conteúdo entrou por um ouvido e pediu transferência."
+    };
+    private TMP_Text[] answerLabels;
+    private Color[] originalLabelColors;
 
     private int perguntaAtual = 0;
     private int pontuacao = 0;
 
-    private float tempoRestante = 30f;
     private bool perguntaRespondida = false;
 
     private Button[] botoes;
     private bool configuredForLesson;
-    private float secondsPerQuestion = 30f;
+    private float initialRoundSeconds = 30f;
     [Header("Banco e prévia da rodada")]
     [SerializeField] private AmanhaEuEstudo.Core.EventCatalog questionBank;
     [SerializeField] private AmanhaEuEstudo.Core.BalanceConfig quizBalance;
     [SerializeField, Range(0, 100)] private int previewStudy = 30;
     [SerializeField, Min(0)] private int previewDebt;
-    public float SecondsPerQuestion => secondsPerQuestion;
+    public float InitialRoundSeconds => initialRoundSeconds;
+    public float RemainingSeconds => roundTimer != null ? roundTimer.RemainingSeconds : 0;
     public int QuestionCount => perguntas != null ? perguntas.Count : 0;
 
     // Called before Start: a round owns copied questions and its time limit.
     public void ConfigureRound(AmanhaEuEstudo.Core.QuizRound round)
     {
         if (botoes != null) throw new System.InvalidOperationException("Configure the quiz before Start.");
-        if (round == null || round.Questions == null || round.Questions.Length == 0 || round.SecondsPerQuestion <= 0)
+        if (round == null || round.Questions == null || round.Questions.Length == 0 || round.InitialSeconds <= 0)
             throw new System.ArgumentException("Invalid quiz round.");
         var configured = new List<PerguntaQuiz>();
         foreach (var q in round.Questions)
@@ -51,7 +87,7 @@ public class QuizManager : MonoBehaviour
             configured.Add(new PerguntaQuiz { enunciado = q.prompt, alternativas = (string[])q.options.Clone(), respostaCorreta = q.correct });
         }
         perguntas = configured;
-        secondsPerQuestion = round.SecondsPerQuestion;
+        initialRoundSeconds = round.InitialSeconds;
         configuredForLesson = true;
     }
 
@@ -89,8 +125,12 @@ public class QuizManager : MonoBehaviour
             opcao4
         };
 
+        answerLabels = new TMP_Text[botoes.Length];
+        originalLabelColors = new Color[botoes.Length];
         for (int i = 0; i < botoes.Length; i++)
         {
+            answerLabels[i] = botoes[i].GetComponentInChildren<TMP_Text>(true);
+            originalLabelColors[i] = answerLabels[i].color;
             int indice = i;
 
             botoes[i].onClick.AddListener(
@@ -98,29 +138,35 @@ public class QuizManager : MonoBehaviour
             );
         }
 
+        if (timeFill != null)
+        {
+            timeFill.type = Image.Type.Filled;
+            timeFill.fillMethod = Image.FillMethod.Horizontal;
+            timeFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            timeFill.preserveAspect = false;
+        }
+        roundTimer = new AmanhaEuEstudo.Core.QuizRoundTimer(initialRoundSeconds);
+        RefreshTimer();
         ExibirPergunta();
     }
 
     private void Update()
     {
-        if (perguntaRespondida || perguntaAtual >= perguntas.Count)
-            return;
-
-        tempoRestante -= Time.deltaTime;
-
-        timer.text = Mathf.CeilToInt(tempoRestante).ToString();
-        if (timeFill != null) timeFill.fillAmount = Mathf.Clamp01(tempoRestante / secondsPerQuestion);
-
-        if (tempoRestante <= 0)
+        // Pause only during answer feedback and when the game itself is paused.
+        if (roundFinished || perguntaRespondida || roundTimer == null) return;
+        roundTimer.Tick(Time.deltaTime);
+        RefreshTimer();
+        if (roundTimer.IsExpired)
         {
-            tempoRestante = 0;
-            perguntaRespondida = true;
-
             AmanhaEuEstudo.Gameplay.SoundEffects.Play("timeout");
-            Debug.Log("Tempo esgotado!");
-
-            ProximaPergunta();
+            FinalizarQuiz();
         }
+    }
+
+    private void RefreshTimer()
+    {
+        if(timer!=null)timer.text=Mathf.CeilToInt(RemainingSeconds).ToString();
+        if(timeFill!=null)timeFill.fillAmount=roundTimer!=null?roundTimer.Fill:0;
     }
 
     private void ExibirPergunta()
@@ -132,15 +178,12 @@ public class QuizManager : MonoBehaviour
         }
 
         perguntaRespondida = false;
-        tempoRestante = secondsPerQuestion;
-
-        timer.text = Mathf.CeilToInt(secondsPerQuestion).ToString();
-        if (timeFill != null) timeFill.fillAmount = 1f;
+        RefreshTimer();
 
         PerguntaQuiz atual = perguntas[perguntaAtual];
 
         pergunta.text =
-            $"Pergunta {perguntaAtual + 1}/{perguntas.Count}\n\n" +
+            $"{perguntaAtual + 1}/{perguntas.Count}\n\n" +
             atual.enunciado;
 
         for (int i = 0; i < botoes.Length; i++)
@@ -151,6 +194,7 @@ public class QuizManager : MonoBehaviour
                 botoes[i].GetComponentInChildren<TMP_Text>();
 
             texto.text = atual.alternativas[i];
+            texto.color = originalLabelColors[i];
 
             botoes[i].interactable = true;
         }
@@ -158,7 +202,7 @@ public class QuizManager : MonoBehaviour
 
     private void VerificarResposta(int alternativa)
     {
-        if (perguntaRespondida)
+        if (perguntaRespondida || roundFinished || roundTimer == null || roundTimer.IsExpired)
             return;
 
         perguntaRespondida = true;
@@ -168,16 +212,34 @@ public class QuizManager : MonoBehaviour
         if (alternativa == atual.respostaCorreta)
         {
             pontuacao++;
+            roundTimer.Adjust(Mathf.Max(0, correctTimeBonus));
             AmanhaEuEstudo.Gameplay.SoundEffects.Play("correct");
             Debug.Log("Resposta correta!");
         }
         else
         {
+            roundTimer.Adjust(-Mathf.Max(0, wrongTimePenalty));
             AmanhaEuEstudo.Gameplay.SoundEffects.Play("wrong");
             Debug.Log("Resposta incorreta!");
         }
 
-        ProximaPergunta();
+        // Keep this question visible and locked so repeated clicks cannot skip questions.
+        foreach (var button in botoes) button.interactable = false;
+        answerLabels[alternativa].color = alternativa == atual.respostaCorreta
+            ? correctAnswerColor : wrongAnswerColor;
+        RefreshTimer();
+        float adjustment = alternativa == atual.respostaCorreta ? Mathf.Max(0,correctTimeBonus) : -Mathf.Max(0,wrongTimePenalty);
+        string delta = adjustment >= 0 ? $"+{adjustment:0.#}" : $"{adjustment:0.#}";
+        pergunta.text += roundTimer.IsExpired ? "\n\nTempo esgotado!" : $"\n\n{delta}s no cronômetro";
+        StartCoroutine(AdvanceAfterFeedback());
+    }
+
+    private IEnumerator AdvanceAfterFeedback()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0.1f, answerFeedbackSeconds));
+        if (roundFinished) yield break;
+        if (roundTimer.IsExpired) FinalizarQuiz();
+        else ProximaPergunta();
     }
 
     private void ProximaPergunta()
@@ -194,10 +256,13 @@ public class QuizManager : MonoBehaviour
 
     private void FinalizarQuiz()
     {
+        if (roundFinished) return;
+        roundFinished = true;
         perguntaRespondida = true;
+        AmanhaEuEstudo.Gameplay.EnvironmentAmbienceBootstrap.PlayAfterLesson(gameObject.scene);
 
         pergunta.text =
-            "Quiz finalizado!\n\n" +
+            PickFinalJoke() + "\n\n" +
             $"Pontuacao: {pontuacao}/{perguntas.Count}";
 
         timer.text = "";
@@ -209,6 +274,22 @@ public class QuizManager : MonoBehaviour
         }
 
         Debug.Log($"Pontuacao final: {pontuacao}");
+        StartCoroutine(CompleteAfterFinalFeedback());
+    }
+
+    private string PickFinalJoke()
+    {
+        float score = perguntas.Count > 0 ? pontuacao / (float)perguntas.Count : 0;
+        var jokes = score >= 0.8f ? highScoreJokes : score >= 0.5f ? mediumScoreJokes : lowScoreJokes;
+        if (jokes == null || jokes.Length == 0) return "Amanhã eu estudo. Hoje foi pesquisa de campo.";
+        string joke = jokes[Random.Range(0, jokes.Length)];
+        return string.IsNullOrWhiteSpace(joke) ? "O conteúdo pediu uma segunda chance." : joke;
+    }
+
+    private IEnumerator CompleteAfterFinalFeedback()
+    {
+        // Leave enough time to read the joke before the shared results overlay opens.
+        yield return new WaitForSeconds(Mathf.Max(0, finalFeedbackSeconds));
         OnQuizCompleted?.Invoke(pontuacao, perguntas.Count);
     }
 }

@@ -7,7 +7,7 @@ Resumo para as duas pessoas revisarem antes de migrar dados. Fonte: `mecanica_de
 | código | no código | nome provisório | início | limites | derrota |
 |---|---|---|---|---|---|
 | F | `Meter.Physical` | Físico / repouso | 50 | 0–100 | valor bruto ≤ 0 ou ≥ 100 |
-| P | `Meter.Psychological` | Psicológico / pressão | 50 | 0–100 | valor bruto ≤ 0 ou ≥ 100 |
+| P | `Meter.Psychological` | Bem-estar mental | 50 | 0–100 | valor bruto ≤ 0 ou ≥ 100 |
 | S | `Meter.Social` | Social | 50 | 0–100 | valor bruto ≤ 0 ou ≥ 100 |
 | E | `Meter.Study` | Estudo | 30 | 0–100 | nunca |
 

@@ -29,6 +29,7 @@ MonoBehaviour:
         height: 0.7245
       aspect: 0.28759766
   - name: esteira
+    background: {fileID: 21300000, guid: 8f4235e7a4e74861ae5b11730ac44f27, type: 3}
     tube:
       parts:
       - sprite: {fileID: 2849524320229478100, guid: ba51bbd06fee1480284709cbe875d1c2, type: 3}
@@ -45,6 +46,7 @@ MonoBehaviour:
         height: 0.696
       aspect: 0.3881836
   - name: halteres
+    background: {fileID: 21300000, guid: 26c6262d8137413cb9aa480df8e9474d, type: 3}
     tube:
       parts:
       - sprite: {fileID: -4577494909203894890, guid: c10be5985fbac43b498e76b8cac00f7e, type: 3}

@@ -60,6 +60,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void Build(TutorialConfig newConfig, TMP_FontAsset newFont)
         {
+            SoundEffects.Play("tutorial_open");
             config = newConfig;
             font = newFont;
             if (PageCount == 0)
@@ -124,6 +125,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void Advance()
         {
+            SoundEffects.Play("tutorial_click");
             page++;
             if (page >= PageCount) Close();
             else Render();
@@ -131,6 +133,7 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void Close()
         {
+            SoundEffects.Play("tutorial_click");
             Destroy(gameObject);
         }
 

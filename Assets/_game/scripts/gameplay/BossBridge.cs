@@ -22,6 +22,7 @@ namespace AmanhaEuEstudo.Gameplay
         public static void TryAttach(Scene scene, GameRoot root)
         {
             var flow = root.Flow;
+            if (SceneSearch.First<ComputerExamController>(scene) != null) return;
             if (!flow.IsExamRunning || scene.name != flow.Boss.examScene) return;
             var host = new GameObject("BossBridge");
             SceneManager.MoveGameObjectToScene(host, scene);

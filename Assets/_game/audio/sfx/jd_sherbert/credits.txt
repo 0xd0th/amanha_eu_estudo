@@ -1,5 +1,0 @@
-JDSherbert - Pixel Game Essentials SFX Pack (FREE)
-Autor: JDSherbert
-Origem: pacote fornecido pelo usuario, Mono/wav (SD).
-Arquivos renomeados para snake_case; audio original preservado.
-O pacote fornecido nao inclui arquivo de licenca. Nenhuma licenca adicional foi presumida.

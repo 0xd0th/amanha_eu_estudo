@@ -29,7 +29,16 @@ namespace AmanhaEuEstudo.EditorTools
             var balance = LoadOrCreate<BalanceConfig>(BalancePath);
             balance.rules = new BalanceRules
             {
-                meterNames = new[] { "Físico / repouso", "Psicológico / pressão", "Social", "Estudo" },
+                meterNames = new[] { "Físico / repouso", "Bem-estar mental", "Social", "Estudo" },
+                repetitionRules = new[]
+                {
+                    new RepetitionRule { id="estudo_repetido", tag="estudo", stage=DayStage.Afternoon, threshold=3,
+                        effect=new EffectVector(0,-4,-3,0) },
+                    new RepetitionRule { id="sono_repetido", tag="sono", stage=DayStage.Night, threshold=3,
+                        effect=new EffectVector(0,0,-4,0) },
+                    new RepetitionRule { id="social_repetido", tag="social", stage=DayStage.Night, threshold=3,
+                        effect=new EffectVector(-4,-2,0,0) },
+                },
             };
             EditorUtility.SetDirty(balance);
 

@@ -59,7 +59,7 @@ MonoBehaviour:
     - {x: -272, y: 244}
     - {x: -272, y: -260}
   - period: 2
-    background: {fileID: 1967229532925044619, guid: 11a488b01ef69467fadaaa6f0f01fe6c, type: 3}
+    background: {fileID: 2900795908869517037, guid: 4f7dd2bc933d640049434cdfd035ba4a, type: 3}
     backgroundSlot:
       catalog: {fileID: 0}
       slotId: 

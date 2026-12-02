@@ -4,12 +4,10 @@ using UnityEngine.UI;
 
 namespace AmanhaEuEstudo.Gameplay
 {
-    // Puts the storyboard title screen over the menu panel of the opening scene without editing it.
-    // The opening still controls when the panel appears; if anything is missing, the old menu stays.
+    // The opening owns the intro and title; the current menu prefab is mounted only when they finish.
     public static class OpeningSceneAdapter
     {
         private const string MenuPanelName = "MainMenuPanel";
-        private const string SplashPanelName = "SplashPanel";
 
         public static void TryAttach(Scene scene, GameRoot root)
         {
@@ -24,20 +22,30 @@ namespace AmanhaEuEstudo.Gameplay
                 return;
             }
 
+            cutscene.CompletionOverride = root.Flow.GoHome;
+            menu.gameObject.SetActive(false);
+            opening.MainMenuReady += () => AttachMenu(menu, cutscene, scene, root);
+            if (root.Flow.ConsumeSkipOpening()) opening.SkipToMainMenu();
+        }
+
+        private static void AttachMenu(Transform menu, NewGameCutsceneController cutscene, Scene scene, GameRoot root)
+        {
             foreach (Transform child in menu) child.gameObject.SetActive(false);
             var veil = menu.GetComponent<Image>();
             if (veil != null) veil.enabled = false;
 
             var view = Object.Instantiate(root.TitleScreenPrefab, menu, false);
-            view.Bind(root.Flow, cutscene);
-            cutscene.CompletionOverride = root.Flow.GoHome;
-
-            if (!root.Flow.ConsumeSkipOpening()) return;
-            // Disabled before its Start runs, so splash and video do not play again.
-            opening.enabled = false;
-            var splash = SceneSearch.Transform(scene, SplashPanelName);
-            if (splash != null) splash.gameObject.SetActive(false);
-            menu.gameObject.SetActive(true);
+            var settings = SceneSearch.Transform(scene, "SettingsPage");
+            if (settings != null)
+            {
+                var page = Object.Instantiate(settings.gameObject, view.transform, false);
+                var rect = (RectTransform)page.transform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = new Vector2(10, -100);
+                rect.sizeDelta = new Vector2(320, 660);
+                view.ConfigureSettingsPage(page);
+            }
+            view.Bind(root.Flow, cutscene, settings != null ? (System.Action)view.ShowSettingsPage : null);
         }
     }
 }

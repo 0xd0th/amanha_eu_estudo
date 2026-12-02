@@ -29,6 +29,7 @@ namespace AmanhaEuEstudo.Flow
     public class GymMachine
     {
         public string name;
+        public Sprite background;
         public TubeStyle tube;
     }
 

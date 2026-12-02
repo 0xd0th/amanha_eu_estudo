@@ -20,8 +20,11 @@ namespace AmanhaEuEstudo.Flow
         public void Tick(float delta,bool pressed)
         {
             if(IsOver||delta<=0)return;
-            Remaining=Math.Max(0,Remaining-delta);
-            Level=Math.Min(1,Math.Max(0,Level+(pressed?gain:-decay*delta)));
+            // Pressure falls on every frame, including frames with a new press.
+            // Clamp elapsed time to the exercise end so a slow frame cannot apply extra decay.
+            float elapsed=Math.Min(Remaining,delta);
+            Remaining=Math.Max(0,Remaining-elapsed);
+            Level=Math.Min(1,Math.Max(0,Level-decay*elapsed+(pressed?gain:0)));
             if(failsInRed&&red.Update(Level)){IsOver=true;return;}
             if(Remaining<=0)IsOver=true;
         }

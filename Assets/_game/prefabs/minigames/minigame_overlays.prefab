@@ -1555,6 +1555,10 @@ MonoBehaviour:
   continueButton: {fileID: 5536949021120181010}
   continueLabel: {fileID: 250004605515059186}
   animationDelay: 0.6
+  animationDuration: 1.2
+  barsCenter: {x: 0, y: 0}
+  barSpacing: 160
+  studyIcon: {fileID: 637686786427275523, guid: 888df2e7c287a495f94daab4e24c3b63, type: 3}
 --- !u!1001 &689434435965921012
 PrefabInstance:
   m_ObjectHideFlags: 0

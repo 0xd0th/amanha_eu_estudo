@@ -33,7 +33,7 @@ O modelo numérico usa provisoriamente quatro medidores:
 | Código | Medidor provisório | Objetivo | Condição de derrota |
 | --- | --- | --- | --- |
 | F | Físico/repouso | Permanecer longe dos extremos | Valor menor ou igual a 0, ou maior ou igual a 100 |
-| P | Psicológico/pressão | Permanecer longe dos extremos | Valor menor ou igual a 0, ou maior ou igual a 100 |
+| P | Bem-estar mental | Permanecer longe dos extremos | Valor menor ou igual a 0, ou maior ou igual a 100 |
 | S | Social | Permanecer longe dos extremos | Valor menor ou igual a 0, ou maior ou igual a 100 |
 | E | Estudo | Chegar o mais alto possível | Nunca provoca derrota diretamente |
 
@@ -97,9 +97,9 @@ Regras propostas para o primeiro protótipo:
 | Situação | Efeito adicional |
 | --- | --- |
 | Aula | +2 de estudo por resposta correta, com duas perguntas: bônus de 0, 2 ou 4 |
-| Academia concluída | −2 de pressão psicológica, além do efeito básico do evento |
+| Academia concluída | +2 de bem-estar mental, além do efeito básico do evento |
 | Academia sem conclusão | Sem bônus adicional; mantém o efeito básico da atividade |
-| Estudar à tarde e sair à noite | +3 de pressão e −3 de estudo, aplicados na decisão noturna |
+| Estudar à tarde e sair à noite | −3 de bem-estar mental e −3 de estudo, aplicados na decisão noturna |
 
 O combo de estudo e saída noturna é uma regra experimental explícita. Seu contexto pode representar uma revisão interrompida e preocupação com o conteúdo. Ele precisa de validação narrativa e de jogabilidade.
 

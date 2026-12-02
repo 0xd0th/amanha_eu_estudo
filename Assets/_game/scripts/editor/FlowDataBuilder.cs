@@ -120,7 +120,7 @@ namespace AmanhaEuEstudo.EditorTools
             t.pauseMenu = "VOLTAR AO MENU";
             t.pauseContinue = "CONTINUAR";
             t.pauseOptions = "OPÇÕES";
-            t.periodCardFormat = "Dia {0} — {1}";
+            t.periodCardFormat = "Dia {0}";
             t.burnoutTitle = "GAME OVER";
             t.burnoutBody = "VOCÊ TEVE UM BURNOUT E AGORA PRECISA SE CUIDAR";
             t.finalDayTitle = "DIA DA AVALIAÇÃO MAIS TEMIDA";

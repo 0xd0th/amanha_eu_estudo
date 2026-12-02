@@ -240,6 +240,8 @@ namespace AmanhaEuEstudo.Core.Simulation
 
         private static Model Build(BalanceRules balance, CatalogData catalog, bool withBonus)
         {
+            if (balance.repetitionRules != null && balance.repetitionRules.Length > 0)
+                throw new NotSupportedException("O explorador exato não representa sequências de repetição. Use RouteSimulator com o histórico completo para este balanceamento.");
             var combos = catalog.combos ?? new ComboRule[0];
             if (combos.Length > MaxCombos)
                 throw new NotSupportedException($"The explorer handles up to {MaxCombos} combos.");

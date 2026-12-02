@@ -30,7 +30,7 @@ MonoBehaviour:
   pauseMenu: VOLTAR AO MENU
   pauseContinue: CONTINUAR
   pauseOptions: "OP\xC7\xD5ES"
-  periodCardFormat: "Dia {0} \u2014 {1}"
+  periodCardFormat: "Dia {0}"
   stageNames:
   - "Manh\xE3"
   - Tarde
@@ -42,3 +42,22 @@ MonoBehaviour:
   burnoutBody: "VOC\xCA TEVE UM BURNOUT E AGORA PRECISA SE CUIDAR"
   finalDayTitle: "DIA DA AVALIA\xC7\xC3O MAIS TEMIDA"
   backToMenu: VOLTAR AO MENU
+  imbalanceEndings:
+  - meter: 1
+    side: 1
+    body: "VOC\u00ca RELAXOU DEMAIS, GOSTOU DA SENSA\u00c7\u00c3O E DECIDIU TRANCAR O CURSO PARA NUNCA MAIS SER PERTURBADO."
+  - meter: 1
+    side: 0
+    body: "VOC\u00ca FICOU MEIO TRISTONHO E DECIDIU TRANCAR O CURSO PARA SE CUIDAR."
+  - meter: 2
+    side: 0
+    body: "VOC\u00ca DESENVOLVEU MEDO DE PESSOAS E TRANCOU O CURSO PARA IR SE TRATAR."
+  - meter: 2
+    side: 1
+    body: "VOC\u00ca SAIU E FALTOU TANTO QUE REPROVOU POR FALTA."
+  - meter: 0
+    side: 1
+    body: "VOC\u00ca DESISTIU DO CURSO PARA VIRAR MAROMBEIRO."
+  - meter: 0
+    side: 0
+    body: "VOC\u00ca TEVE BURNOUT."

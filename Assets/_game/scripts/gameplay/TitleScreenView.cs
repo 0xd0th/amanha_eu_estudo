@@ -36,23 +36,52 @@ namespace AmanhaEuEstudo.Gameplay
         [SerializeField] private Button startButton;
         [SerializeField] private TMP_Text startLabel;
 
+        [SerializeField] private Button settingsButton;
+
+        private GameObject settingsPage;
+
         private GameFlowController flow;
         private NewGameCutsceneController cutscene;
         private bool starting;
         private int nameShownFrame;
 
-        public void Bind(GameFlowController newFlow, NewGameCutsceneController newCutscene)
+        public void Bind(GameFlowController newFlow, NewGameCutsceneController newCutscene, System.Action showSettings = null)
         {
             flow = newFlow;
             cutscene = newCutscene;
             ApplyTexts(flow.Texts);
             newGameButton.onClick.AddListener(HandleNewGame);
             continueButton.onClick.AddListener(HandleContinue);
-            quitButton.onClick.AddListener(() => { if (!flow.IsBlocked) flow.RequestQuit(); });
-            backButton.onClick.AddListener(ShowHome);
+            quitButton.onClick.AddListener(() => { if (!flow.IsBlocked) { SoundEffects.Play("menu_click"); flow.RequestQuit(); } });
+            backButton.onClick.AddListener(() => { SoundEffects.Play("menu_click"); ShowHome(); });
             startButton.onClick.AddListener(HandleStart);
             nameField.onSubmit.AddListener(_ => HandleStart());
+            if (settingsButton != null)
+            {
+                settingsButton.interactable = showSettings != null;
+                settingsButton.onClick.AddListener(() => { if (!flow.IsBlocked) { SoundEffects.Play("menu_click"); showSettings?.Invoke(); } });
+            }
             ShowHome();
+        }
+
+        public void ConfigureSettingsPage(GameObject page)
+        {
+            settingsPage = page;
+            page.SetActive(false);
+            foreach (var button in page.GetComponentsInChildren<Button>(true))
+                if (button.name == "BackButton")
+                {
+                    button.onClick = new Button.ButtonClickedEvent();
+                    button.onClick.AddListener(() => { SoundEffects.Play("menu_click"); page.SetActive(false); ShowHome(); });
+                }
+        }
+
+        public void ShowSettingsPage()
+        {
+            if (settingsPage == null) return;
+            homePage.SetActive(false);
+            namePage.SetActive(false);
+            settingsPage.SetActive(true);
         }
 
         // The opening hides and shows the menu panel: refresh CONTINUAR every time it comes back.
@@ -82,10 +111,12 @@ namespace AmanhaEuEstudo.Gameplay
 
         private void ShowHome()
         {
+            if (settingsPage != null) settingsPage.SetActive(false);
             namePage.SetActive(false);
             homePage.SetActive(true);
             bool hasSave = flow.HasValidSave;
-            continueButton.gameObject.SetActive(hasSave);
+            continueButton.gameObject.SetActive(true);
+            continueButton.interactable = hasSave;
             ((RectTransform)newGameButton.transform).anchoredPosition =
                 hasSave ? newGamePosition : newGameAlonePosition;
             // Nothing preselected: both buttons look the same, as in frame 07.
@@ -95,7 +126,7 @@ namespace AmanhaEuEstudo.Gameplay
         // A new game does not touch the save: it only changes when the player confirms "salvar?".
         private void HandleNewGame()
         {
-            if (!flow.IsBlocked) ShowNamePage();
+            if (!flow.IsBlocked) { SoundEffects.Play("menu_click"); ShowNamePage(); }
         }
 
         private void ShowNamePage()
@@ -111,6 +142,7 @@ namespace AmanhaEuEstudo.Gameplay
         private void HandleContinue()
         {
             if (flow.IsBlocked) return;
+            SoundEffects.Play("menu_click");
             if (!flow.ContinueGame()) ShowHome();
         }
 
@@ -125,6 +157,7 @@ namespace AmanhaEuEstudo.Gameplay
             if (starting || flow.IsBlocked || !namePage.activeSelf) return;
             // The Enter that opened this page must not submit it right away.
             if (Time.frameCount <= nameShownFrame + 1) return;
+            SoundEffects.Play("menu_click");
             starting = true;
             flow.StartNewGame(nameField.text);
             namePage.SetActive(false);

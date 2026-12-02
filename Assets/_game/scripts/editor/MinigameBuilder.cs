@@ -160,8 +160,8 @@ namespace AmanhaEuEstudo.EditorTools
             gym.machines = new[]
             {
                 new GymMachine { name = "puxador", tube = weights },
-                new GymMachine { name = "esteira", tube = cardio },
-                new GymMachine { name = "halteres", tube = weights },
+                new GymMachine { name = "esteira", tube = cardio, background = Art("screens/gym/fundo_esteira") },
+                new GymMachine { name = "halteres", tube = weights, background = Art("screens/gym/fundo_halteres") },
             };
         }
 
@@ -382,8 +382,8 @@ namespace AmanhaEuEstudo.EditorTools
             Cover(intro, "Background", Art("screens/gym/cenario_academia_1"));
 
             var machine = UiBuild.Stretched("MachineLayer", root.transform);
-            Cover(machine, "Background", Art("screens/gym/pov_fundo"));
-            Picture(machine, "Hands", Art("screens/gym/pov_puxador"), new Vector2(0, 102), new Vector2(1920, 1453));
+            var machineBackground = Cover(machine, "Background", Art("screens/gym/pov_fundo"));
+            var machineHands = Picture(machine, "Hands", Art("screens/gym/pov_puxador"), new Vector2(0, 102), new Vector2(1920, 1453));
             var tube = BuildTube(machine);
             Picture(machine, "Arrow", SpaceArrow, new Vector2(-682, -230), new Vector2(80, 124));
             Picture(machine, "SpaceKey", SpaceKey, new Vector2(-682, -380), new Vector2(380, 104));
@@ -395,6 +395,8 @@ namespace AmanhaEuEstudo.EditorTools
             UiBuild.Set(view, "introLayer", intro.gameObject);
             UiBuild.Set(view, "machineLayer", machine.gameObject);
             UiBuild.Set(view, "tube", tube);
+            UiBuild.Set(view, "machineBackground", machineBackground);
+            UiBuild.Set(view, "machineForeground", machineHands.gameObject);
             return Save(root, "skin_academia");
         }
 

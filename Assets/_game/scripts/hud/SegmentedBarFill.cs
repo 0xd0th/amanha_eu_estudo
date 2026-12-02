@@ -16,6 +16,10 @@ namespace AmanhaEuEstudo.UI
             area = normalizedArea; color = fillColor; Refresh();
         }
         public void SetAmount(float value) { amount = Mathf.Clamp01(value); Refresh(); }
+        public void SetAmount(float value, Color tint)
+        {
+            amount = Mathf.Clamp01(value); color = tint; Refresh();
+        }
         public void BuildCells()
         {
             if (cells != null && cells.Length == SegmentedBarMath.Count) return;

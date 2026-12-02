@@ -22,6 +22,7 @@ MonoBehaviour:
     highLimit: 100
     studyMin: 0
     studyMax: 100
+    consequenceMultiplier: 2.5
     quiz:
       questionsPerRound: 6
       baseSeconds: 30
@@ -35,6 +36,34 @@ MonoBehaviour:
       baseEasyWeight: 0.5
       studyEasyDecrease: 0.35
       debtEasyDecrease: 0.3
+    repetitionRules:
+    - id: estudo_repetido
+      tag: estudo
+      stage: 1
+      threshold: 3
+      effect:
+        physical: 0
+        psychological: -4
+        social: -3
+        study: 0
+    - id: sono_repetido
+      tag: sono
+      stage: 3
+      threshold: 3
+      effect:
+        physical: 0
+        psychological: 0
+        social: -4
+        study: 0
+    - id: social_repetido
+      tag: social
+      stage: 3
+      threshold: 3
+      effect:
+        physical: -4
+        psychological: -2
+        social: 0
+        study: 0
     totalDays: 14
     extraEventDays: 0300000006000000090000000c000000i
     mandatoryLessonDays: 01000000i
@@ -62,11 +91,11 @@ MonoBehaviour:
       maxCorrectAnswers: 0
       onCompletion:
         physical: 0
-        psychological: -2
+        psychological: 2
         social: 0
         study: 0
     meterNames:
     - "F\xEDsico / repouso"
-    - "Psicol\xF3gico / press\xE3o"
+    - "Bem-estar mental"
     - Social
     - Estudo

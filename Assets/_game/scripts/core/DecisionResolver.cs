@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace AmanhaEuEstudo.Core
@@ -41,7 +42,30 @@ namespace AmanhaEuEstudo.Core
                     }
                 }
             }
+            foreach (var rule in rules.repetitionRules ?? new RepetitionRule[0])
+                if (rule != null && rule.Applies(history, stage, alternative))
+                    parts.Add(new EffectPart(EffectSource.Repetition, rule.id, rule.effect));
+            // Scale here so history, application and hover preview see the same effective effects.
+            for(int i=0;i<parts.Count;i++)
+            {
+                var part=parts[i];
+                part.effect=ScaleEffect(part.effect,rules.consequenceMultiplier);
+                parts[i]=part;
+            }
             return parts.ToArray();
+        }
+
+        public static EffectVector ScaleEffect(EffectVector effect,float factor)
+        {
+            double multiplier=float.IsNaN(factor)||float.IsInfinity(factor)?1:Math.Max(0,factor);
+            return new EffectVector(Scale(effect.physical,multiplier),Scale(effect.psychological,multiplier),
+                Scale(effect.social,multiplier),Scale(effect.study,multiplier));
+        }
+
+        private static int Scale(int value,double multiplier)
+        {
+            double scaled=Math.Round(value*multiplier,MidpointRounding.AwayFromZero);
+            return (int)Math.Max(int.MinValue,Math.Min(int.MaxValue,scaled));
         }
 
         // Breaches are listed in the order F, P, S.

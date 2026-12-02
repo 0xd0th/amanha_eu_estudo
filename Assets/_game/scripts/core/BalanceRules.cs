@@ -19,8 +19,15 @@ namespace AmanhaEuEstudo.Core
         public int studyMin = 0;
         public int studyMax = 100;
 
+        [Header("Intensidade das consequências")]
+        [Tooltip("1 = valores originais; 2.5 = mudanças 2,5 vezes maiores. Aplica a eventos, bônus, combos e repetição, incluindo estudo.")]
+        [Min(0)] public float consequenceMultiplier = 1f;
+
         [Header("Quiz adaptativo")]
         public QuizRoundRules quiz = new QuizRoundRules();
+
+        [Header("Consequências de rotina repetida")]
+        public RepetitionRule[] repetitionRules = new RepetitionRule[0];
 
         [Header("Calendário")]
         [Min(1)] public int totalDays = 14;
@@ -40,7 +47,7 @@ namespace AmanhaEuEstudo.Core
             new MinigameBonusRule
             {
                 id = "gym_completed", kind = MinigameKind.Gym,
-                onCompletion = new EffectVector(0, -2, 0, 0),
+                onCompletion = new EffectVector(0, 2, 0, 0),
             },
         };
 

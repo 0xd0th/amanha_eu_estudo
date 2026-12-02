@@ -7,6 +7,7 @@ namespace AmanhaEuEstudo.Core
         Event = 0,
         Minigame = 1,
         Combo = 2,
+        Repetition = 3,
     }
 
     // One labelled share of a decision, kept in the order it was added.

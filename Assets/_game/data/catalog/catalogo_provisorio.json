@@ -30,7 +30,12 @@
       "id": "revisao_interrompida",
       "tagTarde": "estudo",
       "tagNoite": "sair",
-      "efeito": [0, 3, 0, -3]
+      "efeito": [
+        0,
+        -3,
+        0,
+        -3
+      ]
     }
   ],
   "eventos": [
@@ -46,7 +51,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-3, 3, -2, 3],
+          "efeito": [
+            0,
+            -4,
+            0,
+            3
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -60,13 +70,18 @@
       "id": "d01_tarde",
       "dia": 1,
       "estagio": "tarde",
-      "contexto": "SOBROU A TARDE. DÁ PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA.",
+      "contexto": "SOBROU A TARDE. DÁ PARA REVISAR, GASTAR ENERGIA OU CONHECER MELHOR A TURMA. VARIAR A ROTINA IMPORTA: ESTUDAR TRÊS TARDES SEGUIDAS DESGASTA O BEM-ESTAR MENTAL E AFASTA A TURMA.",
       "personagens": [],
       "alternativas": [
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-2, 5, -3, 8],
+          "efeito": [
+            0,
+            -4,
+            0,
+            6
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -77,7 +92,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-5, 0, 3, 0],
+          "efeito": [
+            -6,
+            4,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -88,7 +108,12 @@
         {
           "id": "encontro",
           "rotulo": "CONHECER A TURMA",
-          "efeito": [-2, -4, 8, 0],
+          "efeito": [
+            0,
+            0,
+            6,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -102,7 +127,7 @@
       "id": "d01_noite",
       "dia": 1,
       "estagio": "noite",
-      "contexto": "A NOITE CHEGOU. {A} MANDOU MENSAGEM.",
+      "contexto": "A NOITE CHEGOU. {A} MANDOU MENSAGEM. TRÊS NOITES SEGUIDAS DORMINDO CEDO AFASTAM OS AMIGOS; TRÊS NOITES SEGUIDAS SOCIALIZANDO DESGASTAM O CORPO. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A"
       ],
@@ -110,7 +135,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [8, -5, -3, 0],
+          "efeito": [
+            6,
+            0,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -120,13 +150,18 @@
         },
         {
           "id": "social",
-          "rotulo": "CONVERSAR COM {A}",
-          "efeito": [-4, 1, 7, -1],
+          "rotulo": "CONVERSAR E OLHAR O FEED",
+          "efeito": [
+            0,
+            0,
+            6,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "A CONVERSA FOI CURTA, MAS FEZ BEM.",
+          "consequencia": "A CONVERSA FOI CURTA, MAS FEZ BEM. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -135,7 +170,7 @@
       "id": "d02_manha",
       "dia": 2,
       "estagio": "manha",
-      "contexto": "O PROF. NAKARA JÁ COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA.",
+      "contexto": "O PROF. NAKARA JÁ COBROU A PRIMEIRA LISTA. NO CAMPUS, A AULA PROMETE RESPOSTAS E A CANTINA OFERECE UMA PAUSA. AMANHÃ O GRUPO VAI DIVIDIR AS RESPONSABILIDADES DA ENTREGA.",
       "personagens": [
         "B"
       ],
@@ -143,7 +178,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-5, 2, -3, 2],
+          "efeito": [
+            -3,
+            -4,
+            0,
+            3
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -154,7 +194,12 @@
         {
           "id": "faltar",
           "rotulo": "LANCHAR NA CANTINA",
-          "efeito": [3, -1, -1, -1],
+          "efeito": [
+            3,
+            4,
+            0,
+            -2
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -176,7 +221,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 3, -6, 6],
+          "efeito": [
+            0,
+            -4,
+            -3,
+            6
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -187,7 +237,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-5, -2, 5, 0],
+          "efeito": [
+            -6,
+            0,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -198,7 +253,12 @@
         {
           "id": "encontro",
           "rotulo": "CAFÉ COM {B}",
-          "efeito": [-1, 1, 9, 1],
+          "efeito": [
+            0,
+            4,
+            6,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -212,7 +272,7 @@
       "id": "d02_noite",
       "dia": 2,
       "estagio": "noite",
-      "contexto": "{B} ESTÁ ONLINE E CHAMANDO PARA UMA PARTIDA.",
+      "contexto": "{B} ESTÁ ONLINE E CHAMANDO PARA UMA PARTIDA. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "B"
       ],
@@ -220,7 +280,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [4, -4, -3, 0],
+          "efeito": [
+            6,
+            4,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -230,13 +295,18 @@
         },
         {
           "id": "social",
-          "rotulo": "JOGAR ONLINE COM {B}",
-          "efeito": [-5, -2, 7, -4],
+          "rotulo": "JOGAR E OLHAR O FEED",
+          "efeito": [
+            -3,
+            4,
+            6,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "UMA PARTIDA VIROU CINCO.",
+          "consequencia": "UMA PARTIDA VIROU CINCO. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -253,7 +323,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-3, 3, -3, 2],
+          "efeito": [
+            -3,
+            -4,
+            0,
+            3
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -264,7 +339,12 @@
         {
           "id": "faltar",
           "rotulo": "ADIANTAR NA BIBLIOTECA",
-          "efeito": [-5, 5, -2, 1],
+          "efeito": [
+            0,
+            -5,
+            -3,
+            2
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -286,7 +366,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 2, -3, 5],
+          "efeito": [
+            0,
+            -4,
+            -3,
+            6
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -297,7 +382,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-6, -2, 3, 0],
+          "efeito": [
+            -6,
+            4,
+            3,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -308,7 +398,12 @@
         {
           "id": "encontro",
           "rotulo": "ORGANIZAR COM {C}",
-          "efeito": [-2, 1, 7, 3],
+          "efeito": [
+            0,
+            4,
+            6,
+            3
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -330,7 +425,12 @@
         {
           "id": "coordenar",
           "rotulo": "ASSUMIR A COORDENAÇÃO",
-          "efeito": [-4, 3, 3, 3],
+          "efeito": [
+            -4,
+            -6,
+            7,
+            3
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "AGORA TUDO PASSA POR VOCÊ.",
@@ -339,7 +439,12 @@
         {
           "id": "limitar",
           "rotulo": "FAZER SÓ A MINHA PARTE",
-          "efeito": [1, -2, 0, 0],
+          "efeito": [
+            0,
+            4,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "VOCÊ SE POUPOU E SUMIU UM POUCO DO GRUPO.",
@@ -351,7 +456,7 @@
       "id": "d03_noite",
       "dia": 3,
       "estagio": "noite",
-      "contexto": "A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA.",
+      "contexto": "A TURMA MARCOU UM ENCONTRO FORA DE CASA, MESMO COM A ENTREGA ANUNCIADA. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A",
         "B",
@@ -361,7 +466,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [5, -5, -3, 0],
+          "efeito": [
+            6,
+            4,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -371,14 +481,19 @@
         },
         {
           "id": "social",
-          "rotulo": "ENCONTRO DA TURMA",
-          "efeito": [-4, 2, 6, -3],
+          "rotulo": "ENCONTRO E CELULAR NA VOLTA",
+          "efeito": [
+            -4,
+            4,
+            7,
+            -2
+          ],
           "minigame": "nenhum",
           "tags": [
             "social",
             "sair"
           ],
-          "consequencia": "VOCÊ VOLTOU TARDE E COM HISTÓRIAS.",
+          "consequencia": "VOCÊ VOLTOU TARDE E COM HISTÓRIAS. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -395,7 +510,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-3, 3, -3, 3],
+          "efeito": [
+            0,
+            -6,
+            0,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -406,7 +526,12 @@
         {
           "id": "faltar",
           "rotulo": "ORGANIZAR AS ANOTAÇÕES",
-          "efeito": [-3, -6, 0, -2],
+          "efeito": [
+            0,
+            4,
+            0,
+            1
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -428,7 +553,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 5, -5, 5],
+          "efeito": [
+            0,
+            -6,
+            0,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -439,7 +569,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-5, -1, 4, 0],
+          "efeito": [
+            -8,
+            6,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -450,7 +585,12 @@
         {
           "id": "encontro",
           "rotulo": "AJUDAR {A}",
-          "efeito": [-1, 3, 7, 2],
+          "efeito": [
+            0,
+            0,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -464,7 +604,7 @@
       "id": "d04_noite",
       "dia": 4,
       "estagio": "noite",
-      "contexto": "{A} QUER CONTINUAR O PAPO DA TARDE.",
+      "contexto": "{A} QUER CONTINUAR O PAPO DA TARDE. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A"
       ],
@@ -472,7 +612,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [8, -5, -4, 0],
+          "efeito": [
+            8,
+            0,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -482,13 +627,18 @@
         },
         {
           "id": "social",
-          "rotulo": "PAPO COM {A}",
-          "efeito": [-4, -3, 6, -1],
+          "rotulo": "PAPO E UMA OLHADA NO FEED",
+          "efeito": [
+            0,
+            0,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "DESABAFAR DEIXOU O PEITO MAIS LEVE.",
+          "consequencia": "DESABAFAR DEIXOU O PEITO MAIS LEVE. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -497,7 +647,7 @@
       "id": "d05_manha",
       "dia": 5,
       "estagio": "manha",
-      "contexto": "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS ESTÁ LIVRE.",
+      "contexto": "DIA DE SIMULADO NA SALA. DO LADO DE FORA, A PISTA DO CAMPUS ESTÁ LIVRE. AMANHÃ TEM REORGANIZAÇÃO DO TRABALHO E FESTA DE INTEGRAÇÃO À NOITE.",
       "personagens": [
         "B"
       ],
@@ -505,7 +655,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-4, 2, -3, 2],
+          "efeito": [
+            -4,
+            -6,
+            0,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -516,7 +671,12 @@
         {
           "id": "faltar",
           "rotulo": "CORRER NA PISTA DO CAMPUS",
-          "efeito": [-3, -3, -1, -1],
+          "efeito": [
+            -6,
+            5,
+            0,
+            -2
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -538,7 +698,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-3, 2, -5, 6],
+          "efeito": [
+            0,
+            -6,
+            -5,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -549,7 +714,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-5, -4, 0, 0],
+          "efeito": [
+            -8,
+            0,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -560,7 +730,12 @@
         {
           "id": "encontro",
           "rotulo": "LANCHE COM {B}",
-          "efeito": [-2, -5, 11, -1],
+          "efeito": [
+            -4,
+            6,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -574,7 +749,7 @@
       "id": "d05_noite",
       "dia": 5,
       "estagio": "noite",
-      "contexto": "{B} QUER REVANCHE NOS JOGOS.",
+      "contexto": "{B} QUER REVANCHE NOS JOGOS. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "B"
       ],
@@ -582,7 +757,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [7, -7, -4, 0],
+          "efeito": [
+            8,
+            6,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -592,13 +772,18 @@
         },
         {
           "id": "social",
-          "rotulo": "JOGOS COM {B}",
-          "efeito": [-3, -2, 6, -2],
+          "rotulo": "JOGOS E UMA OLHADA NO FEED",
+          "efeito": [
+            -4,
+            6,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "REVANCHE ACEITA, SONO ADIADO.",
+          "consequencia": "REVANCHE ACEITA, SONO ADIADO. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -615,7 +800,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-2, 6, -1, 3],
+          "efeito": [
+            -4,
+            -6,
+            -4,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -626,7 +816,12 @@
         {
           "id": "faltar",
           "rotulo": "AJUDAR NO ESTANDE DO CAMPUS",
-          "efeito": [0, -3, 6, -2],
+          "efeito": [
+            0,
+            0,
+            7,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -648,7 +843,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-3, 5, -6, 5],
+          "efeito": [
+            -4,
+            -6,
+            -5,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -659,7 +859,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-5, -3, 1, 0],
+          "efeito": [
+            -8,
+            6,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -670,7 +875,12 @@
         {
           "id": "encontro",
           "rotulo": "ESTUDO EM GRUPO COM {C}",
-          "efeito": [-6, 5, 7, 4],
+          "efeito": [
+            0,
+            6,
+            8,
+            4
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -692,7 +902,12 @@
         {
           "id": "refazer",
           "rotulo": "REFAZER O QUE FALTA",
-          "efeito": [-7, 2, 2, 5],
+          "efeito": [
+            -7,
+            -8,
+            0,
+            6
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "VOCÊ SALVOU O ARQUIVO NO BRAÇO.",
@@ -701,7 +916,12 @@
         {
           "id": "negociar",
           "rotulo": "NEGOCIAR A DIVISÃO",
-          "efeito": [2, 4, 4, 1],
+          "efeito": [
+            0,
+            -4,
+            6,
+            2
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "A CONVERSA DIVIDIU O PESO.",
@@ -713,7 +933,7 @@
       "id": "d06_noite",
       "dia": 6,
       "estagio": "noite",
-      "contexto": "FESTA DE INTEGRAÇÃO: MÚSICA ALTA ATÉ TARDE E A TURMA INTEIRA.",
+      "contexto": "FESTA DE INTEGRAÇÃO: MÚSICA ALTA ATÉ TARDE E A TURMA INTEIRA. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A",
         "B",
@@ -723,7 +943,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [6, -5, -4, 0],
+          "efeito": [
+            8,
+            6,
+            -4,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -733,14 +958,19 @@
         },
         {
           "id": "social",
-          "rotulo": "IR À FESTA",
-          "efeito": [-9, -4, 13, -4],
+          "rotulo": "FESTA E CELULAR NA VOLTA",
+          "efeito": [
+            -8,
+            5,
+            10,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "social",
             "sair"
           ],
-          "consequencia": "VOCÊ DANÇOU ATÉ AS PERNAS PEDIREM ARREGO.",
+          "consequencia": "VOCÊ DANÇOU ATÉ AS PERNAS PEDIREM ARREGO. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -757,7 +987,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-2, 4, -5, 2],
+          "efeito": [
+            0,
+            -6,
+            0,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -768,7 +1003,12 @@
         {
           "id": "faltar",
           "rotulo": "IR AO CINECLUBE DO CAMPUS",
-          "efeito": [1, -4, 0, -2],
+          "efeito": [
+            0,
+            6,
+            0,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -790,7 +1030,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-2, 7, -2, 7],
+          "efeito": [
+            0,
+            -6,
+            0,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -801,7 +1046,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-8, 0, 5, 0],
+          "efeito": [
+            -8,
+            6,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -812,7 +1062,12 @@
         {
           "id": "encontro",
           "rotulo": "PASSEAR COM {A}",
-          "efeito": [-6, -5, 9, -2],
+          "efeito": [
+            0,
+            0,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -826,7 +1081,7 @@
       "id": "d07_noite",
       "dia": 7,
       "estagio": "noite",
-      "contexto": "{A} LIGA PARA SABER COMO VOCÊ ESTÁ NA METADE DO CAMINHO.",
+      "contexto": "{A} LIGA PARA SABER COMO VOCÊ ESTÁ NA METADE DO CAMINHO. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A"
       ],
@@ -834,7 +1089,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [7, -8, -1, 0],
+          "efeito": [
+            8,
+            0,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -844,13 +1104,18 @@
         },
         {
           "id": "social",
-          "rotulo": "CHAMADA COM {A}",
-          "efeito": [-1, -3, 7, -1],
+          "rotulo": "CHAMADA E UMA OLHADA NO FEED",
+          "efeito": [
+            0,
+            0,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "A CHAMADA TERMINOU MELHOR DO QUE COMEÇOU.",
+          "consequencia": "A CHAMADA TERMINOU MELHOR DO QUE COMEÇOU. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -859,7 +1124,7 @@
       "id": "d08_manha",
       "dia": 8,
       "estagio": "manha",
-      "contexto": "ASSUNTO NOVO E DIFÍCIL. NO CAMPUS, A BIBLIOTECA É UMA ALTERNATIVA SILENCIOSA À SALA DE AULA.",
+      "contexto": "ASSUNTO NOVO E DIFÍCIL. NO CAMPUS, A BIBLIOTECA É UMA ALTERNATIVA SILENCIOSA À SALA DE AULA. AMANHÃ CHEGA UM CONVITE PARA SAIR, MAS A ENTREGA SERÁ NA MANHÃ SEGUINTE.",
       "personagens": [
         "B"
       ],
@@ -867,7 +1132,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-4, 4, -5, 5],
+          "efeito": [
+            -4,
+            -6,
+            0,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -878,7 +1148,12 @@
         {
           "id": "faltar",
           "rotulo": "BIBLIOTECA EM SILÊNCIO",
-          "efeito": [0, 1, -3, 2],
+          "efeito": [
+            0,
+            4,
+            -5,
+            2
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -900,7 +1175,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 2, -6, 9],
+          "efeito": [
+            0,
+            -6,
+            -5,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -911,7 +1191,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-3, -3, 2, 0],
+          "efeito": [
+            -8,
+            0,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -922,7 +1207,12 @@
         {
           "id": "encontro",
           "rotulo": "VISITAR {B}",
-          "efeito": [-4, -1, 11, -1],
+          "efeito": [
+            -4,
+            6,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -936,7 +1226,7 @@
       "id": "d08_noite",
       "dia": 8,
       "estagio": "noite",
-      "contexto": "PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE.",
+      "contexto": "PARTIDA ONLINE MARCADA, COM ASSUNTO NOVO PENDENTE. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "B"
       ],
@@ -944,7 +1234,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [6, -5, -6, 0],
+          "efeito": [
+            8,
+            6,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -954,13 +1249,18 @@
         },
         {
           "id": "social",
-          "rotulo": "PARTIDA ONLINE",
-          "efeito": [-5, 4, 6, -3],
+          "rotulo": "PARTIDA E UMA OLHADA NO FEED",
+          "efeito": [
+            -4,
+            6,
+            8,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "VOCÊ JOGOU PENSANDO NA MATÉRIA.",
+          "consequencia": "VOCÊ JOGOU PENSANDO NA MATÉRIA. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -977,7 +1277,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-1, 3, -3, 4],
+          "efeito": [
+            -4,
+            -6,
+            -4,
+            4
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -988,7 +1293,12 @@
         {
           "id": "faltar",
           "rotulo": "TRABALHAR NO LABORATÓRIO",
-          "efeito": [-6, 5, -1, 1],
+          "efeito": [
+            -5,
+            -7,
+            0,
+            3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1010,7 +1320,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 4, -2, 10],
+          "efeito": [
+            -4,
+            -6,
+            -5,
+            7
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1021,7 +1336,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-8, -1, 1, 0],
+          "efeito": [
+            -8,
+            6,
+            4,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1032,7 +1352,12 @@
         {
           "id": "encontro",
           "rotulo": "TAREFA EM DUPLA",
-          "efeito": [-7, 0, 9, 5],
+          "efeito": [
+            0,
+            6,
+            8,
+            4
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1054,7 +1379,12 @@
         {
           "id": "confirmar",
           "rotulo": "CONFIRMAR PRESENÇA",
-          "efeito": [-3, 2, 4, -2],
+          "efeito": [
+            -5,
+            -6,
+            8,
+            -2
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "VOCÊ CONFIRMOU. O PRAZO CONTINUA ALI.",
@@ -1063,7 +1393,12 @@
         {
           "id": "recusar",
           "rotulo": "RECUSAR O CONVITE",
-          "efeito": [-2, 1, -7, 1],
+          "efeito": [
+            0,
+            0,
+            -7,
+            2
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "VOCÊ DISSE QUE NÃO CONFIRMA HOJE.",
@@ -1075,7 +1410,7 @@
       "id": "d09_noite",
       "dia": 9,
       "estagio": "noite",
-      "contexto": "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI ATÉ DE MADRUGADA.",
+      "contexto": "FESTA LONGA NA NOITE ANTES DA ENTREGA. VAI ATÉ DE MADRUGADA. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A",
         "B"
@@ -1084,7 +1419,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [4, -4, -3, 0],
+          "efeito": [
+            8,
+            6,
+            -4,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1094,14 +1434,19 @@
         },
         {
           "id": "social",
-          "rotulo": "FESTA ATÉ TARDE",
-          "efeito": [-7, 7, 11, -5],
+          "rotulo": "FESTA E CELULAR NA VOLTA",
+          "efeito": [
+            -9,
+            -8,
+            10,
+            -5
+          ],
           "minigame": "nenhum",
           "tags": [
             "social",
             "sair"
           ],
-          "consequencia": "A FESTA FOI ÓTIMA ATÉ VOCÊ LEMBRAR DA ENTREGA.",
+          "consequencia": "A FESTA FOI ÓTIMA ATÉ VOCÊ LEMBRAR DA ENTREGA. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -1118,7 +1463,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-3, 1, -1, 4],
+          "efeito": [
+            0,
+            -8,
+            0,
+            5
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -1129,7 +1479,12 @@
         {
           "id": "faltar",
           "rotulo": "CAFÉ NA CANTINA",
-          "efeito": [-1, 0, 4, -2],
+          "efeito": [
+            0,
+            0,
+            7,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1151,7 +1506,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 4, -8, 6],
+          "efeito": [
+            0,
+            -8,
+            0,
+            8
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1162,7 +1522,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-7, -4, 6, 0],
+          "efeito": [
+            -10,
+            8,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1173,7 +1538,12 @@
         {
           "id": "encontro",
           "rotulo": "CONVERSAR COM {A}",
-          "efeito": [-1, -6, 10, 0],
+          "efeito": [
+            0,
+            0,
+            10,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1187,7 +1557,7 @@
       "id": "d10_noite",
       "dia": 10,
       "estagio": "noite",
-      "contexto": "O GRUPO DA TURMA ESTÁ COMENTANDO A DEVOLUTIVA.",
+      "contexto": "O GRUPO DA TURMA ESTÁ COMENTANDO A DEVOLUTIVA. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "C"
       ],
@@ -1195,7 +1565,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [7, -6, -1, 0],
+          "efeito": [
+            10,
+            0,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1205,13 +1580,18 @@
         },
         {
           "id": "social",
-          "rotulo": "CONVERSAR NO GRUPO",
-          "efeito": [-2, 0, 3, 0],
+          "rotulo": "GRUPO E UMA OLHADA NO FEED",
+          "efeito": [
+            0,
+            0,
+            10,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "MUITA OPINIÃO, ALGUM CONSOLO.",
+          "consequencia": "MUITA OPINIÃO, ALGUM CONSOLO. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -1220,7 +1600,7 @@
       "id": "d11_manha",
       "dia": 11,
       "estagio": "manha",
-      "contexto": "ÚLTIMO ASSUNTO DA PROVA. SUAS PÁLPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS ESTÁ TRANQUILO.",
+      "contexto": "ÚLTIMO ASSUNTO DA PROVA. SUAS PÁLPEBRAS PESAM TONELADAS E O JARDIM DO CAMPUS ESTÁ TRANQUILO. AMANHÃ HAVERÁ APRESENTAÇÃO NA REVISÃO EM GRUPO.",
       "personagens": [
         "B"
       ],
@@ -1228,7 +1608,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-5, 1, -1, 4],
+          "efeito": [
+            -5,
+            -8,
+            0,
+            5
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -1239,7 +1624,12 @@
         {
           "id": "faltar",
           "rotulo": "FAZER UMA PAUSA NO JARDIM",
-          "efeito": [5, -3, 1, -2],
+          "efeito": [
+            6,
+            7,
+            0,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1261,7 +1651,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-3, 5, -6, 7],
+          "efeito": [
+            0,
+            -8,
+            -7,
+            8
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1272,7 +1667,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-6, -4, 4, 0],
+          "efeito": [
+            -10,
+            0,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1283,7 +1683,12 @@
         {
           "id": "encontro",
           "rotulo": "AJUDAR {B}",
-          "efeito": [-5, 0, 7, 1],
+          "efeito": [
+            -5,
+            8,
+            10,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1297,7 +1702,7 @@
       "id": "d11_noite",
       "dia": 11,
       "estagio": "noite",
-      "contexto": "CAMPEONATO ENTRE AMIGOS. NINGUÉM GOSTA DE PERDER.",
+      "contexto": "CAMPEONATO ENTRE AMIGOS. NINGUÉM GOSTA DE PERDER. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "B"
       ],
@@ -1305,7 +1710,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [10, -8, -4, 0],
+          "efeito": [
+            10,
+            8,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1315,13 +1725,18 @@
         },
         {
           "id": "social",
-          "rotulo": "JOGOS COMPETITIVOS",
-          "efeito": [-4, 7, 6, -2],
+          "rotulo": "CAMPEONATO E OLHAR O FEED",
+          "efeito": [
+            0,
+            -7,
+            8,
+            -2
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "A COMPETIÇÃO ESQUENTOU A CABEÇA.",
+          "consequencia": "A COMPETIÇÃO ESQUENTOU A CABEÇA. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -1338,7 +1753,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-5, 5, -1, 2],
+          "efeito": [
+            -5,
+            -8,
+            -5,
+            5
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -1349,7 +1769,12 @@
         {
           "id": "faltar",
           "rotulo": "VER VIDEOAULA NA BIBLIOTECA",
-          "efeito": [-2, -4, -6, 1],
+          "efeito": [
+            0,
+            -5,
+            -5,
+            3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1371,7 +1796,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-1, 6, -8, 5],
+          "efeito": [
+            -5,
+            -8,
+            -7,
+            8
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1382,7 +1812,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-6, -4, 6, 0],
+          "efeito": [
+            -10,
+            8,
+            5,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1393,7 +1828,12 @@
         {
           "id": "encontro",
           "rotulo": "REVISAR EM GRUPO",
-          "efeito": [0, 5, 6, 4],
+          "efeito": [
+            0,
+            8,
+            10,
+            5
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1415,7 +1855,12 @@
         {
           "id": "apresentar",
           "rotulo": "APRESENTAR PARA O GRUPO",
-          "efeito": [-2, 1, 4, 4],
+          "efeito": [
+            -4,
+            -9,
+            8,
+            5
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "VOCÊ EXPLICOU, GAGUEJOU E APRENDEU.",
@@ -1424,7 +1869,12 @@
         {
           "id": "individual",
           "rotulo": "REVISAR POR CONTA",
-          "efeito": [-2, 2, -6, 3],
+          "efeito": [
+            0,
+            -7,
+            -6,
+            5
+          ],
           "minigame": "nenhum",
           "tags": [],
           "consequencia": "SILÊNCIO, FOCO E NENHUMA PLATEIA.",
@@ -1436,7 +1886,7 @@
       "id": "d12_noite",
       "dia": 12,
       "estagio": "noite",
-      "contexto": "ENCONTRO DE REVISÃO À NOITE, PARA QUEM AINDA TEM FÔLEGO.",
+      "contexto": "ENCONTRO DE REVISÃO À NOITE, PARA QUEM AINDA TEM FÔLEGO. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "C"
       ],
@@ -1444,7 +1894,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [6, -6, -5, 0],
+          "efeito": [
+            10,
+            8,
+            -5,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1454,13 +1909,18 @@
         },
         {
           "id": "social",
-          "rotulo": "ENCONTRO DE REVISÃO",
-          "efeito": [-7, 5, 4, 2],
+          "rotulo": "REVISÃO E CELULAR NA VOLTA",
+          "efeito": [
+            0,
+            -6,
+            8,
+            4
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "REVISAR EM BANDO CANSOU, MAS AJUDOU.",
+          "consequencia": "REVISAR EM BANDO CANSOU, MAS AJUDOU. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -1477,7 +1937,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-5, 5, -4, 5],
+          "efeito": [
+            0,
+            -8,
+            0,
+            5
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -1488,7 +1953,12 @@
         {
           "id": "faltar",
           "rotulo": "PASSEAR PELOS JARDINS",
-          "efeito": [0, -5, 2, -2],
+          "efeito": [
+            0,
+            7,
+            6,
+            -3
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1510,7 +1980,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-5, 2, -8, 8],
+          "efeito": [
+            0,
+            -8,
+            0,
+            8
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1521,7 +1996,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-2, -2, 2, 0],
+          "efeito": [
+            -10,
+            8,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1532,7 +2012,12 @@
         {
           "id": "encontro",
           "rotulo": "ENCONTRAR {A}",
-          "efeito": [-5, -3, 11, -1],
+          "efeito": [
+            0,
+            0,
+            10,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1546,7 +2031,7 @@
       "id": "d13_noite",
       "dia": 13,
       "estagio": "noite",
-      "contexto": "DESPEDIDA CURTA, SÓ PARA ABRAÇAR A TURMA E VOLTAR CEDO.",
+      "contexto": "DESPEDIDA CURTA, SÓ PARA ABRAÇAR A TURMA E VOLTAR CEDO. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A",
         "B",
@@ -1556,7 +2041,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [4, -4, -3, 0],
+          "efeito": [
+            10,
+            0,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1566,14 +2056,19 @@
         },
         {
           "id": "social",
-          "rotulo": "DESPEDIDA DA TURMA",
-          "efeito": [-6, -2, 10, -1],
+          "rotulo": "DESPEDIDA E CELULAR NA VOLTA",
+          "efeito": [
+            -4,
+            7,
+            9,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social",
             "sair"
           ],
-          "consequencia": "FOI RÁPIDO E DEU AQUELE APOIO QUE FALTAVA.",
+          "consequencia": "FOI RÁPIDO E DEU AQUELE APOIO QUE FALTAVA. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]
@@ -1590,7 +2085,12 @@
         {
           "id": "aula",
           "rotulo": "ASSISTIR À AULA",
-          "efeito": [-1, 5, -2, 5],
+          "efeito": [
+            -5,
+            -8,
+            0,
+            5
+          ],
           "minigame": "aula",
           "tags": [
             "aula"
@@ -1601,7 +2101,12 @@
         {
           "id": "faltar",
           "rotulo": "ORGANIZAR O MATERIAL",
-          "efeito": [1, -7, -4, 0],
+          "efeito": [
+            0,
+            6,
+            0,
+            1
+          ],
           "minigame": "nenhum",
           "tags": [
             "faltar"
@@ -1623,7 +2128,12 @@
         {
           "id": "estudar",
           "rotulo": "ESTUDAR",
-          "efeito": [-4, 4, -3, 10],
+          "efeito": [
+            0,
+            -8,
+            -7,
+            8
+          ],
           "minigame": "nenhum",
           "tags": [
             "estudo"
@@ -1634,7 +2144,12 @@
         {
           "id": "academia",
           "rotulo": "ACADEMIA",
-          "efeito": [-4, 0, 3, 0],
+          "efeito": [
+            -10,
+            0,
+            0,
+            0
+          ],
           "minigame": "academia",
           "tags": [
             "academia"
@@ -1645,7 +2160,12 @@
         {
           "id": "encontro",
           "rotulo": "TROCAR RESUMOS COM {C}",
-          "efeito": [-5, 3, 7, 4],
+          "efeito": [
+            0,
+            8,
+            10,
+            5
+          ],
           "minigame": "nenhum",
           "tags": [
             "encontro"
@@ -1659,7 +2179,7 @@
       "id": "d14_noite",
       "dia": 14,
       "estagio": "noite",
-      "contexto": "A TURMA ABRIU UMA ÚLTIMA CHAMADA PARA DESEJAR BOA SORTE.",
+      "contexto": "A TURMA ABRIU UMA ÚLTIMA CHAMADA PARA DESEJAR BOA SORTE. DEPOIS, DÁ VONTADE DE OLHAR O TELEFONE SÓ MAIS UM POUQUINHO.",
       "personagens": [
         "A",
         "B",
@@ -1669,7 +2189,12 @@
         {
           "id": "dormir",
           "rotulo": "DORMIR CEDO",
-          "efeito": [7, -6, -1, 0],
+          "efeito": [
+            10,
+            8,
+            0,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "sono"
@@ -1679,13 +2204,18 @@
         },
         {
           "id": "social",
-          "rotulo": "ÚLTIMA CHAMADA",
-          "efeito": [-1, -3, 10, 0],
+          "rotulo": "CHAMADA E UMA OLHADA NO FEED",
+          "efeito": [
+            0,
+            0,
+            10,
+            0
+          ],
           "minigame": "nenhum",
           "tags": [
             "social"
           ],
-          "consequencia": "TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO.",
+          "consequencia": "TODO MUNDO NERVOSO JUNTO FICA MENOS NERVOSO. VOCÊ PEGOU O TELEFONE SÓ PARA DAR UMA OLHADA. UM VÍDEO PUXOU OUTRO: DOOMSCROLLING ATÉ PERDER A NOÇÃO DA HORA.",
           "provisorio": true
         }
       ]

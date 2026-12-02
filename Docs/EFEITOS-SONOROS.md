@@ -1,23 +1,46 @@
-# Efeitos sonoros
+# Efeitos sonoros atuais
 
-Os 18 WAVs mono do pacote fornecido estão em `Assets/_game/audio/sfx/jd_sherbert/`, com nomes em snake_case. Foi importada apenas uma versão de cada som, sem duplicar estéreo/HD/MP3. O áudio original foi preservado. Os créditos registram a origem; o pacote local não incluía texto de licença.
+O pacote anterior foi substituído pelos novos arquivos de `Assets/_game/audio/sfx/`. A configuração fica em `Assets/_game/data/Resources/sound_effects.asset`. Volume geral, volume de cada evento e cooldown são editáveis. O volume global do AudioListener continua sendo respeitado.
 
-A configuração editável está em `Assets/_game/data/Resources/sound_effects.asset`. Cada evento tem um clip, volume e intervalo mínimo entre reproduções. `masterVolume` controla o conjunto e `muted` silencia os efeitos. O volume global via AudioListener continua sendo respeitado.
+| Arquivo | Uso |
+| --- | --- |
+| interacao/personagem-falando.wav | Loop durante a digitação de falas no campus e nas cutscenes. Interrompe ao terminar, revelar tudo, fechar ou trocar a tela. |
+| ui/gameover.wav | Toca uma vez ao abrir o game over por extremo de status. A ambientação para; o texto é digitado e o botão volta ao menu. |
+| ui/status_mudando.wav | Loop enquanto as barras do resultado da atividade sobem ou descem; para ao terminar ou fechar a tela. |
+| quiz/acertou-questao.wav | Resposta correta. |
+| quiz/errou-questao.wav | Resposta incorreta ou tempo esgotado. |
+| ui/abriu-tela-tutorial.wav | Abertura do tutorial. |
+| ui/click-tutorial-overlay.wav | Avançar, pular ou concluir tutorial. |
+| ui/click-em-escolha.wav | Confirmar atividade ou resposta de diálogo. |
+| ui/click_generico.wav | Apenas ações explícitas do menu; não há associação automática a todos os botões. |
+| ui/notificacao-efeito-social.ogg | Overlay que apresenta o evento/contexto antes da escolha, incluindo convites para sair. Não depende de alteração do status social. |
 
-| Evento | Arquivo | Uso |
-| --- | --- | --- |
-| click | switch_1.wav | Botões, inclusive navegação por teclado |
-| dialogue | footstep_1.wav | Início de fala de personagem |
-| correct | coin_2.wav | Resposta correta |
-| wrong | damage_2.wav | Resposta incorreta |
-| timeout | level_fail_1.wav | Tempo da pergunta esgotado |
-| exercise | switch_1.wav | Pressionamento no exercício |
-| success | checkpoint_1.wav | Exercício concluído |
-| result | level_complete_1.wav | Resultado com pelo menos metade dos acertos |
-| failure | level_fail_1.wav | Resultado baixo, falha no treino ou derrota por desequilíbrio |
+O som de fala possui fonte dedicada em loop (clip de 70 ms), evitando empilhar várias reproduções. Textos que aparecem inteiros não mantêm o som tocando enquanto o jogador espera para avançar.
 
-`SoundEffects` nasce uma vez, persiste entre cenas e usa áudio 2D. O serviço registra botões existentes e verifica novos botões a cada 0,25 s; não modifica a lógica dos cliques. A reprodução usa tempo não escalado e funciona nos menus e na pausa. Os sons não mudam regras, pontuações, escolhas ou duração dos minigames.
+O efeito de status usa uma fonte própria em loop, compartilhada pelas barras que animam ao mesmo tempo. Não toca na espera inicial, em resultados sem mudança nem enquanto o jogador aguarda para continuar.
 
-Esta cópia foi criada em `integracao-alpha` a partir das branches locais. A versão local de esqueleto-jogo já era ancestral da alpha; o merge não trouxe alterações adicionais. Após a falha inicial de conexão, um fetch remoto foi concluído com sucesso e confirmou que a feature/esqueleto-jogo atual já está integrada (e50daa3). Não houve novas alterações para mesclar.
+## Game over
 
-Validação: arquivos WAV com canal mono e duração positiva, referências de configuração e compilação dos dois novos scripts contra as bibliotecas do Unity. A conferência auditiva final deve ser feita no Editor, abrindo esta cópia do projeto.
+`MatchEndView` revela a frase do final a 35 caracteres por segundo (editável no prefab). Clique no painel, Espaço ou Enter revela o restante. O botão **VOLTAR AO MENU** fica disponível depois da revelação. O SFX de game over toca uma vez; o som de fala acompanha a digitação. Fechar a tela interrompe a fala.
+
+## Ambientação
+
+`environment_ambience.asset` associa `campus.mp3` à cena `03_college_interaction` e `gym.mp3` à `minigame_academia`. O volume inicial é 0,2. `EnvironmentAmbience` aguarda o carregamento do clip, começa em uma amostra aleatória e fica em loop. A fonte pertence à cena e para ao desativar o ambiente ou sair da cena. O componente também pode ser colocado manualmente em outro ambiente e receber seu clip no Inspector.
+
+`ambience/aula.wav` toca em loop nas cenas `minigame_aula` e `minigame_quiz`, com volume 0,15. Ao finalizar o quiz, o mesmo canal troca para `campus.mp3` (0,2). Em `02_home`, o campus toca apenas no turno da tarde, coerente com o cenário; à noite fica silenciado. Os trechos iniciais continuam aleatórios. Tudo é configurável em `environment_ambience.asset`.
+
+A pasta `audio/music` está disponível para as músicas, separada dos efeitos.
+
+Validação: cobertura dos arquivos de SFX mapeados na configuração e compilação do serviço de áudio e dos scripts de ambientação contra as bibliotecas do Unity. Conferir a mixagem e o volume pelo Play no Editor.
+
+## Prova final: música e impactos
+
+Na cena `04_nakara_exam`, `music/boss-fight.mp3` toca em loop com volume 0,25. Cada resposta aceita dispara um impacto (`hit04.wav` no acerto, `hit05.wav` no erro) e um flash verde/vermelho de 0,25 s. A alteração da barra de prova pendente dispara `pop_01.wav`; a de concentração dispara `notify_01.wav`. Os mesmos efeitos valem para as questões da segunda chance. Aceitar/recusar a segunda chance não conta como resposta de prova.
+
+O prefab `computer_exam` expõe `Answer Flash`, `Flash Duration`, `Correct Flash` e `Wrong Flash` no controlador. O filho `AnswerFlash` cobre a tela sem bloquear cliques. Volumes dos efeitos ficam em `sound_effects.asset`. Os impactos WAV são cópias convertidas dos FLAC originais, preservados na pasta.
+
+## Abertura
+
+A cena `00_opening` vem com `Skip Opening` desmarcado no Canvas. `intro.wav` acompanha `intro.mp4`; `opening.wav` acompanha a entrada do título do jogo. O áudio usa um canal da própria apresentação, respeita o volume de `sound_effects.asset` e para ao terminar cada etapa ou ao sair da cena. O vídeo usa os efeitos externos em vez de sua faixa de áudio embutida. A pausa preta inicial continua silenciosa. Voltar ao menu durante uma partida continua pulando a abertura, conforme o fluxo existente.
+
+A integração com o menu atual passa por `OpeningSceneAdapter`: ele aguarda `OpeningController.MainMenuReady` para montar `title_screen`. Assim, o vídeo com `intro.wav` e o título com `opening.wav` terminam antes de o menu novo ser exibido. O retorno de uma partida usa `SkipToMainMenu`, montando o mesmo menu sem repetir a abertura.

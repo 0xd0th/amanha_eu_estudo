@@ -15,39 +15,71 @@ MonoBehaviour:
   masterVolume: 0.6
   muted: 0
   sounds:
-  - id: click
-    clip: {fileID: 8300000, guid: e61b04d874a14bcda58d896ca9a256cd, type: 3}
-    volume: 0.35
-    cooldown: 0.04
+  - id: dialogue
+    clip: {fileID: 8300000, guid: f5be710e38d0e4567b2fffdab41eb6a9, type: 3}
+    volume: 0.3
+    cooldown: 0.02
   - id: correct
-    clip: {fileID: 8300000, guid: c0252292c66448e090bfe827e8827040, type: 3}
+    clip: {fileID: 8300000, guid: 33331e4b757eb445c90ef09c152cc90e, type: 3}
     volume: 0.45
     cooldown: 0.1
   - id: wrong
-    clip: {fileID: 8300000, guid: 3b63275f907d4ed09465a398b8b0d667, type: 3}
-    volume: 0.35
+    clip: {fileID: 8300000, guid: cc1ce1b379cd84c8e8b499ba8aea89ba, type: 3}
+    volume: 0.4
     cooldown: 0.1
   - id: timeout
-    clip: {fileID: 8300000, guid: 3b244705a5004635bd437c0bbe7eb183, type: 3}
-    volume: 0.3
-    cooldown: 0.5
-  - id: dialogue
-    clip: {fileID: 8300000, guid: 99001b1218704e12b38c80d0bf596968, type: 3}
-    volume: 0.18
-    cooldown: 0.1
-  - id: exercise
-    clip: {fileID: 8300000, guid: e61b04d874a14bcda58d896ca9a256cd, type: 3}
-    volume: 0.16
-    cooldown: 0.08
-  - id: success
-    clip: {fileID: 8300000, guid: a29c06e22fb04aa19ac1458e05bdf0b0, type: 3}
+    clip: {fileID: 8300000, guid: cc1ce1b379cd84c8e8b499ba8aea89ba, type: 3}
     volume: 0.4
+    cooldown: 0.1
+  - id: tutorial_open
+    clip: {fileID: 8300000, guid: 0d0dd2a9b3b21470284d7564ba4b4b93, type: 3}
+    volume: 0.4
+    cooldown: 0.2
+  - id: tutorial_click
+    clip: {fileID: 8300000, guid: 4a0baa7e7bd934883b8e0a04c857ce60, type: 3}
+    volume: 0.35
+    cooldown: 0.06
+  - id: choice
+    clip: {fileID: 8300000, guid: 38968a9097749400b9dfd41d9a2c72f5, type: 3}
+    volume: 0.4
+    cooldown: 0.08
+  - id: menu_click
+    clip: {fileID: 8300000, guid: fd8c2166d5b33436ebab72a63ed5fd00, type: 3}
+    volume: 0.3
+    cooldown: 0.06
+  - id: event
+    clip: {fileID: 8300000, guid: ac290ef6ad83a4e5cbfe879dba4b09a1, type: 3}
+    volume: 0.45
+    cooldown: 0.2
+  - id: status_change
+    clip: {fileID: 8300000, guid: d32c44ad979994459a331b15fe2c4851, type: 3}
+    volume: 0.35
+    cooldown: 0
+  - id: gameover
+    clip: {fileID: 8300000, guid: fa4d6e4add1e745e39dfda63b1b2e85f, type: 3}
+    volume: 0.6
     cooldown: 0.5
-  - id: result
-    clip: {fileID: 8300000, guid: 4649d34ff94e46d19f0883ce30249522, type: 3}
-    volume: 0.3
-    cooldown: 1
-  - id: failure
-    clip: {fileID: 8300000, guid: 3b244705a5004635bd437c0bbe7eb183, type: 3}
-    volume: 0.3
-    cooldown: 0.8
+  - id: boss_hit_correct
+    clip: {fileID: 8300000, guid: 8c7f1836555649e5979fbfb08bbd30f2, type: 3}
+    volume: 0.55
+    cooldown: 0
+  - id: boss_hit_wrong
+    clip: {fileID: 8300000, guid: 3e87ba13df274177bb4e10c11aee0490, type: 3}
+    volume: 0.55
+    cooldown: 0
+  - id: boss_proof_change
+    clip: {fileID: 8300000, guid: 45fd1abd228084d74847076b06ccd7af, type: 3}
+    volume: 0.4
+    cooldown: 0
+  - id: boss_focus_change
+    clip: {fileID: 8300000, guid: a6882258844714f51a68df5ee4e4e078, type: 3}
+    volume: 0.4
+    cooldown: 0
+  - id: intro
+    clip: {fileID: 8300000, guid: e2baa94d5c8b14162984d894477ab744, type: 3}
+    volume: 0.65
+    cooldown: 0
+  - id: opening
+    clip: {fileID: 8300000, guid: e7716b99505394406abdd7bd7cd5958b, type: 3}
+    volume: 0.65
+    cooldown: 0

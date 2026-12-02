@@ -31,3 +31,9 @@ O menu **Tools > Amanhã eu estudo > HUD > Aplicar barras segmentadas** reaplica
 ## Verificação
 
 374 testes EditMode passaram, incluindo distribuição dos 0–100 pontos, limites, preenchimento parcial, dez células no prefab, cores exatas e preservação da arte em zero. A prévia renderizada conferiu as três barras em 0, 25, 55 e 100 numa cópia isolada do projeto.
+
+## Alerta de extremos
+
+As três barras de status piscam em **0–20%** e **80–100%**, incluindo 20 e 80. O intervalo é calculado proporcionalmente ao mínimo/máximo configurados. O alerta usa o valor mostrado durante a animação e cessa quando ele retorna à faixa central. Preenchimento, ícone e arte vazia recebem o efeito, mantendo o alerta visível mesmo em 0%.
+
+A HUD e os resultados de todas as atividades usam `StatBarView` e o mesmo `HudConfig.asset`. Ajustes: margem por extremo (20%), `Blink Speed` e `Low Min Brightness`. A barra de estudo não pisca: seus extremos não causam derrota.

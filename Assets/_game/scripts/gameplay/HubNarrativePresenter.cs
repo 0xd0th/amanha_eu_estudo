@@ -21,7 +21,9 @@ namespace AmanhaEuEstudo.Gameplay
         {
             yield return null;
             while (flow.HasSession && flow.IsBlocked) yield return null;
-            if (!flow.HasSession || !flow.TryBeginPresentation()) { sequence = null; yield break; }
+            // Do not open/close an empty presentation: its end event resets the hub page.
+            if (!flow.HasSession || !HasPendingContent() || !flow.TryBeginPresentation())
+            { sequence = null; yield break; }
             ownsLock = true;
             var panel = flow.Narrative;
             var state = flow.Manager.Match;
@@ -47,6 +49,7 @@ namespace AmanhaEuEstudo.Gameplay
             var current = flow.Manager.CurrentEvent;
             if (current != null && !string.IsNullOrWhiteSpace(current.context) && !flow.Presentation.HasContext(current.id))
             {
+                SoundEffects.Play("event");
                 panel.Show("antes de escolher", flow.FormatNarrative(current.context));
                 done = false;
                 panel.AddButton("ver opções", () => done = true);
@@ -55,6 +58,20 @@ namespace AmanhaEuEstudo.Gameplay
                 flow.CapturePresentation();
             }
             panel.Hide(); Release(); sequence = null;
+        }
+        private bool HasPendingContent()
+        {
+            var state = flow.Manager.Match;
+            if (state == null || state.phase != MatchPhase.Playing) return false;
+            var current = flow.Manager.CurrentEvent;
+            if (current != null && !string.IsNullOrWhiteSpace(current.context)
+                && !flow.Presentation.HasContext(current.id)) return true;
+            var tutorial = Resources.Load<TutorialDefinition>("opening_tutorial");
+            if (tutorial != null)
+                foreach (var section in tutorial.sections ?? new TutorialSection[0])
+                    if (section != null && TutorialPolicy.ShouldShow(state.day, state.stage, flow.Presentation, section))
+                        return true;
+            return false;
         }
         private void Release() { if (ownsLock && flow != null) { ownsLock = false; flow.EndPresentation(); } }
         private void OnDestroy() { if (ownsLock && flow != null) { flow.Narrative.Hide(); Release(); } }

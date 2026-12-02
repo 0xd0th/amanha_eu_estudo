@@ -13,6 +13,8 @@ namespace AmanhaEuEstudo.Flow
         public string saveFileName;
         [Min(1)] public int playerNameMaxLength;
         [Min(0f)] public float fadeDuration;
+        [Tooltip("Fade entre atividades que permanecem na mesma cena, por direção.")]
+        [Min(0f)] public float activityFadeDuration = .18f;
         [Min(0f)] public float periodCardDuration;
         [Min(0f)] public float periodCardFadeDuration;
     }

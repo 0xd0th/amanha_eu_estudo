@@ -124,15 +124,15 @@ namespace AmanhaEuEstudo.Tests
         [Test]
         public void Defeat_IsCheckedOnTheSumOfAllParts()
         {
-            // The event alone would reach 101; the gym bonus brings it back to 99.
-            CoreTestData.SetEffect(catalog, 1, DayStage.Afternoon, "academia", new EffectVector(0, 51, 0, 0));
+            // The event alone would reach -1; the wellbeing bonus brings it back to 1.
+            CoreTestData.SetEffect(catalog, 1, DayStage.Afternoon, "academia", new EffectVector(0, -51, 0, 0));
             var rules = Start();
             CoreTestData.AdvanceTo(rules, 1, DayStage.Afternoon);
 
             Assert.IsTrue(CoreTestData.Choose(rules, "academia", MinigameOutcome.Gym(true)));
 
             Assert.AreEqual(MatchPhase.Playing, rules.State.phase);
-            Assert.AreEqual(99, rules.State.Get(Meter.Psychological));
+            Assert.AreEqual(1, rules.State.Get(Meter.Psychological));
         }
 
         [Test]
@@ -259,9 +259,9 @@ namespace AmanhaEuEstudo.Tests
             Assert.AreEqual(study, rules.State.Get(Meter.Study));
         }
 
-        [TestCase(true, 48)]
+        [TestCase(true, 52)]
         [TestCase(false, 50)]
-        public void Gym_OnlyACompletedWorkoutLowersPressure(bool completed, int psychological)
+        public void Gym_OnlyACompletedWorkoutImprovesWellbeing(bool completed, int psychological)
         {
             var rules = Start();
             CoreTestData.AdvanceTo(rules, 1, DayStage.Afternoon);

@@ -54,7 +54,7 @@ namespace AmanhaEuEstudo.Gameplay
                 Destroy(child.gameObject);
             }
         }
-        public void AddButton(string label, Action selected)
+        public void AddButton(string label, Action selected, GameFlowController choiceFlow = null, string alternativeId = null)
         {
             var button = Instantiate(actionTemplate, actions, false);
             button.name = "ContinueOrResponse";
@@ -62,6 +62,7 @@ namespace AmanhaEuEstudo.Gameplay
             button.onClick.RemoveAllListeners();
             bool used = false;
             button.onClick.AddListener(() => { if (used) return; used = true; selected?.Invoke(); });
+            if (choiceFlow != null && alternativeId != null) ChoiceImpactHover.Bind(button, choiceFlow, alternativeId, duringPresentation: true);
             button.gameObject.SetActive(true);
             if (EventSystem.current != null && actions.GetComponentsInChildren<Button>().Length == 1) button.Select();
         }
